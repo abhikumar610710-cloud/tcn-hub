@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08a86b">
   <meta name="description" content="Complete Coinbase Wallet & Base App guide by Total Crypto Hub: overview, key features, fees and network costs, wallet types and network support, self-custody, how to use, security, platforms, guide checklist, and detailed FAQ.">
-  <meta name="robots" content="index,follow">
-  <link rel="icon" type="image/x-icon" href="../favicon.ico">
   <title>Coinbase Wallet Guide | Total Crypto Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,8 +38,8 @@
       --banner-mid: #f2fff9;
       --banner-end: #c4fcef;
       --sidebar-width: 258px;
-      --sponsor-height: 74px;
-      --shadow: 0 12px 32px rgba(8, 168, 107, .09);
+      --topbar-height: 60px;
+      --shadow: 0 10px 26px rgba(8, 168, 107, .08);
     }
 
     [data-theme="dark"] {
@@ -60,12 +58,12 @@
       --banner-start: #0b2b27;
       --banner-mid: #0f3530;
       --banner-end: #0b2b27;
-      --shadow: 0 14px 34px rgba(0, 0, 0, .24);
+      --shadow: 0 12px 30px rgba(0, 0, 0, .24);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    article[id] { scroll-margin-top: calc(var(--sponsor-height) + 124px); }
+    article[id] { scroll-margin-top: calc(var(--topbar-height) + 56px); }
     body {
       margin: 0;
       min-height: 100vh;
@@ -79,156 +77,17 @@
     button, input, select { font: inherit; }
     button { cursor: pointer; }
 
-    /* TOP SPONSOR & BRAND BAR */
-    .sponsor-strip {
-      position: sticky;
-      top: 0;
-      z-index: 200;
-      min-height: var(--sponsor-height);
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      color: var(--heading);
-      background:
-        radial-gradient(circle at 8% 50%, rgba(8, 168, 107, .22), transparent 24%),
-        radial-gradient(circle at 92% 50%, rgba(8, 168, 107, .18), transparent 24%),
-        linear-gradient(95deg, var(--banner-start) 0%, var(--banner-mid) 48%, var(--banner-end) 100%);
-      border-bottom: 1px solid #96ecd0;
-      box-shadow: 0 4px 18px rgba(8, 168, 107, .09);
-      isolation: isolate;
-    }
-    [data-theme="dark"] .sponsor-strip { border-bottom: 1px solid #245f4d; }
-    .sponsor-inner {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1800px;
-      min-height: var(--sponsor-height);
-      margin: auto;
-      padding: 7px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .header-brand {
-      min-width: 210px;
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-    }
-    .header-logo {
-      width: 44px;
-      height: 44px;
-      flex: 0 0 44px;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      border: 2px solid var(--green);
-      background: radial-gradient(circle at 30% 25%, #5bffc8, var(--green) 65%, var(--green-dark));
-      box-shadow: 0 3px 12px rgba(8, 168, 107, .25);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 900;
-    }
-    .header-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-    .header-brand-name { display: block; color: var(--heading); font-size: 17px; font-weight: 800; line-height: 1.15; letter-spacing: -.45px; }
-    .header-brand-subtitle { display: block; margin-top: 2px; color: var(--green-dark); font-size: 10px; font-weight: 800; }
-    .header-brand-subtitle b { color: var(--green-dark); }
-    [data-theme="dark"] .header-brand-subtitle, [data-theme="dark"] .header-brand-subtitle b { color: var(--green-light); }
-
-    .header-v-sep {
-      width: 1.5px;
-      height: 36px;
-      flex: 0 0 1.5px;
-      background: rgba(16, 35, 68, .2);
-    }
-    [data-theme="dark"] .header-v-sep { background: rgba(240, 255, 249, .2); }
-
-    .sponsor-slot-box {
-      flex: 1 1 auto;
-      max-width: 970px;
-      min-width: 280px;
-      height: 58px;
-      padding: 6px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border: 1.8px dashed var(--green);
-      border-radius: 14px;
-      background: linear-gradient(90deg, rgba(201, 255, 234, .75), rgba(242, 255, 249, .95) 50%, rgba(196, 252, 239, .75));
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75), 0 3px 12px rgba(8, 168, 107, .08);
-      text-decoration: none;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .sponsor-slot-box:hover {
-      transform: translateY(-1px);
-      border-color: var(--green-dark);
-      box-shadow: 0 6px 16px rgba(8, 168, 107, .16);
-    }
-    [data-theme="dark"] .sponsor-slot-box {
-      border-color: var(--green-light);
-      background: linear-gradient(90deg, rgba(18, 62, 50, .85), rgba(16, 39, 44, .95) 50%, rgba(18, 62, 50, .85));
-      box-shadow: none;
-    }
-    .slot-megaphone { font-size: 27px; line-height: 1; flex: 0 0 auto; }
-    .slot-arrow { flex: 1 1 60px; max-width: 130px; height: 16px; display: flex; align-items: center; color: var(--green); }
-    [data-theme="dark"] .slot-arrow { color: var(--green-light); }
-    .slot-arrow svg { width: 100%; height: 16px; display: block; overflow: visible; }
-    .slot-center-text { text-align: center; flex: 0 0 auto; }
-    .slot-center-text strong { display: block; color: var(--heading); font-size: 17px; line-height: 1.15; font-weight: 800; letter-spacing: -.35px; }
-    .slot-center-text span { display: block; margin-top: 2px; color: var(--body); font-size: 12px; font-weight: 700; }
-
-    .sponsor-right-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-    .sponsor-cta {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 11px 20px;
-      border-radius: 999px;
-      border: 1.5px solid var(--green);
-      color: var(--heading);
-      background: linear-gradient(135deg, #b6ffdf, #58f0ad);
-      box-shadow: 0 4px 14px rgba(8, 168, 107, .22), inset 0 1px 1px rgba(255, 255, 255, .75);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: transform .2s, box-shadow .2s;
-    }
-    .sponsor-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(8, 168, 107, .34); }
-    .sponsor-orb-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      border: 1.5px solid var(--green);
-      color: #ffffff;
-      background: linear-gradient(145deg, var(--green), var(--green-dark));
-      box-shadow: 0 4px 12px rgba(8, 168, 107, .25);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
     /* LEFT WORKSPACE SIDEBAR */
     .sidebar {
       position: fixed;
       z-index: 150;
-      inset: var(--sponsor-height) auto 0 0;
+      inset: 0 auto 0 0;
       width: var(--sidebar-width);
-      height: calc(100vh - var(--sponsor-height));
-      height: calc(100dvh - var(--sponsor-height));
+      height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: 20px 16px 18px;
+      padding: 18px 14px 16px;
       overflow-y: auto;
       overflow-x: hidden;
       overscroll-behavior: contain;
@@ -239,80 +98,106 @@
     }
     .sidebar::-webkit-scrollbar { width: 5px; }
     .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-    .side-label { padding: 14px 13px 10px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
-    .side-nav { display: grid; gap: 7px; flex-shrink: 0; }
-    .side-link {
-      min-height: 47px;
+
+    .sidebar-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 8px 12px;
+      gap: 10px;
+      padding: 4px 8px 14px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+    }
+    .sidebar-logo {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--green);
+      background: radial-gradient(circle at 30% 25%, #5bffc8, var(--green) 65%, var(--green-dark));
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .sidebar-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .sidebar-brand-name { display: block; color: var(--heading); font-size: 14.5px; font-weight: 800; line-height: 1.15; letter-spacing: -.35px; }
+    .sidebar-brand-sub { display: block; margin-top: 2px; color: var(--green-dark); font-size: 9.5px; font-weight: 800; }
+    [data-theme="dark"] .sidebar-brand-sub { color: var(--green-light); }
+
+    .side-label { padding: 12px 12px 8px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .side-nav { display: grid; gap: 6px; }
+    .side-link {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 7px 11px;
       color: var(--body);
       text-decoration: none;
       border: 1px solid transparent;
-      border-radius: 15px;
+      border-radius: 14px;
       font-size: 12px;
       font-weight: 700;
-      transition: .2s ease;
+      transition: .18s ease;
     }
     .side-link:hover { background: var(--surface-soft); border-color: var(--border); transform: translateX(2px); }
-    .side-link.active { color: var(--green-dark); background: linear-gradient(100deg, var(--green-soft), #f4fff9); border-color: #b8f2d7; box-shadow: 0 5px 13px rgba(8, 168, 107, .11); }
+    .side-link.active { color: var(--green-dark); background: linear-gradient(100deg, var(--green-soft), #f4fff9); border-color: #b8f2d7; }
     [data-theme="dark"] .side-link.active { color: var(--green-light); background: var(--green-soft); border-color: #23654e; }
-    .nav-icon { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 12px; font-size: 17px; color: var(--green-dark); background: var(--green-soft); border: 1px solid var(--border); }
+    .nav-icon { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 11px; font-size: 16px; color: var(--green-dark); background: var(--green-soft); border: 1px solid var(--border); }
     [data-theme="dark"] .nav-icon { color: var(--green-light); }
-    .nav-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .sidebar-spacer { flex: 1 0 18px; min-height: 18px; }
+    .nav-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sidebar-spacer { flex: 1 0 14px; min-height: 14px; }
     .side-promo {
-      margin: 18px 6px 13px;
-      padding: 19px 14px;
-      flex-shrink: 0;
+      margin: 14px 4px 12px;
+      padding: 16px 12px;
       text-align: center;
-      border-radius: 23px;
+      border-radius: 20px;
       border: 1px solid #c7f5df;
-      background: radial-gradient(circle at 90% 10%, rgba(8, 168, 107, .18), transparent 34%), linear-gradient(145deg, var(--green-soft), var(--surface) 72%);
-      box-shadow: 0 8px 20px rgba(8, 168, 107, .10);
+      background: linear-gradient(145deg, var(--green-soft), var(--surface) 75%);
     }
     [data-theme="dark"] .side-promo { background: linear-gradient(145deg, var(--surface-soft), var(--surface)); border-color: #255c49; }
-    .promo-gift { margin-bottom: 8px; font-size: 34px; }
-    .side-promo h3 { margin: 0 0 8px; color: var(--heading); font-size: 13px; line-height: 1.5; font-weight: 800; }
-    .side-promo p { margin: 0 0 12px; color: var(--muted); font-size: 10px; line-height: 1.55; }
-    .promo-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 19px; border-radius: 999px; color: #ffffff; background: linear-gradient(135deg, var(--green), var(--green-dark)); text-decoration: none; font-size: 11px; font-weight: 800; box-shadow: 0 6px 14px rgba(8, 168, 107, .2); }
-    .support-card { display: flex; align-items: center; gap: 10px; margin: 0 6px; padding: 13px; flex-shrink: 0; border-radius: 17px; border: 1px solid var(--border); background: var(--surface-soft); text-decoration: none; }
-    .support-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 50%; color: var(--green-dark); background: var(--green-soft); font-size: 18px; }
+    .promo-gift { margin-bottom: 6px; font-size: 28px; }
+    .side-promo h3 { margin: 0 0 6px; color: var(--heading); font-size: 12.5px; line-height: 1.45; font-weight: 800; }
+    .side-promo p { margin: 0 0 10px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .promo-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 999px; color: #ffffff; background: linear-gradient(135deg, var(--green), var(--green-dark)); text-decoration: none; font-size: 11px; font-weight: 800; }
+    .support-card { display: flex; align-items: center; gap: 10px; margin: 0 4px; padding: 11px 12px; border-radius: 15px; border: 1px solid var(--border); background: var(--surface-soft); text-decoration: none; }
+    .support-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--green-dark); background: var(--green-soft); font-size: 16px; }
     [data-theme="dark"] .support-icon { color: var(--green-light); }
     .support-card strong { display: block; color: var(--heading); font-size: 11px; }
-    .support-card span:last-child { display: block; margin-top: 4px; color: var(--green); font-size: 10px; font-weight: 800; }
-    .sidebar-note { margin: 14px 8px 0; padding-bottom: 3px; color: var(--muted); font-size: 9px; text-align: center; }
+    .support-card span:last-child { display: block; margin-top: 2px; color: var(--green); font-size: 10px; font-weight: 800; }
+    .sidebar-note { margin: 12px 6px 0; color: var(--muted); font-size: 9px; text-align: center; }
 
     /* MAIN COLUMN + TOPBAR */
     .main-column { min-height: 100vh; margin-left: var(--sidebar-width); }
     .topbar {
       position: sticky;
-      top: var(--sponsor-height);
+      top: 0;
       z-index: 100;
-      min-height: 60px;
+      min-height: var(--topbar-height);
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 8px 28px;
+      gap: 12px;
+      padding: 6px 26px;
       background: color-mix(in srgb, var(--surface) 96%, transparent);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(16px);
     }
-    .mobile-menu-btn { display: none; width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 12px; color: var(--heading); background: var(--surface); }
+    .mobile-menu-btn { display: none; width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 11px; color: var(--heading); background: var(--surface); }
     .btn-back-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 35px;
-      padding: 0 14px;
+      min-height: 33px;
+      padding: 0 13px;
       border-radius: 999px;
       border: 1px solid var(--green);
       background: var(--green-soft);
       color: var(--green-dark);
       font-size: 11px;
       font-weight: 800;
-      transition: .18s ease;
     }
     [data-theme="dark"] .btn-back-pill { color: var(--green-light); }
     .btn-back-pill:hover { background: var(--green); color: #ffffff; }
@@ -321,24 +206,19 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       font-size: 11px;
       font-weight: 700;
       color: var(--muted);
     }
-    .breadcrumb a {
-      text-decoration: none;
-      color: var(--green-dark);
-      transition: color .18s;
-    }
+    .breadcrumb a { text-decoration: none; color: var(--green-dark); }
     [data-theme="dark"] .breadcrumb a { color: var(--green-light); }
-    .breadcrumb a:hover { text-decoration: underline; }
     .breadcrumb span.current { color: var(--heading); font-weight: 800; }
 
     .topbar-spacer { flex: 1; }
     .icon-btn {
-      min-height: 38px;
-      width: 38px;
+      min-height: 36px;
+      width: 36px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -346,15 +226,13 @@
       border-radius: 50%;
       color: var(--heading);
       background: var(--surface);
-      font-size: 16px;
-      box-shadow: 0 3px 9px rgba(8, 168, 107, .05);
+      font-size: 15px;
     }
-    .icon-btn:hover { border-color: var(--green); color: var(--green); }
 
     /* SHORTCUT JUMP BAR (10 SECTIONS) */
     .jump-strip {
       position: sticky;
-      top: calc(var(--sponsor-height) + 60px);
+      top: var(--topbar-height);
       z-index: 95;
       background: var(--surface-soft);
       border-bottom: 1px solid var(--border);
@@ -362,10 +240,10 @@
     .jump-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 8px clamp(16px, 2.4vw, 32px);
+      padding: 7px clamp(16px, 2.4vw, 32px);
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -374,13 +252,13 @@
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
-      padding: 6px 13px;
+      padding: 5.5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--heading);
       text-decoration: none;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       white-space: nowrap;
       transition: .16s ease;
@@ -395,231 +273,157 @@
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 22px clamp(16px, 2.4vw, 32px) 42px;
+      padding: 20px clamp(16px, 2.4vw, 32px) 44px;
     }
 
-    /* HERO BANNER: LEFT LINKS/BUTTONS + RIGHT LARGE LOGO ORB WITH CLOSE SUBTLE BLINK COINS */
+    /* --- PURANA MIDDLE CONTENT DESIGN (HERO + SINGLE-COLUMN 10 INFO CARDS) --- */
     .project-hero {
       position: relative;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.3fr .7fr;
+      grid-template-columns: minmax(0, 1.42fr) minmax(305px, .82fr);
       align-items: center;
-      gap: 24px;
-      padding: 32px 38px;
-      border: 1px solid #96ecd0;
-      border-radius: 26px;
+      gap: 22px;
+      padding: 24px 28px;
+      border: 1.5px solid #96ecd0;
+      border-radius: 22px;
       background:
-        radial-gradient(circle at 88% 18%, rgba(8, 168, 107, .22) 0 13%, transparent 13.2%),
-        linear-gradient(115deg, var(--banner-start) 0%, var(--banner-mid) 56%, var(--banner-end) 100%);
+        radial-gradient(circle at 88% 20%, rgba(8, 168, 107, .18), transparent 36%),
+        linear-gradient(110deg, var(--banner-start) 0%, var(--banner-mid) 52%, var(--banner-end) 100%);
       box-shadow: var(--shadow);
     }
-    .project-hero::after {
-      content: "";
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border: 1px solid rgba(8, 168, 107, .35);
-      border-radius: 50%;
-      right: 5%;
-      top: 4%;
-      pointer-events: none;
-    }
     [data-theme="dark"] .project-hero { border-color: #215d4c; }
-
-    .hero-eyebrow {
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .hero-logo-box {
+      width: 72px;
+      height: 72px;
+      flex: 0 0 72px;
+      border-radius: 19px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #1652f0;
+      border: 2px solid var(--green);
+      box-shadow: 0 6px 16px rgba(8, 168, 107, .16);
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 800;
+    }
+    .hero-logo-box img { width: 72%; height: 72%; object-fit: contain; display: block; }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .badge-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      border: 1px solid #8ce0c1;
-      background: var(--surface);
+      gap: 4px;
+      padding: 4px 11px;
       border-radius: 999px;
-      padding: 6px 13px;
-      color: var(--green-dark);
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    [data-theme="dark"] .hero-eyebrow { background: var(--green-soft); color: var(--green-light); border-color: #256f55; }
-
-    .project-hero h1 {
-      font-size: clamp(32px, 4.2vw, 48px);
-      line-height: 1.08;
-      letter-spacing: -.04em;
-      margin: 14px 0 10px;
-      color: var(--heading);
-      font-weight: 800;
-    }
-    .project-hero h1 span { color: var(--green); }
-
-    .project-hero p {
-      max-width: 650px;
-      color: var(--body);
-      margin: 0 0 16px;
-      font-size: 14.5px;
-      line-height: 1.65;
-      font-weight: 600;
-    }
-
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0 20px;
-    }
-    .hero-pill {
       background: var(--surface);
-      color: var(--heading);
-      border: 1px solid #b8f2d7;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 11px;
-      font-weight: 800;
+      color: var(--green-dark);
+      border: 1px solid #96ecd0;
     }
-    [data-theme="dark"] .hero-pill { border-color: #23654e; }
+    [data-theme="dark"] .badge-pill { background: var(--green-soft); color: var(--green-light); border-color: #256f55; }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
+    .hero-title-group h1 {
+      margin: 0 0 6px;
+      color: var(--heading);
+      font-size: clamp(24px, 2.5vw, 33px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -.6px;
+    }
+    .hero-title-group p {
+      margin: 0;
+      color: var(--body);
+      font-size: 13px;
+      line-height: 1.62;
+      font-weight: 600;
+      max-width: 740px;
+    }
+
+    /* PORTAL ACTION CARD */
+    .portal-action-card {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid #96ecd0;
+      box-shadow: 0 6px 16px rgba(8, 168, 107, .07);
+      display: grid;
       gap: 10px;
     }
-    .btn-hero-primary, .btn-hero-secondary {
+    [data-theme="dark"] .portal-action-card { border-color: #245f4d; }
+
+    .portal-meta-box {
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid #b8f2d7;
+    }
+    [data-theme="dark"] .portal-meta-box { border-color: #23654e; }
+    .portal-meta-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 2px;
+    }
+    .portal-meta-value {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--heading);
+      overflow-wrap: anywhere;
+    }
+
+    .btn-launch-primary {
+      width: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      padding: 11px 16px;
       border-radius: 999px;
-      padding: 12px 20px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      box-shadow: 0 6px 14px rgba(8, 168, 107, .22);
+      text-decoration: none;
       font-size: 12.5px;
       font-weight: 800;
-      text-decoration: none;
-      transition: transform .18s ease, box-shadow .18s ease;
+      transition: transform .18s ease;
     }
-    .btn-hero-primary {
-      background: linear-gradient(110deg, var(--green), var(--green-dark));
-      color: #ffffff;
-      box-shadow: 0 7px 16px rgba(8, 168, 107, .24);
-    }
-    .btn-hero-secondary {
-      background: var(--surface);
-      color: var(--heading);
-      border: 1px solid #96ecd0;
-    }
-    [data-theme="dark"] .btn-hero-secondary { border-color: #245f4d; }
-    .btn-hero-primary:hover, .btn-hero-secondary:hover { transform: translateY(-2px); }
+    .btn-launch-primary:hover { transform: translateY(-1px); }
 
-    /* RIGHT SIDE LARGE LOGO ORB + CLOSE SUBTLE BLINK POPULAR COINS */
-    .hero-art {
-      position: relative;
-      z-index: 1;
+    /* FULL-PAGE SINGLE-COLUMN STACK OF 10 SECTION BOXES */
+    .single-column-stack {
       display: grid;
-      place-items: center;
-      min-height: 220px;
-    }
-    .orb-cluster {
-      position: relative;
-      width: 224px;
-      height: 224px;
-      display: grid;
-      place-items: center;
-    }
-    .wallet-orb {
-      width: 196px;
-      height: 196px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at 35% 28%, #ffffff, #c9fff0 55%, #71ddbd);
-      box-shadow: 0 18px 35px rgba(8, 168, 107, .25);
-      border: 2px solid #8be5c7;
-    }
-    [data-theme="dark"] .wallet-orb {
-      background: radial-gradient(circle at 35% 28%, #1a473f, #11322c 65%, #0c2420);
-      border-color: #297a60;
-    }
-    .coinbase-emblem {
-      width: 112px;
-      height: 112px;
-      border-radius: 28px;
-      background: linear-gradient(145deg, #2764ff, #1652f0);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 12px 24px rgba(22, 82, 240, .28);
-      border: 2px solid rgba(255, 255, 255, .45);
-    }
-    .coinbase-c-ring {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      border: 14px solid #ffffff;
-      position: relative;
-    }
-    .coinbase-c-ring::after {
-      content: "";
-      position: absolute;
-      right: -15px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 24px;
-      height: 16px;
-      background: #1b59f6;
+      gap: 18px;
+      margin-top: 20px;
     }
 
-    @keyframes subtleCoinBlink {
-      0%, 100% {
-        opacity: 1;
-        transform: translateY(0px);
-      }
-      50% {
-        opacity: .68;
-        transform: translateY(-2px);
-      }
-    }
-
-    .near-coin {
-      position: absolute;
-      z-index: 2;
-      min-width: 44px;
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: -.2px;
-      border: 1px solid rgba(8, 168, 107, .35);
-      box-shadow: 0 4px 10px rgba(8, 168, 107, .14);
-      animation: subtleCoinBlink 3.4s ease-in-out infinite;
-    }
-    .near-base { top: 4px; left: 4px; background: #e3f0ff; color: #1652f0; animation-delay: 0s; }
-    .near-eth { top: 10px; right: 2px; background: #e7e2ff; color: #6346cf; animation-delay: .65s; }
-    .near-usdc { bottom: 10px; left: 2px; background: #e3fff3; color: #008556; animation-delay: 1.3s; }
-    .near-sol { bottom: 4px; right: 4px; background: #f3e8ff; color: #7e22ce; animation-delay: 1.95s; }
-
-    /* CLEAN EDITORIAL SECTIONS (1 TO 10 WITHOUT HEAVY BOXES) */
-    .editorial-flow {
-      display: grid;
-      gap: 24px;
-      margin-top: 22px;
-    }
-
-    .editorial-section {
-      padding: 22px 26px;
+    .info-card {
+      padding: 22px 24px;
       border-radius: 20px;
       background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: 0 8px 22px rgba(8, 168, 107, .05);
+      box-shadow: 0 8px 22px rgba(8, 168, 107, .06);
     }
-
     .card-heading {
       display: flex;
       align-items: center;
       gap: 10px;
       margin: 0 0 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
       color: var(--heading);
       font-size: 17.5px;
       font-weight: 800;
@@ -639,14 +443,14 @@
     }
     [data-theme="dark"] .card-heading-icon { color: var(--green-light); border-color: #256650; }
 
-    .editorial-section p {
+    .info-card p {
       margin: 0 0 11px;
       font-size: 13px;
-      line-height: 1.78;
+      line-height: 1.75;
       color: var(--body);
     }
-    .editorial-section p:last-child { margin-bottom: 0; }
-    .editorial-section code {
+    .info-card p:last-child { margin-bottom: 0; }
+    .info-card code {
       background: var(--surface-soft);
       padding: 2px 6px;
       border-radius: 5px;
@@ -656,37 +460,21 @@
       overflow-wrap: anywhere;
     }
 
-    .sub-heading {
-      margin: 16px 0 8px;
-      color: var(--heading);
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .clean-list {
-      margin: 6px 0 12px;
-      padding-left: 20px;
-      display: grid;
-      gap: 7px;
-      font-size: 12.8px;
-      line-height: 1.72;
-      color: var(--body);
-    }
-    .clean-list li strong { color: var(--heading); }
-
-    /* WEBSITE GREEN THEME — ONLY FOR IMPORTANT / KEY INFORMATION */
-    .important-callout {
-      margin: 14px 0;
-      padding: 13px 16px;
+    .notice-box {
+      margin-top: 12px;
+      padding: 14px 16px;
       border-radius: 14px;
-      border-left: 4px solid var(--green);
-      background: linear-gradient(110deg, var(--green-soft), color-mix(in srgb, var(--green-soft) 45%, var(--surface)));
-      color: var(--heading);
-      font-size: 12.5px;
-      line-height: 1.7;
+      border: 1px solid #f3d38b;
+      background: #fff8e8;
+      color: #704d0b;
+      font-size: 12.2px;
+      line-height: 1.68;
     }
-    .important-callout strong { color: var(--green-dark); }
-    [data-theme="dark"] .important-callout strong { color: var(--green-light); }
+    [data-theme="dark"] .notice-box {
+      background: #3c321d;
+      color: #f8df9f;
+      border-color: #78602b;
+    }
 
     .doc-links-row {
       display: flex;
@@ -714,99 +502,85 @@
       color: #ffffff;
     }
 
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .mini-box {
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid #b8f2d7;
+    }
+    [data-theme="dark"] .mini-box { border-color: #23654e; }
+    .mini-box h3 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--heading);
+    }
+    .mini-box p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.68;
+      color: var(--body);
+    }
+
     .stats-table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 12px;
-      background: var(--surface);
+      background: var(--surface-soft);
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1px solid #b8f2d7;
     }
+    [data-theme="dark"] .stats-table { border-color: #23654e; }
     .stats-table th, .stats-table td {
       padding: 12px 16px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       font-size: 12.5px;
-      line-height: 1.68;
+      line-height: 1.65;
     }
     .stats-table th {
-      background: var(--surface-soft);
+      background: var(--green-soft);
       color: var(--heading);
       font-weight: 800;
       width: 28%;
     }
     .stats-table td { color: var(--body); }
-    .stats-table tr.important-row th,
-    .stats-table tr.important-row td {
-      background: color-mix(in srgb, var(--green-soft) 55%, var(--surface));
-      color: var(--heading);
-    }
-    .stats-table tr.important-row th {
-      color: var(--green-dark);
-      border-left: 3px solid var(--green);
-    }
-    [data-theme="dark"] .stats-table tr.important-row th { color: var(--green-light); }
     .stats-table tr:last-child td, .stats-table tr:last-child th { border-bottom: none; }
 
-    /* POPULAR COINS / NETWORKS WITH SUBTLE BLINK */
-    .coin-stream {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0 14px;
-    }
-    .coin-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      background: var(--surface-soft);
-      color: var(--heading);
-      border: 1px solid var(--border);
-      animation: subtleCoinBlink 3.6s ease-in-out infinite;
-    }
-    .coin-chip.featured-coin {
-      background: var(--green-soft);
-      color: var(--green-dark);
-      border-color: var(--green);
-    }
-    [data-theme="dark"] .coin-chip.featured-coin { color: var(--green-light); }
-    .coin-chip:nth-child(2n) { animation-delay: .5s; }
-    .coin-chip:nth-child(3n) { animation-delay: 1s; }
-    .coin-chip:nth-child(4n) { animation-delay: 1.5s; }
-
-    .perm-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .perm-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .perm-pill {
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      background: var(--surface-soft);
-      color: var(--heading);
-      border: 1px solid var(--border);
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #b4edd6;
     }
+    [data-theme="dark"] .perm-pill { color: var(--green-light); border-color: #256650; }
 
-    /* CLEAN STEP FLOW (NO HEAVY BOXES) */
-    .steps-flow {
-      margin-top: 10px;
+    .steps-list {
       display: grid;
-      gap: 12px;
+      gap: 11px;
+      margin-top: 10px;
     }
-    .step-item {
+    .step-row {
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding-bottom: 11px;
-      border-bottom: 1px dashed var(--border);
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid #b8f2d7;
     }
-    .step-item:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
+    [data-theme="dark"] .step-row { border-color: #23654e; }
     .step-num {
       width: 28px;
       height: 28px;
@@ -818,23 +592,23 @@
       color: #ffffff;
       font-size: 12px;
       font-weight: 800;
-      margin-top: 2px;
     }
     .step-body h4 { margin: 0 0 4px; font-size: 13px; font-weight: 800; color: var(--heading); }
-    .step-body p { margin: 0; font-size: 12.4px; line-height: 1.7; color: var(--body); }
+    .step-body p { margin: 0; font-size: 12px; line-height: 1.68; color: var(--body); }
 
-    /* CLEAN FAQ ACCORDION */
-    .faq-list { display: grid; gap: 10px; margin-top: 10px; }
+    /* RICH FAQ ACCORDION */
+    .faq-list { display: grid; gap: 11px; }
     .faq-item {
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid #b8f2d7;
+      padding: 14px 18px;
       transition: .18s ease;
     }
-    .faq-item.important-faq {
-      border-left: 3.5px solid var(--green);
-      background: color-mix(in srgb, var(--green-soft) 35%, var(--surface));
+    [data-theme="dark"] .faq-item { border-color: #23654e; }
+    .faq-item[open] {
+      background: var(--surface);
+      box-shadow: 0 6px 18px rgba(8, 168, 107, .07);
     }
     .faq-item summary {
       font-size: 13.5px;
@@ -902,111 +676,46 @@
 
     .mobile-overlay { display: none; }
 
-    @media (prefers-reduced-motion: reduce) {
-      .near-coin, .coin-chip {
-        animation: none !important;
-      }
-    }
-
     @media(max-width: 1250px) {
       :root { --sidebar-width: 235px; }
-      .header-brand { min-width: 185px; }
-      .slot-arrow { display: none; }
     }
     @media(max-width: 1020px) {
-      .project-hero { grid-template-columns: 1fr; padding: 26px; }
-      .hero-art { min-height: 195px; }
-      .orb-cluster { width: 196px; height: 196px; }
-      .wallet-orb { width: 168px; height: 168px; }
-      .coinbase-emblem { width: 96px; height: 96px; border-radius: 24px; }
-      .coinbase-c-ring { width: 52px; height: 52px; border-width: 12px; }
+      .project-hero { grid-template-columns: 1fr; }
     }
     @media(max-width: 760px) {
-      :root { --sidebar-width: 258px; --sponsor-height: 56px; }
-      article[id] { scroll-margin-top: calc(var(--sponsor-height) + 106px); }
-      .jump-strip { top: calc(var(--sponsor-height) + 56px); }
-      .sponsor-inner { justify-content: space-between; gap: 8px; padding: 6px 10px; }
-      .header-brand { min-width: auto; gap: 7px; }
-      .header-logo { width: 31px; height: 31px; flex-basis: 31px; font-size: 12px; }
-      .header-brand-name { font-size: 11px; }
-      .header-brand-subtitle { font-size: 8px; }
-      .header-v-sep, .sponsor-orb-btn { display: none; }
-      .sponsor-slot-box { min-width: 0; height: 42px; padding: 4px 10px; justify-content: center; gap: 8px; }
-      .slot-megaphone { font-size: 17px; }
-      .slot-center-text strong { font-size: 11px; }
-      .slot-center-text span { font-size: 8px; }
-      .sponsor-cta { padding: 8px 11px; font-size: 9px; }
-
+      :root { --sidebar-width: 258px; --topbar-height: 54px; }
+      article[id] { scroll-margin-top: calc(var(--topbar-height) + 48px); }
       .sidebar { transform: translateX(-105%); box-shadow: 12px 0 35px rgba(0,0,0,.13); }
       body.menu-open .sidebar { transform: translateX(0); }
-      .mobile-overlay { position: fixed; inset: var(--sponsor-height) 0 0; z-index: 110; background: rgba(4,14,27,.42); }
+      .mobile-overlay { position: fixed; inset: 0; z-index: 110; background: rgba(4,14,27,.42); }
       body.menu-open .mobile-overlay { display: block; }
       .main-column { margin-left: 0; }
-      .topbar { min-height: 56px; padding: 8px 14px; }
-      .mobile-menu-btn { display: inline-grid; place-items: center; flex: 0 0 38px; }
+      .topbar { min-height: var(--topbar-height); padding: 6px 14px; }
+      .mobile-menu-btn { display: inline-grid; place-items: center; flex: 0 0 36px; }
 
-      main { padding: 18px clamp(14px, 3vw, 24px) 36px; }
-      .project-hero { padding: 20px 18px; }
-      .editorial-section { padding: 18px 18px; }
-    }
-    @media(max-width: 480px) {
-      .header-brand-subtitle, .slot-megaphone { display: none; }
-      .orb-cluster { width: 174px; height: 174px; }
-      .wallet-orb { width: 146px; height: 146px; }
-      .coinbase-emblem { width: 84px; height: 84px; border-radius: 20px; }
-      .coinbase-c-ring { width: 46px; height: 46px; border-width: 10px; }
+      main { padding: 14px clamp(14px, 3vw, 24px) 36px; }
+      .project-hero { padding: 18px 16px; }
+      .hero-identity { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .hero-logo-box { width: 64px; height: 64px; flex-basis: 64px; }
+      .mini-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
 <body data-theme="light">
-  <!-- TOP SPONSOR & BRAND BAR -->
-  <section class="sponsor-strip" aria-label="Sponsorship opportunity">
-    <div class="sponsor-inner">
-      <a href="../index.html" class="header-brand" translate="no">
-        <span class="header-logo">
-          <img src="../logos/tcn-logo.png" alt="Total Crypto Network logo" onerror="this.style.display='none';this.parentElement.textContent='TCN';">
-        </span>
-        <span>
-          <span class="header-brand-name">Total Crypto Hub</span>
-          <span class="header-brand-subtitle">by <b>Total Crypto Network</b></span>
-        </span>
-      </a>
-
-      <span class="header-v-sep" aria-hidden="true"></span>
-
-      <a class="sponsor-slot-box" href="../legal-pages/contact.html" aria-label="Sponsor Banner Area">
-        <span class="slot-megaphone" aria-hidden="true">📢</span>
-        <span class="slot-arrow" aria-hidden="true">
-          <svg viewBox="0 0 120 16" fill="none">
-            <line x1="118" y1="8" x2="4" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <polyline points="11,2 3,8 11,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <div class="slot-center-text">
-          <strong>Sponsor Banner Area</strong>
-          <span>728 &times; 90 px (or 970 &times; 90 px)</span>
-        </div>
-        <span class="slot-arrow" aria-hidden="true">
-          <svg viewBox="0 0 120 16" fill="none">
-            <line x1="2" y1="8" x2="116" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <polyline points="109,2 117,8 109,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-      </a>
-
-      <span class="header-v-sep" aria-hidden="true"></span>
-
-      <div class="sponsor-right-actions">
-        <a href="../legal-pages/contact.html" class="sponsor-cta">Become a Sponsor <span aria-hidden="true">→</span></a>
-        <a href="../legal-pages/contact.html" class="sponsor-orb-btn" title="Sponsor Details" aria-label="Sponsor Details">▼</a>
-      </div>
-    </div>
-  </section>
-
   <div class="app-shell">
     <!-- LEFT WORKSPACE SIDEBAR -->
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a href="../index.html" class="sidebar-brand" translate="no">
+        <span class="sidebar-logo">
+          <img src="../logos/tcn-logo.png" alt="Total Crypto Network logo" onerror="this.style.display='none';this.parentElement.textContent='TCN';">
+        </span>
+        <span>
+          <span class="sidebar-brand-name">Total Crypto Hub</span>
+          <span class="sidebar-brand-sub">by <b>Total Crypto Network</b></span>
+        </span>
+      </a>
+
       <div class="side-label">Workspace</div>
       <nav class="side-nav">
         <a href="../index.html" class="side-link">
@@ -1019,7 +728,7 @@
           <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Community Projects
         </a>
         <a href="../airdrop-pages/airdrops.html" class="side-link">
-          <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8H7.5a2.5 2.5 0 1 1 2.4-3.2C10.5 6 12 8 12 8Z"/><path d="M12 8h4.5a2.5 2.5 0 1 0-2.4-3.2C13.5 6 12 8 12 8Z"/></svg></span>Airdrops &amp; Campaigns
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 16 0Z"/><path d="M4 10 10 16M20 10 14 16M12 10v6"/><rect x="9" y="16" width="6" height="5" rx="1.2"/></svg></span>Airdrops &amp; Campaigns
         </a>
         <a href="../wallet-pages/wallets.html" class="side-link active" aria-current="page">
           <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 14h.01M3 5V4a2 2 0 0 1 2-2h13"/></svg></span>Wallets &amp; Exchanges
@@ -1042,7 +751,7 @@
         <span class="support-icon" aria-hidden="true">♧</span>
         <span><strong>Need Help?</strong><span>Contact Support →</span></span>
       </a>
-      <p class="sidebar-note">A research-led Web3 directory</p>
+      <p class="sidebar-note">An open Web3 directory portal</p>
     </aside>
 
     <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
@@ -1080,85 +789,89 @@
       </nav>
 
       <main>
-        <!-- HERO BANNER: LEFT LINKS/BUTTONS + RIGHT LARGE LOGO ORB WITH CLOSE SUBTLE BLINK COINS -->
+        <!-- ENLARGED MINT-GREEN & WHITE HERO BANNER WITH CLEAR LOGO & TEXT -->
         <section class="project-hero" aria-labelledby="walletTitle">
-          <div>
-            <span class="hero-eyebrow">✦ Self-Custody Wallet &amp; Base App · Total Crypto Hub</span>
-            <h1 id="walletTitle" class="notranslate" translate="no">Coinbase <span>Wallet</span></h1>
-            <p>Complete guide explaining what Coinbase Wallet is, how it relates to Base App and exchange accounts, its key features, gas and swap fee rules, network support by wallet type, self-custody control, setup steps, and practical safety rules.</p>
-            <div class="hero-pills">
-              <span class="hero-pill">✓ Self-Custody</span>
-              <span class="hero-pill">🌐 EVM + Base App</span>
-              <span class="hero-pill">🔍 Tx Previews</span>
-              <span class="hero-pill">🛡️ Risk Alerts</span>
-            </div>
-            <div class="hero-actions">
-              <a class="btn-hero-primary" href="https://www.coinbase.com/wallet/downloads" target="_blank" rel="noopener noreferrer">Official Wallet Downloads ↗</a>
-              <a class="btn-hero-secondary" href="https://help.coinbase.com/en/wallet" target="_blank" rel="noopener noreferrer">Wallet Help Center ↗</a>
+          <div class="hero-identity">
+            <div class="hero-logo-box" aria-label="Coinbase Wallet emblem">●</div>
+            <div class="hero-title-group">
+              <div class="hero-badges">
+                <span class="badge-pill">🔵 Self-Custody Wallet</span>
+                <span class="badge-pill">🌐 EVM + Base App</span>
+                <span class="badge-pill">🔎 Transaction Previews</span>
+                <span class="badge-pill">🛡️ Approval &amp; Risk Alerts</span>
+              </div>
+              <h1 id="walletTitle" class="notranslate" translate="no">Coinbase Wallet</h1>
+              <p>Complete guide explaining what Coinbase Wallet is, how it relates to Base App and exchange accounts, its key features, fees, network support by wallet type, self-custody control, setup steps, and safety practices.</p>
             </div>
           </div>
 
-          <div class="hero-art" aria-label="Coinbase Wallet emblem and popular networks">
-            <div class="orb-cluster">
-              <span class="near-coin near-base" aria-hidden="true">● BASE</span>
-              <span class="near-coin near-eth" aria-hidden="true">◆ ETH</span>
-              <span class="near-coin near-usdc" aria-hidden="true">$ USDC</span>
-              <span class="near-coin near-sol" aria-hidden="true">◎ SOL</span>
-              <div class="wallet-orb">
-                <div class="coinbase-emblem" aria-hidden="true">
-                  <div class="coinbase-c-ring"></div>
-                </div>
-              </div>
+          <!-- COMPACT PORTAL ACTION CARD -->
+          <div class="portal-action-card">
+            <div class="portal-meta-box">
+              <span class="portal-meta-label">OFFICIAL DOWNLOADS &amp; WALLET MODEL</span>
+              <span class="portal-meta-value notranslate" translate="no">coinbase.com/wallet/downloads • Self-Custody</span>
             </div>
+
+            <a class="btn-launch-primary" href="https://www.coinbase.com/wallet/downloads" target="_blank" rel="noopener noreferrer">
+              🌐 Official Coinbase Wallet Download →
+            </a>
           </div>
         </section>
 
-        <!-- CLEAN EDITORIAL FLOW (10 SECTIONS WITHOUT HEAVY BOXES) -->
-        <div class="editorial-flow">
+        <!-- FULL-PAGE SINGLE-COLUMN STACK OF 10 SECTION BOXES -->
+        <div class="single-column-stack">
           <!-- 1. OVERVIEW -->
-          <article class="editorial-section" id="overview">
+          <article class="info-card" id="overview">
             <h2 class="card-heading">
               <span class="card-heading-icon">🔵</span>
 1. Overview
             </h2>
             <p><strong>Coinbase Wallet</strong> is a <strong>self-custody (non-custodial)</strong> wallet where you control your wallet keys or recovery credentials rather than keeping funds inside a custodial exchange account. It lets you manage supported digital assets and NFTs and interact with onchain applications without requiring a Coinbase.com exchange account.</p>
             <p>Do not confuse Coinbase Wallet with a regular Coinbase exchange account. In Coinbase's product lineup, the mobile wallet experience is branded as <strong>Base App</strong>, while the browser extension continues to be listed as <strong>Coinbase Wallet</strong>. Always check Coinbase's official download page for current app and extension details.</p>
-
-            <h3 class="sub-heading">What It Helps You Do</h3>
-            <ul class="clean-list">
-              <li><strong>Self-Custody Asset &amp; NFT Management:</strong> Manage supported tokens and collectibles directly from your own non-custodial wallet.</li>
-              <li><strong>Onchain dApp Access:</strong> Connect to decentralized applications without needing a Coinbase.com exchange account.</li>
-              <li><strong>Transaction Previews &amp; Control:</strong> Inspect estimated transaction previews and manage dApp approvals before signing.</li>
-            </ul>
-
-            <h3 class="sub-heading">What to Keep in Mind</h3>
-            <ul class="clean-list">
-              <li><strong>Backup &amp; Verification Responsibility:</strong> Self-custody means full responsibility for backups, network checks, and approvals.</li>
-              <li><strong>Wallet-Type Network Differences:</strong> Supported networks vary depending on whether you use a Smart Wallet (passkey), Email/Social login wallet, or Mnemonic wallet.</li>
-            </ul>
-
-            <div class="important-callout">
-              <strong>Network-Support Update (15 August 2026):</strong> Coinbase states that its Classic Wallet closed on 15 August 2026 and lists several older networks as unsupported in the current wallet. Sending funds on an unsupported network can result in permanent loss—always verify current supported networks and migration guidance before moving assets.
+            <div class="mini-grid">
+              <div class="mini-box">
+                <h3>✅ What It Helps You Do</h3>
+                <p>Manage supported tokens and collectibles, connect to onchain apps, view estimated transaction previews, and control your wallet access directly.</p>
+              </div>
+              <div class="mini-box">
+                <h3>⚠️ What to Keep in Mind</h3>
+                <p>Self-custody means full responsibility for backups, network checks, and approvals—and supported networks vary by wallet type and recent platform updates.</p>
+              </div>
+            </div>
+            <div class="notice-box">
+              <strong>⚠️ Network-Support Update (15 August 2026):</strong> Coinbase states that its Classic Wallet closed on 15 August 2026 and lists several older networks as unsupported in the current wallet. Sending funds on an unsupported network can result in loss—always verify current supported networks and migration guidance before moving assets.
             </div>
           </article>
 
           <!-- 2. KEY FEATURES -->
-          <article class="editorial-section" id="key-features">
+          <article class="info-card" id="key-features">
             <h2 class="card-heading">
               <span class="card-heading-icon">⭐</span>
 2. Key Features
             </h2>
             <p>Coinbase Wallet offers core features for self-custody asset management and onchain interaction:</p>
-            <ul class="clean-list">
-              <li><strong>Transaction Preview &amp; Approval Alerts:</strong> Displays estimated token balance changes and token-approval details before confirming supported dApp transactions (noted by Coinbase as supported on Ethereum and Polygon; previews are estimates, not a safety guarantee).</li>
-              <li><strong>dApp Blocklist &amp; Permission Control:</strong> Can display warnings for applications flagged as potentially malicious and lets you review and manage connected dApp permissions.</li>
-              <li><strong>NFT &amp; Multi-Network Asset Support:</strong> Supports holding and viewing supported tokens and NFTs across compatible networks depending on your selected wallet type.</li>
-              <li><strong>Hardware Wallet Support:</strong> The browser extension supports connecting hardware signers such as Ledger for additional signing protection.</li>
-            </ul>
+            <div class="mini-grid">
+              <div class="mini-box">
+                <h3>🔎 Transaction Preview &amp; Approval Alerts</h3>
+                <p>Displays estimated token balance changes and token-approval details before confirming supported dApp transactions (noted by Coinbase as supported on Ethereum and Polygon; previews are estimates, not a safety guarantee).</p>
+              </div>
+              <div class="mini-box">
+                <h3>🚫 dApp Blocklist &amp; Permission Control</h3>
+                <p>Can display warnings for applications flagged as potentially malicious and lets you review and manage connected dApp permissions.</p>
+              </div>
+              <div class="mini-box">
+                <h3>🖼️ NFT &amp; Multi-Network Asset Support</h3>
+                <p>Supports holding and viewing supported tokens and NFTs across compatible networks depending on your selected wallet type.</p>
+              </div>
+              <div class="mini-box">
+                <h3>🔒 Hardware Wallet Support</h3>
+                <p>The browser extension supports connecting hardware signers such as Ledger for additional signing protection.</p>
+              </div>
+            </div>
           </article>
 
           <!-- 3. FEE -->
-          <article class="editorial-section" id="fee">
+          <article class="info-card" id="fee">
             <h2 class="card-heading">
               <span class="card-heading-icon">💸</span>
 3. Fee
@@ -1170,7 +883,7 @@
                   <th>Wallet Setup &amp; Viewing</th>
                   <td>Downloading and creating or viewing a self-custody wallet is free; you do not pay a recurring fee just to hold a wallet.</td>
                 </tr>
-                <tr class="important-row">
+                <tr>
                   <th>Network / Gas Fees</th>
                   <td>Onchain transfers, token approvals, and contract actions require network gas paid in the active chain's native token (such as ETH on Ethereum or Base).</td>
                 </tr>
@@ -1187,48 +900,17 @@
           </article>
 
           <!-- 4. NETWORK SUPPORT -->
-          <article class="editorial-section" id="network-support">
+          <article class="info-card" id="network-support">
             <h2 class="card-heading">
               <span class="card-heading-icon">🌐</span>
-4. Network Support &amp; Wallet Types
+4. Network Support
             </h2>
             <p>Network availability depends on which type of wallet you create or use. Do not assume every wallet type supports every chain:</p>
-
-            <h3 class="sub-heading">Popular Networks &amp; Major Ecosystems</h3>
-            <div class="coin-stream" aria-label="Popular cryptocurrencies and networks">
-              <span class="coin-chip featured-coin">● Base</span>
-              <span class="coin-chip featured-coin">◆ Ethereum (ETH)</span>
-              <span class="coin-chip featured-coin">◈ Arbitrum (ARB)</span>
-              <span class="coin-chip featured-coin">🔴 Optimism (OP)</span>
-              <span class="coin-chip">🟣 Polygon (POL)</span>
-              <span class="coin-chip">🟡 BNB Chain (BNB)</span>
-              <span class="coin-chip">🔺 Avalanche C-Chain</span>
-              <span class="coin-chip">💵 USDC &amp; USDT</span>
-              <span class="coin-chip">◎ Solana (Wallet-Type Dependent)</span>
-              <span class="coin-chip">₿ Bitcoin (Wallet-Type Dependent)</span>
-            </div>
-
-            <div class="important-callout">
-              <strong>Important Compatibility Rule:</strong> Smart Wallets (Passkey) support EVM-compatible networks only and do <strong>not</strong> support Bitcoin or Solana, whereas Email/Social Login and Mnemonic wallets support EVM networks alongside Solana and Bitcoin.
-            </div>
-
-            <div class="perm-pills">
-              <span class="perm-pill">Base</span>
-              <span class="perm-pill">Ethereum</span>
-              <span class="perm-pill">Arbitrum</span>
-              <span class="perm-pill">Optimism</span>
-              <span class="perm-pill">Polygon</span>
-              <span class="perm-pill">Avalanche C-Chain</span>
-              <span class="perm-pill">BNB Chain</span>
-              <span class="perm-pill">Monad &amp; Zora</span>
-              <span class="perm-pill">Bitcoin &amp; Solana (Select Types)</span>
-            </div>
-
             <table class="stats-table">
               <tbody>
-                <tr class="important-row">
+                <tr>
                   <th>Smart Wallet (Passkey)</th>
-                  <td>Supports EVM-compatible networks; does <strong>not</strong> support Bitcoin or Solana.</td>
+                  <td>Supports EVM-compatible networks; does not support Bitcoin or Solana.</td>
                 </tr>
                 <tr>
                   <th>Email / Social Login Wallet</th>
@@ -1247,58 +929,64 @@
           </article>
 
           <!-- 5. CUSTODY & CONTROL -->
-          <article class="editorial-section" id="custody-control">
+          <article class="info-card" id="custody-control">
             <h2 class="card-heading">
               <span class="card-heading-icon">🗝️</span>
 5. Custody &amp; Control
             </h2>
             <p>Coinbase Wallet is a <strong>self-custody</strong> wallet, meaning you control your wallet access rather than a custodial exchange holding your keys:</p>
-            <ul class="clean-list">
-              <li><strong>Recovery Phrase &amp; Backup Access:</strong> Your recovery phrase or backup credentials control access to your self-custody wallet. Keep backups private and offline where required.</li>
-              <li><strong>No Exchange-Style Recovery by Support:</strong> Coinbase does not have access to your self-custody recovery phrase and cannot reverse blockchain transfers once confirmed.</li>
-            </ul>
+            <div class="mini-grid">
+              <div class="mini-box">
+                <h3>📜 Recovery Phrase &amp; Backup Access</h3>
+                <p>Your recovery phrase or backup credentials control access to your self-custody wallet. Keep backups private and offline where required.</p>
+              </div>
+              <div class="mini-box">
+                <h3>🚫 No Exchange-Style Recovery by Support</h3>
+                <p>Coinbase does not have access to your self-custody recovery phrase and cannot reverse blockchain transfers once confirmed.</p>
+              </div>
+            </div>
           </article>
 
           <!-- 6. HOW TO USE -->
-          <article class="editorial-section" id="how-to-use">
+          <article class="info-card" id="how-to-use">
             <h2 class="card-heading">
               <span class="card-heading-icon">🛠️</span>
 6. How to Use
             </h2>
             <p>Because app naming and onboarding flows evolve, follow these steps starting from official sources:</p>
-            <div class="steps-flow">
-              <div class="step-item">
+            <div class="steps-list">
+              <div class="step-row">
                 <span class="step-num">1</span>
                 <div class="step-body">
-                  <h4>Step 1: Open the Official Download Page</h4>
+                  <h4>Open the Official Download Page</h4>
                   <p>Visit <code>coinbase.com/wallet/downloads</code> directly instead of clicking unverified links or ads.</p>
                 </div>
               </div>
-              <div class="step-item">
+              <div class="step-row">
                 <span class="step-num">2</span>
                 <div class="step-body">
-                  <h4>Step 2: Choose Your Device &amp; Current Option</h4>
+                  <h4>Choose Your Device &amp; Current Option</h4>
                   <p>Select Base App for mobile or the Coinbase Wallet browser extension for desktop browsers as listed on the official page.</p>
                 </div>
               </div>
-              <div class="step-item">
+              <div class="step-row">
                 <span class="step-num">3</span>
                 <div class="step-body">
-                  <h4>Step 3: Create or Import Your Wallet</h4>
+                  <h4>Create or Import Your Wallet</h4>
                   <p>Follow the setup flow for your chosen wallet type and configure a strong local lock/passcode.</p>
                 </div>
               </div>
-              <div class="step-item">
+              <div class="step-row">
                 <span class="step-num">4</span>
                 <div class="step-body">
-                  <h4>Step 4: Secure Your Backup Credentials</h4>
+                  <h4>Secure Your Backup Credentials</h4>
                   <p>Complete the backup step for your wallet type and store recovery details safely—never share them or paste them into websites or chats.</p>
                 </div>
               </div>
-              <div class="step-item">
+              <div class="step-row">
                 <span class="step-num">5</span>
                 <div class="step-body">
-                  <h4>Step 5: Verify Network, Address &amp; Test First</h4>
+                  <h4>Verify Network, Address &amp; Test First</h4>
                   <p>Confirm the network, address format, and transaction preview, and start with a small test transfer before moving larger amounts.</p>
                 </div>
               </div>
@@ -1306,7 +994,7 @@
           </article>
 
           <!-- 7. SECURITY -->
-          <article class="editorial-section" id="security">
+          <article class="info-card" id="security">
             <h2 class="card-heading">
               <span class="card-heading-icon">🛡️</span>
 7. Security
@@ -1314,13 +1002,13 @@
             <p>Protect your funds by combining official downloads and careful checks with disciplined habits:</p>
             <table class="stats-table">
               <tbody>
-                <tr class="important-row">
-                  <th>Never Share Recovery Phrase</th>
-                  <td>Never share your <strong>recovery phrase</strong> or keys with anyone—including anyone claiming to be support. Never type it into a website or chat.</td>
-                </tr>
                 <tr>
                   <th>Use a Secondary Wallet</th>
                   <td>Use a <strong>secondary wallet</strong> with limited funds when testing new dApps, claims, or unfamiliar links so your main wallet stays isolated.</td>
+                </tr>
+                <tr>
+                  <th>Never Share Recovery Phrase</th>
+                  <td>Never share your <strong>recovery phrase</strong> or keys with anyone—including anyone claiming to be support. Never type it into a website or chat.</td>
                 </tr>
                 <tr>
                   <th>Check Previews &amp; Token Approvals</th>
@@ -1335,7 +1023,7 @@
           </article>
 
           <!-- 8. PLATFORMS -->
-          <article class="editorial-section" id="platforms">
+          <article class="info-card" id="platforms">
             <h2 class="card-heading">
               <span class="card-heading-icon">📱</span>
 8. Platforms
@@ -1349,16 +1037,22 @@
           </article>
 
           <!-- 9. GUIDE CHECKLIST -->
-          <article class="editorial-section" id="guide-checklist">
+          <article class="info-card" id="guide-checklist">
             <h2 class="card-heading">
               <span class="card-heading-icon">✅</span>
 9. Guide Checklist
             </h2>
-            <p>Use this quick checklist before signing a transaction, swapping, or connecting to a dApp:</p>
-            <ul class="clean-list">
-              <li><strong>Before Sending or Swapping:</strong> Confirm your wallet type supports the target network, check native gas balance, verify the recipient/contract address, and test with a small amount first.</li>
-              <li><strong>Before Connecting to New dApps:</strong> Open official URLs directly, use a secondary wallet for exploration, inspect token approval requests, and never share recovery details.</li>
-            </ul>
+            <p>Use this quick text checklist (no video needed) before signing a transaction, swapping, or connecting to a dApp:</p>
+            <div class="mini-grid">
+              <div class="mini-box">
+                <h3>✔ Before Sending or Swapping</h3>
+                <p>Confirm your wallet type supports the target network, check native gas balance, verify the recipient/contract address, and test with a small amount first.</p>
+              </div>
+              <div class="mini-box">
+                <h3>✔ Before Connecting to New dApps</h3>
+                <p>Open official URLs directly, use a secondary wallet for exploration, inspect token approval requests, and never share recovery details.</p>
+              </div>
+            </div>
             <div class="doc-links-row">
               <a class="doc-link-pill" href="https://www.coinbase.com/wallet/downloads" target="_blank" rel="noopener noreferrer">🌐 Official Downloads →</a>
               <a class="doc-link-pill" href="https://help.coinbase.com/en/wallet" target="_blank" rel="noopener noreferrer">🛟 Wallet Help Center →</a>
@@ -1367,7 +1061,7 @@
           </article>
 
           <!-- 10. FAQ -->
-          <article class="editorial-section" id="faq">
+          <article class="info-card" id="faq">
             <h2 class="card-heading">
               <span class="card-heading-icon">❓</span>
 10. FAQ
@@ -1397,7 +1091,7 @@
                 </div>
               </details>
 
-              <details class="faq-item important-faq">
+              <details class="faq-item">
                 <summary>4. Which networks are supported across different wallet types?</summary>
                 <div class="faq-body">
                   <p><strong>What is supported:</strong> Smart wallets (passkey) support EVM-compatible networks (not Bitcoin or Solana), while email/social login and mnemonic wallets also support Bitcoin and Solana per Coinbase's current network guide.</p>
@@ -1405,7 +1099,7 @@
                 </div>
               </details>
 
-              <details class="faq-item important-faq">
+              <details class="faq-item">
                 <summary>5. What happened on 15 August 2026 regarding network support?</summary>
                 <div class="faq-body">
                   <p><strong>What happened:</strong> Coinbase states that its Classic Wallet closed on 15 August 2026 and lists several older networks as unsupported in the current wallet.</p>
@@ -1429,7 +1123,7 @@
                 </div>
               </details>
 
-              <details class="faq-item important-faq">
+              <details class="faq-item">
                 <summary>8. Can Coinbase support recover my recovery phrase or reverse a transfer?</summary>
                 <div class="faq-body">
                   <p><strong>What to know:</strong> Coinbase states it does not have access to your self-custody recovery phrase, and confirmed blockchain transfers cannot simply be undone.</p>
@@ -1499,7 +1193,7 @@
     function initScrollSpyTabs() {
       const tabs = Array.from(document.querySelectorAll('.jump-tab'));
       const jumpInner = document.getElementById('jumpInner');
-      const sections = Array.from(document.querySelectorAll('.editorial-flow > article[id]'));
+      const sections = Array.from(document.querySelectorAll('.single-column-stack > article[id]'));
       if (!tabs.length || !sections.length) return;
 
       const tabById = new Map();
@@ -1526,7 +1220,7 @@
       let scrollTicking = false;
       function updateOnScroll() {
         scrollTicking = false;
-        const headerOffset = 155;
+        const headerOffset = 120;
         let currentId = sections[0].id;
 
         for (const section of sections) {
