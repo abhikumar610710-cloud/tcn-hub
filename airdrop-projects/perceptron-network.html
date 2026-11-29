@@ -1,382 +1,2125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perceptron Network Architecture & AI Node Research | Total Crypto Hub</title>
-    <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-body: #f8fafc;
-            --bg-surface: #ffffff;
-            --header-bg: rgba(255, 255, 255, 0.95);
-            --border-color: #e2e8f0;
-            --text-heading: #0f172a;
-            --text-body: #1e293b;
-            --text-muted: #475569;
-            --accent-primary: #059669; 
-            --accent-hover: #047857;
-            --card-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.05);
-            --container-max-width: 1040px;
-        }
-        [data-theme="dark"] {
-            --bg-body: #070a12;
-            --bg-surface: #0b1120;
-            --header-bg: rgba(11, 17, 32, 0.95);
-            --border-color: #1e293b;
-            --text-heading: #f8fafc;
-            --text-body: #e2e8f0;
-            --text-muted: #94a3b8;
-            --accent-primary: #10b981; 
-            --accent-hover: #34d399;
-            --card-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.4);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
-        body { background: var(--bg-body); color: var(--text-body); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
-        .site-container { width: 100%; max-width: var(--container-max-width); margin: 0 auto; padding: 0 20px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Perceptron Network guide: distributed AI data layer, lightweight browser and mobile node setup, loyalty points & quests, safety rules, team & links, and FAQ on Total Crypto Hub.">
+  <meta name="keywords" content="Perceptron Network, D3L8F0XL, perceptrons.xyz, AI node, DePIN, Total Crypto Hub">
+  <meta name="theme-color" content="#c9ffea">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <title>Perceptron Network — AI Data Layer, Loyalty Quests &amp; Node Guide | Total Crypto Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 
-        /* Standard Hub Header */
-        header { background: var(--header-bg); border-bottom: 1px solid var(--border-color); padding: 14px 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); }
-        .header-inner { display: flex; justify-content: space-between; align-items: center; }
-        .logo-box { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--bg-surface); border: 1.5px solid var(--accent-primary); flex-shrink: 0; }
-        .logo-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-        .logo-text h1 { font-size: 17px; color: var(--text-heading); font-weight: 800; line-height: 1.1; }
-        .logo-text span { font-size: 11px; color: var(--text-muted); font-weight: 500; }
-        .logo-text b { color: var(--accent-primary); }
+  <!-- Instant Anti-Flash Theme Script -->
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } catch (e) {}
+    })();
+  </script>
 
-        .header-right { display: flex; align-items: center; gap: 14px; }
-        .theme-toggle-btn { background: transparent; border: none; font-size: 18px; cursor: pointer; color: var(--text-heading); padding: 4px; display: flex; align-items: center; justify-content: center; }
-        
-        /* Green Capsule Back Button */
-        .btn-back-capsule {
-            background: var(--accent-primary);
-            color: white;
-            text-decoration: none;
-            font-size: 12.5px;
-            font-weight: 700;
-            padding: 8px 18px;
-            border-radius: 50px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
-            transition: all 0.2s;
-            cursor: pointer;
-            border: none;
-        }
-        .btn-back-capsule:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #e8fcf3;
+      --bg-grad: linear-gradient(140deg, #dffbed 0%, #f2fff9 50%, #d1f5e6 100%);
+      --sidebar-bg: linear-gradient(180deg, #e4fcf1 0%, #d5f7e8 52%, #e4fcf1 100%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-soft: #ecfdf5;
+      --border: #7ee2be;
+      --border-soft: #b7eed8;
+      --heading: #0b2239;
+      --body: #233d54;
+      --muted: #567187;
+      --emerald: #047857;
+      --emerald-mid: #059669;
+      --emerald-bright: #10b981;
+      --mint-glow: #34d399;
+      --green: #08a86b;
+      --green-dark: #008556;
+      --green-light: #39e7a7;
+      --green-soft: #e3fff3;
+      --banner-start: #c9ffea;
+      --banner-mid: #f2fff9;
+      --banner-end: #c4fcef;
+      --topbar-height: 58px;
+      --sidebar-width: 258px;
+      --shadow-card: 0 10px 26px rgba(4, 120, 87, 0.09);
+      --shadow: 0 12px 32px rgba(8, 168, 107, 0.09);
+    }
 
-        main { flex: 1; padding: 32px 0 60px; }
+    /* LIGHTLY DARK (SOFT DIM MODE) */
+    [data-theme="dim"] {
+      color-scheme: dark;
+      --bg: #213a40;
+      --bg-grad: linear-gradient(145deg, #20383e 0%, #27454c 52%, #1f363c 100%);
+      --sidebar-bg: linear-gradient(180deg, #233e45 0%, #2a4a52 55%, #233e45 100%);
+      --surface: rgba(46, 79, 87, 0.88);
+      --surface-solid: #2d4f57;
+      --surface-soft: #355c65;
+      --border: #4b8f82;
+      --border-soft: #3d776c;
+      --heading: #f4fbf9;
+      --body: #dcebe7;
+      --muted: #b3cdc7;
+      --emerald: #34d399;
+      --emerald-mid: #10b981;
+      --emerald-bright: #6ee7b7;
+      --mint-glow: #34d399;
+      --green: #34d399;
+      --green-dark: #10b981;
+      --green-light: #6ee7b7;
+      --green-soft: #24464e;
+      --banner-start: #254249;
+      --banner-mid: #2d4f57;
+      --banner-end: #244047;
+      --shadow-card: 0 8px 20px rgba(10, 25, 29, 0.16);
+      --shadow: 0 8px 20px rgba(10, 25, 29, 0.16);
+    }
 
-        /* Top Hero Section */
-        .project-hero { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px; box-shadow: var(--card-shadow); margin-bottom: 24px; }
-        .hero-split-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-        
-        .hero-left { display: flex; align-items: center; gap: 16px; min-width: 280px; flex: 1; }
-        .hero-avatar { width: 68px; height: 68px; border-radius: 50%; overflow: hidden; border: 2px solid var(--accent-primary); flex-shrink: 0; padding: 2px; background: var(--bg-surface); }
-        .hero-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-        .hero-meta h1 { font-size: 24px; color: var(--text-heading); font-weight: 800; display: flex; align-items: center; gap: 8px; }
-        .hero-meta p { color: var(--text-muted); font-size: 13px; font-weight: 600; margin-top: 3px; }
-        .badge-verified { background: rgba(16, 185, 129, 0.12); color: var(--accent-primary); border: 1px solid rgba(16, 185, 129, 0.3); font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+    /* BALANCED MODERN DARK MODE */
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0e1b1f;
+      --bg-grad: linear-gradient(145deg, #0e1b1f 0%, #14262b 52%, #0d191d 100%);
+      --sidebar-bg: linear-gradient(180deg, #112025 0%, #162a30 55%, #112025 100%);
+      --surface: rgba(24, 43, 49, 0.92);
+      --surface-solid: #182b31;
+      --surface-soft: #1f363d;
+      --border: #2b685a;
+      --border-soft: #225247;
+      --heading: #f1faf7;
+      --body: #d3e5df;
+      --muted: #95b3ab;
+      --emerald: #10b981;
+      --emerald-mid: #34d399;
+      --emerald-bright: #6ee7b7;
+      --mint-glow: #34d399;
+      --green: #20d99a;
+      --green-dark: #0cad78;
+      --green-light: #5df0bd;
+      --green-soft: #123e34;
+      --banner-start: #0b2b27;
+      --banner-mid: #0f3530;
+      --banner-end: #0b2b27;
+      --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.25);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+    }
 
-        /* Hero Right Action Boxes */
-        .hero-right-boxes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-        
-        .action-box-ref {
-            background: var(--bg-body);
-            border: 1px solid var(--border-color);
-            padding: 8px 14px;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 140px;
-        }
-        .action-box-label { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-        .action-box-code-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .action-box-code { font-size: 14px; font-weight: 800; color: var(--text-heading); font-family: monospace; }
-        .btn-copy-code {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--accent-primary);
-            padding: 3px 8px;
-            border-radius: 5px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .btn-copy-code:hover { background: var(--accent-primary); color: white; border-color: var(--accent-primary); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    article[id] { scroll-margin-top: calc(var(--topbar-height) + 64px); }
 
-        .btn-launch-join {
-            background: var(--accent-primary);
-            color: white;
-            padding: 14px 22px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 13.5px;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
-            transition: all 0.2s;
-            height: 100%;
-            min-height: 52px;
-            white-space: nowrap;
-        }
-        .btn-launch-join:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg-grad);
+      color: var(--body);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
 
-        /* Stats Grid */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-color); }
-        .stat-box { background: var(--bg-body); border: 1px solid var(--border-color); padding: 14px 16px; border-radius: 10px; }
-        .stat-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
-        .stat-value { font-size: 16px; font-weight: 800; color: var(--text-heading); }
-        .stat-value.highlight { color: var(--accent-primary); }
+    /* ==========================================
+       0. THIN GLOBAL TOP BAR (PERMANENT SHELL)
+       ========================================== */
+    .global-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 210;
+      height: var(--topbar-height);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(95deg, #c9ffea 0%, #f2fff9 50%, #c4fcef 100%);
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 4px 16px rgba(4, 120, 87, 0.08);
+    }
+    [data-theme="dim"] .global-topbar {
+      background: linear-gradient(95deg, #254249 0%, #2d4f57 50%, #244047 100%);
+    }
+    [data-theme="dark"] .global-topbar {
+      background: linear-gradient(95deg, #122227 0%, #182d33 50%, #112025 100%);
+      border-bottom-color: var(--border);
+    }
 
-        /* Content Cards */
-        .content-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px; box-shadow: var(--card-shadow); margin-bottom: 24px; }
-        .section-title { font-size: 18px; font-weight: 800; color: var(--text-heading); margin-bottom: 14px; border-left: 4px solid var(--accent-primary); padding-left: 10px; }
-        .desc-text { font-size: 14px; line-height: 1.7; color: var(--text-body); font-weight: 500; margin-bottom: 14px; }
-        .desc-text b { color: var(--text-heading); font-weight: 800; }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
 
-        .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
-        .arch-box { background: var(--bg-body); border: 1px solid var(--border-color); padding: 18px; border-radius: 12px; }
-        .arch-title { font-size: 14px; font-weight: 800; color: var(--text-heading); margin-bottom: 6px; }
-        .arch-desc { font-size: 13px; line-height: 1.6; color: var(--text-muted); font-weight: 500; }
+    .menu-toggle-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      place-items: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--heading);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    [data-theme="dim"] .menu-toggle-btn,
+    [data-theme="dark"] .menu-toggle-btn {
+      background: var(--surface-solid);
+    }
 
-        /* Video Section */
-        .video-wrapper {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: #000;
-            margin-top: 16px;
-        }
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
+    .topbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+    }
 
-        footer { padding: 24px 0; text-align: center; border-top: 1px solid var(--border-color); background: var(--bg-surface); margin-top: auto; }
-        .footer-links a { color: var(--text-muted); text-decoration: none; margin: 0 10px; font-size: 12px; font-weight: 600; }
-        .footer-links a:hover { color: var(--accent-primary); }
-    </style>
+    .brand-orb {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 2px solid #059669;
+      background: radial-gradient(circle at 30% 25%, #6ee7b7, #059669 65%, #064e3b);
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .brand-orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .brand-text-wrap { min-width: 0; }
+    .brand-title {
+      display: block;
+      color: var(--heading);
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      margin-top: 2px;
+      color: var(--emerald);
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    [data-theme="dim"] .brand-sub,
+    [data-theme="dark"] .brand-sub { color: var(--emerald-bright); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .sponsor-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--emerald-mid);
+      background: rgba(255, 255, 255, 0.88);
+      color: #065f46;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .sponsor-pill-btn:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+    }
+    [data-theme="dim"] .sponsor-pill-btn,
+    [data-theme="dark"] .sponsor-pill-btn {
+      background: var(--surface-solid);
+      color: #6ee7b7;
+      border-color: var(--border);
+    }
+
+    .partner-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.24);
+      white-space: nowrap;
+      transition: transform 0.18s ease;
+    }
+    .partner-pill-btn:hover { transform: translateY(-1px); }
+
+    .top-circle-btn {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--heading);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      box-shadow: 0 3px 10px rgba(4, 120, 87, 0.1);
+    }
+    [data-theme="dim"] .top-circle-btn,
+    [data-theme="dark"] .top-circle-btn {
+      background: var(--surface-solid);
+      border-color: var(--border);
+    }
+
+    .community-wrap,
+    .theme-wrap { position: relative; }
+
+    .community-pop,
+    .theme-pop {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 260;
+      min-width: 190px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+    }
+    .community-pop.show,
+    .theme-pop.show { display: block; }
+
+    .community-pop a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--heading);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .community-pop a:last-child { border-bottom: 0; }
+    .community-pop a:hover { background: var(--surface-soft); color: var(--emerald); }
+
+    .theme-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 0;
+      border-bottom: 1px solid var(--border-soft);
+      background: transparent;
+      color: var(--heading);
+      font-size: 11.8px;
+      font-weight: 700;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .theme-option-btn:last-child { border-bottom: 0; }
+    .theme-option-btn:hover { background: var(--surface-soft); color: var(--emerald); }
+    .theme-option-btn.active {
+      background: var(--surface-soft);
+      color: var(--emerald);
+      font-weight: 800;
+    }
+    .theme-opt-check {
+      font-size: 12px;
+      font-weight: 900;
+      opacity: 0;
+    }
+    .theme-option-btn.active .theme-opt-check { opacity: 1; }
+
+    .app-shell {
+      min-height: 100vh;
+      padding-top: var(--topbar-height);
+    }
+
+    /* ==========================================
+       1. MINT-GREEN SIDEBAR (PERMANENT SHELL)
+       ========================================== */
+    .sidebar {
+      position: fixed;
+      z-index: 160;
+      top: var(--topbar-height);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      height: calc(100vh - var(--topbar-height));
+      height: calc(100dvh - var(--topbar-height));
+      display: flex;
+      flex-direction: column;
+      padding: 14px 13px 15px;
+      background: var(--sidebar-bg);
+      border-right: 1.5px solid var(--border);
+      box-shadow: 8px 0 28px rgba(4, 120, 87, 0.07);
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: transform 0.25s ease;
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+    .side-nav {
+      display: grid;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .side-link {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 7px 11px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      color: var(--heading);
+      text-decoration: none;
+      font-size: 12.2px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .side-link:hover {
+      background: rgba(255, 255, 255, 0.68);
+      border-color: var(--border);
+      transform: translateX(2px);
+    }
+    [data-theme="dim"] .side-link:hover,
+    [data-theme="dark"] .side-link:hover {
+      background: rgba(52, 211, 153, 0.14);
+    }
+
+    .side-link.active {
+      color: #ffffff;
+      background: linear-gradient(95deg, #047857 0%, #10b981 58%, #34d399 100%);
+      border-color: #059669;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+    }
+    .side-link.active::after {
+      content: "›";
+      margin-left: auto;
+      font-size: 16px;
+      font-weight: 800;
+      opacity: 0.92;
+    }
+
+    .nav-icon {
+      width: 31px;
+      height: 31px;
+      flex: 0 0 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(4, 120, 87, 0.08);
+    }
+    .nav-icon svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .side-link.active .nav-icon {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .nav-home { color: #047857; background: #ffffff; }
+    .nav-depin { color: #0284c7; background: #e0f2fe; }
+    .nav-community { color: #7c3aed; background: #ede9fe; }
+    .nav-airdrop { color: #ea580c; background: #ffedd5; }
+    .nav-wallet { color: #9333ea; background: #f3e8ff; }
+    .nav-checker { color: #0d9488; background: #ccfbf1; }
+    .nav-calculator { color: #2563eb; background: #dbeafe; }
+    .nav-gas { color: #e11d48; background: #ffe4e6; }
+    .nav-payout { color: #d97706; background: #fef3c7; }
+
+    .sidebar-spacer { flex: 1 0 12px; min-height: 12px; }
+
+    .side-community-card {
+      margin: 10px 2px 10px;
+      padding: 14px 12px;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.28), transparent 45%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(220, 252, 238, 0.9));
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.09);
+      text-align: center;
+      flex-shrink: 0;
+    }
+    [data-theme="dim"] .side-community-card {
+      background: linear-gradient(145deg, #2a4b53, #233e45);
+    }
+    [data-theme="dark"] .side-community-card {
+      background: linear-gradient(145deg, #172b31, #112126);
+    }
+
+    .comm-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .comm-badge-icon {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+    }
+    .comm-badge-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .comm-card-top strong {
+      display: block;
+      color: var(--heading);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .comm-card-top span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .side-join-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 86%;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 5px 14px rgba(4, 120, 87, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .side-join-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(4, 120, 87, 0.36);
+    }
+
+    .side-help-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 2px;
+      padding: 12px 13px;
+      border-radius: 17px;
+      border: 1.5px solid var(--border);
+      background:
+        radial-gradient(circle at 90% 50%, rgba(52, 211, 153, 0.22), transparent 45%),
+        rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    [data-theme="dim"] .side-help-card,
+    [data-theme="dark"] .side-help-card {
+      background: var(--surface-solid);
+    }
+    .side-help-card:hover {
+      border-color: var(--emerald-bright);
+      transform: translateY(-1px);
+    }
+
+    .help-headset {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #d1fae5;
+      color: #047857;
+    }
+    [data-theme="dim"] .help-headset,
+    [data-theme="dark"] .help-headset {
+      background: #18473c;
+      color: #6ee7b7;
+    }
+    .help-headset svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .side-help-card strong {
+      display: block;
+      color: var(--heading);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .side-help-card span:last-child {
+      display: block;
+      margin-top: 2px;
+      color: var(--emerald);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    [data-theme="dim"] .side-help-card span:last-child,
+    [data-theme="dark"] .side-help-card span:last-child { color: var(--emerald-bright); }
+
+    /* ==========================================
+       2. MAIN COLUMN + STRIPS + PROJECT CONTENT
+       ========================================== */
+    .main-column {
+      min-height: calc(100vh - var(--topbar-height));
+      margin-left: var(--sidebar-width);
+    }
+    .mobile-overlay { display: none; }
+
+    main {
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 20px 36px;
+    }
+
+    /* STRIP 1: COMPACT BACK & BREADCRUMB BAR (SCROLLS AWAY NATURALLY) */
+    .compact-back-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 6px 12px;
+      margin-bottom: 10px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.06);
+    }
+    .btn-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--emerald-mid);
+      background: var(--surface-soft);
+      color: var(--emerald);
+      font-size: 11px;
+      font-weight: 800;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    [data-theme="dim"] .btn-back-pill,
+    [data-theme="dark"] .btn-back-pill { color: var(--emerald-bright); }
+    .btn-back-pill:hover {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .breadcrumb a {
+      text-decoration: none;
+      color: var(--emerald);
+      transition: color .18s;
+    }
+    [data-theme="dim"] .breadcrumb a,
+    [data-theme="dark"] .breadcrumb a { color: var(--emerald-bright); }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span.current { color: var(--heading); font-weight: 800; }
+
+    /* STRIP 2: STICKY 9-TAB SHORTCUT JUMP BAR */
+    .jump-strip {
+      position: sticky;
+      top: calc(var(--topbar-height) + 4px);
+      z-index: 95;
+      padding: 6px 9px;
+      margin-bottom: 14px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 6px 16px rgba(4, 120, 87, 0.08);
+    }
+    .jump-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .jump-inner::-webkit-scrollbar { display: none; }
+    .jump-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--heading);
+      text-decoration: none;
+      font-size: 10.8px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: .16s ease;
+    }
+    .jump-tab:hover, .jump-tab.active {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    /* MINT-GREEN & WHITE HERO BANNER */
+    .project-hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, .88fr);
+      align-items: center;
+      gap: 22px;
+      padding: 22px 26px;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(8, 168, 107, .22), transparent 34%),
+        linear-gradient(110deg, var(--banner-start) 0%, var(--banner-mid) 52%, var(--banner-end) 100%);
+      box-shadow: var(--shadow-card);
+    }
+    .hero-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .hero-logo-box {
+      width: 68px;
+      height: 68px;
+      flex: 0 0 68px;
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: var(--surface-solid);
+      border: 2px solid var(--green);
+      box-shadow: 0 8px 20px rgba(8, 168, 107, .18);
+      color: var(--emerald);
+      font-size: 22px;
+      font-weight: 800;
+    }
+    [data-theme="dim"] .hero-logo-box,
+    [data-theme="dark"] .hero-logo-box { color: var(--emerald-bright); }
+    .hero-logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      background: var(--surface-solid);
+      color: var(--emerald);
+      border: 1px solid var(--border);
+    }
+    [data-theme="dim"] .badge-pill,
+    [data-theme="dark"] .badge-pill { background: var(--surface-soft); color: var(--emerald-bright); }
+
+    .hero-title-group h1 {
+      margin: 0 0 6px;
+      color: var(--heading);
+      font-size: clamp(23px, 2.5vw, 33px);
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -.8px;
+    }
+    .hero-title-group p {
+      margin: 0;
+      color: var(--body);
+      font-size: 12.6px;
+      line-height: 1.6;
+      font-weight: 600;
+      max-width: 720px;
+    }
+
+    /* JOINING CARD: INVITE CODE BOX + COPY BUTTON + PRIMARY LAUNCH BUTTON */
+    .portal-action-card {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 22px rgba(8, 168, 107, .08);
+      display: grid;
+      gap: 11px;
+    }
+
+    .invite-code-box {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .invite-code-meta {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .invite-code-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .55px;
+      margin-bottom: 3px;
+    }
+    .invite-code-value {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--heading);
+      font-family: monospace;
+      letter-spacing: .4px;
+      overflow-wrap: anywhere;
+    }
+    .btn-copy-code {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--heading);
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(8, 168, 107, .06);
+      transition: .18s ease;
+    }
+    .btn-copy-code:hover {
+      border-color: var(--green);
+      color: var(--emerald);
+    }
+    [data-theme="dim"] .btn-copy-code:hover,
+    [data-theme="dark"] .btn-copy-code:hover { color: var(--emerald-bright); }
+    .btn-copy-code.copied {
+      background: var(--surface-soft);
+      border-color: var(--green);
+      color: var(--emerald);
+    }
+
+    .btn-launch-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      box-shadow: 0 8px 18px rgba(8, 168, 107, .24);
+      text-decoration: none;
+      font-size: 12.2px;
+      font-weight: 800;
+      transition: transform .2s ease;
+    }
+    .btn-launch-primary:hover { transform: translateY(-1px); }
+
+    /* FULL-PAGE SINGLE-COLUMN STACK OF SECTION BOXES */
+    .single-column-stack {
+      display: grid;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .info-card {
+      padding: 20px 23px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 13px;
+      color: var(--heading);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+    }
+    .card-heading-icon {
+      width: 31px;
+      height: 31px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      color: var(--emerald);
+      border: 1px solid var(--border);
+      font-size: 15px;
+      flex: 0 0 31px;
+    }
+    [data-theme="dim"] .card-heading-icon,
+    [data-theme="dark"] .card-heading-icon { color: var(--emerald-bright); }
+
+    .info-card p {
+      margin: 0 0 11px;
+      font-size: 13.2px;
+      line-height: 1.76;
+      color: var(--body);
+    }
+    .info-card p:last-child { margin-bottom: 0; }
+    .info-card code {
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-soft);
+      font-family: monospace;
+      font-size: 11.5px;
+      overflow-wrap: anywhere;
+    }
+
+    .doc-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 13px;
+    }
+    .doc-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-mid);
+      font-size: 11.2px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: .18s ease;
+    }
+    [data-theme="dim"] .doc-link-pill,
+    [data-theme="dark"] .doc-link-pill { color: var(--emerald-bright); }
+    .doc-link-pill:hover {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 11px;
+    }
+    .mini-box {
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+    }
+    .mini-box h3 {
+      margin: 0 0 6px;
+      font-size: 13.2px;
+      font-weight: 800;
+      color: var(--heading);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mini-box h3 span {
+      font-size: 11.2px;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+    [data-theme="dim"] .mini-box h3 span,
+    [data-theme="dark"] .mini-box h3 span { color: var(--emerald-bright); }
+    .mini-box p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--body);
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: var(--surface-soft);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .stats-table th, .stats-table td {
+      padding: 11px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 12.2px;
+      line-height: 1.6;
+    }
+    .stats-table th {
+      background: var(--surface-solid);
+      color: var(--heading);
+      font-weight: 800;
+      width: 28%;
+    }
+    .stats-table td { color: var(--body); }
+    .stats-table tr:last-child td, .stats-table tr:last-child th { border-bottom: none; }
+
+    .perm-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+    .perm-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 10.2px;
+      font-weight: 800;
+      background: var(--surface-soft);
+      color: var(--emerald);
+      border: 1px solid var(--border);
+    }
+    [data-theme="dim"] .perm-pill,
+    [data-theme="dark"] .perm-pill { color: var(--emerald-bright); }
+
+    /* STEP-BY-STEP HOW TO JOIN + SINGLE SETUP GUIDE VIDEO */
+    .steps-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+    }
+    .step-num {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .step-body h4 { margin: 0 0 4px; font-size: 12.8px; font-weight: 800; color: var(--heading); }
+    .step-body p { margin: 0; font-size: 12px; line-height: 1.65; color: var(--body); }
+
+    .join-video-block {
+      margin-top: 15px;
+      padding: 15px 17px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .join-video-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .join-video-header h3 {
+      margin: 0;
+      font-size: 13.8px;
+      font-weight: 800;
+      color: var(--heading);
+    }
+    .video-single-wrap {
+      max-width: 520px;
+    }
+    .video-card-item {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-soft);
+    }
+    .video-card-item h4 {
+      margin: 0 0 8px;
+      font-size: 12.2px;
+      font-weight: 800;
+      color: var(--heading);
+    }
+    .video-frame-box {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(8, 168, 107, .08);
+    }
+    .video-frame-box:hover .video-play-badge {
+      transform: scale(1.1);
+    }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(8, 168, 107, .22), transparent 62%),
+        linear-gradient(135deg, var(--banner-start), var(--banner-mid));
+      color: var(--heading);
+    }
+    .video-play-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 7px;
+      box-shadow: 0 4px 12px rgba(8, 168, 107, .24);
+      transition: transform .18s ease;
+    }
+    .video-placeholder strong { font-size: 12px; font-weight: 800; color: var(--heading); }
+
+    .btn-channel-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(8, 168, 107, .2);
+    }
+
+    /* FAQ ACCORDION */
+    .faq-list { display: grid; gap: 9px; }
+    .faq-item {
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      padding: 12px 15px;
+    }
+    .faq-item summary {
+      font-size: 12.8px;
+      font-weight: 800;
+      color: var(--heading);
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq-item p {
+      margin: 8px 0 0;
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--body);
+    }
+
+    /* COMMUNITY BANNER + DISCLAIMER + FOOTER */
+    .community-banner {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 90px;
+      margin-top: 20px;
+      padding: 16px 22px;
+      border: 1px solid #078f69;
+      border-radius: 20px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 0%, rgba(35, 224, 162, 0.28), transparent 30%),
+        linear-gradient(105deg, #07875b, #075b50 58%, #032d32);
+      box-shadow: 0 9px 22px rgba(8, 168, 107, 0.15);
+    }
+    .community-banner-icon {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #7dffd1;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 24px;
+    }
+    .community-banner-copy { min-width: 0; flex: 1; }
+    .community-banner-copy strong { display: block; color: #fff; font-size: 14px; font-weight: 800; }
+    .community-banner-copy span { display: block; margin-top: 4px; color: #c8f8e8; font-size: 9.8px; }
+    .social-links { display: flex; align-items: center; gap: 7px; }
+    .social-links a {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.11);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      transition: 0.18s ease;
+    }
+    .social-links a:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.22); }
+    .community-join {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 999px;
+      color: #06392c;
+      background: linear-gradient(135deg, #a7f3b5, #35e89a);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .disclaimer {
+      margin: 18px 0 0;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: 10.2px;
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: 22px;
+      padding: 20px 18px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+    }
+    .footer-brand { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
+    .footer-brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--green); background: #ffffff; }
+    .footer-brand span { color: var(--heading); font-size: 14px; font-weight: 800; letter-spacing: -0.3px; }
+    .footer-copy { margin: 0; color: var(--muted); font-size: 11px; font-weight: 600; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 2px; }
+    .footer-links a { color: var(--heading); text-decoration: none; font-size: 11px; font-weight: 700; transition: color 0.18s ease; }
+    .footer-links a:hover { color: var(--emerald); }
+
+    @media (max-width: 1250px) {
+      :root { --sidebar-width: 235px; }
+      main { padding-left: 18px; padding-right: 18px; }
+    }
+
+    @media (max-width: 1020px) {
+      .project-hero { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .menu-toggle-btn { display: grid; }
+      .sidebar { transform: translateX(-105%); }
+      body.menu-open .sidebar { transform: translateX(0); }
+      .mobile-overlay {
+        position: fixed;
+        inset: var(--topbar-height) 0 0;
+        z-index: 145;
+        background: rgba(4, 14, 27, 0.45);
+      }
+      body.menu-open .mobile-overlay { display: block; }
+      .main-column { margin-left: 0; }
+      .global-topbar { padding: 0 10px; gap: 6px; }
+      .brand-orb { width: 32px; height: 32px; flex-basis: 32px; }
+      .brand-title { font-size: 13.5px; }
+      .brand-sub { font-size: 8.8px; }
+      .sponsor-pill-btn, .partner-pill-btn { display: none; }
+
+      main { padding: 12px 12px 28px; }
+      .project-hero { padding: 18px; }
+      .hero-identity { flex-direction: column; gap: 12px; }
+      .mini-grid { grid-template-columns: 1fr; }
+
+      .community-banner { flex-wrap: wrap; padding: 14px; gap: 10px; }
+      .community-banner-icon { width: 40px; height: 40px; flex-basis: 40px; }
+      .community-banner-copy strong { font-size: 12px; }
+      .social-links { margin-left: 50px; }
+      .community-join { margin-left: auto; padding: 9px 13px; font-size: 9px; }
+    }
+
+    @media (max-width: 480px) {
+      .brand-sub { display: none; }
+    }
+  </style>
 </head>
+
 <body data-theme="light">
-    <header>
-        <div class="site-container header-inner">
-            <a href="../index.html" class="logo-box">
-                <div class="logo-icon"><img src="../logos/tcn-logo.png" alt="Total Crypto Network Logo" onerror="this.src='../logos/tcn-logo.png'"></div>
-                <div class="logo-text"><h1>Total Crypto Hub</h1><span>by <b>Total Crypto Network</b></span></div>
+  <!-- THIN GLOBAL TOP BAR -->
+  <header class="global-topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <a href="../index.html" class="topbar-brand" translate="no">
+        <span class="brand-orb">
+          <img src="../logos/tcn-logo.png" alt="Total Crypto Network Logo" onerror="this.style.display='none';this.parentElement.textContent='TCN';">
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-title">Total Crypto Hub</span>
+          <span class="brand-sub">by Total Crypto Network</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="topbar-actions">
+      <a href="../legal-pages/contact.html" class="sponsor-pill-btn">Become a Sponsor</a>
+      <a href="../legal-pages/contact.html" class="partner-pill-btn">Become a Partner →</a>
+
+      <div class="community-wrap" id="communityWrap">
+        <button class="top-circle-btn" id="communityBtn" type="button" title="Community Links" aria-label="Community Links" aria-expanded="false">👥</button>
+        <div class="community-pop" id="communityPop">
+          <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+          <a href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          <a href="https://x.com/TotalCryptoOff" target="_blank" rel="noopener noreferrer">✖ Twitter (X)</a>
+          <a href="https://www.facebook.com/share/19vKASvvAd/" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
+        </div>
+      </div>
+
+      <div class="theme-wrap" id="themeWrap">
+        <button class="top-circle-btn" id="themeToggle" type="button" title="Choose Theme" aria-label="Choose theme" aria-expanded="false">🌙</button>
+        <div class="theme-pop" id="themePop" role="menu" aria-label="Theme options">
+          <button type="button" class="theme-option-btn" data-theme-choice="light">
+            <span>☀️ Light Mode</span>
+            <span class="theme-opt-check">✓</span>
+          </button>
+          <button type="button" class="theme-option-btn" data-theme-choice="dim">
+            <span>🌘 Dim (Light Dark)</span>
+            <span class="theme-opt-check">✓</span>
+          </button>
+          <button type="button" class="theme-option-btn" data-theme-choice="dark">
+            <span>🌙 Dark Mode</span>
+            <span class="theme-opt-check">✓</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- MINT-GREEN SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <nav class="side-nav">
+        <a href="../index.html" class="side-link">
+          <span class="nav-icon nav-home">
+            <svg viewBox="0 0 24 24">
+              <path d="m3 10 9-7 9 7"/>
+              <path d="M5 9v11h14V9"/>
+              <path d="M9 20v-7h6v7"/>
+            </svg>
+          </span>
+          Home
+        </a>
+
+        <a href="../depin-pages/depin.html" class="side-link">
+          <span class="nav-icon nav-depin">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"/>
+              <circle cx="19" cy="5" r="2"/>
+              <circle cx="5" cy="5" r="2"/>
+              <circle cx="19" cy="19" r="2"/>
+              <circle cx="5" cy="19" r="2"/>
+              <path d="m14.2 9.8 3.4-3.4M9.8 9.8 6.4 6.4M14.2 14.2l3.4 3.4M9.8 14.2l-3.4 3.4"/>
+            </svg>
+          </span>
+          DePIN Projects
+        </a>
+
+        <a href="../mobile-pages/mobile-mining.html" class="side-link">
+          <span class="nav-icon nav-community">
+            <svg viewBox="0 0 24 24">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+              <path d="M12 18h.01"/>
+              <path d="M9.2 9.5a4 4 0 0 1 5.6 0"/>
+              <path d="M10.8 12a1.8 1.8 0 0 1 2.4 0"/>
+            </svg>
+          </span>
+          Mobile &amp; Community
+        </a>
+
+        <a href="../airdrop-pages/airdrops.html" class="side-link active" aria-current="page">
+          <span class="nav-icon nav-airdrop">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3a8 8 0 0 0-8 8h16a8 8 0 0 0-8-8Z"/>
+              <path d="m4 11 8 6 8-6"/>
+              <path d="M12 11v6"/>
+              <rect x="9" y="17" width="6" height="4" rx="1"/>
+            </svg>
+          </span>
+          Airdrops &amp; Campaigns
+        </a>
+
+        <a href="../wallet-pages/wallets.html" class="side-link">
+          <span class="nav-icon nav-wallet">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="15" rx="2"/>
+              <path d="M3 9h18M16 14h.01"/>
+              <path d="M3 5V4a2 2 0 0 1 2-2h13"/>
+            </svg>
+          </span>
+          Wallets &amp; Exchanges
+        </a>
+
+        <a href="../token-pages/token-checker.html" class="side-link">
+          <span class="nav-icon nav-checker">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          Smart Token Finder
+        </a>
+
+        <a href="../earning-pages/earning-calculator.html" class="side-link">
+          <span class="nav-icon nav-calculator">
+            <svg viewBox="0 0 24 24">
+              <rect x="4" y="2" width="16" height="20" rx="2"/>
+              <path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/>
+            </svg>
+          </span>
+          Earning Calculator
+        </a>
+
+        <a href="../tools-pages/gas-checker.html" class="side-link">
+          <span class="nav-icon nav-gas">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 20V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14"/>
+              <path d="M2 20h15"/>
+              <path d="M7 8h5"/>
+              <path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0v-7l-3-3"/>
+            </svg>
+          </span>
+          Gas Fee Checker
+        </a>
+
+        <a href="../tools-pages/inr-payout.html" class="side-link">
+          <span class="nav-icon nav-payout">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 5h10"/>
+              <path d="M7 9h10"/>
+              <path d="M7 5c3.5 0 5.5 1.8 5.5 4S10.5 13 7 13l6.5 6"/>
+            </svg>
+          </span>
+          INR Payout Calculator
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <section class="side-community-card" aria-label="Join Community">
+        <div class="comm-card-top">
+          <span class="comm-badge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <div>
+            <strong>Join Our Community</strong>
+            <span>Let's Grow Together</span>
+          </div>
+        </div>
+        <a href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer" class="side-join-btn">Join Now →</a>
+      </section>
+
+      <a href="../legal-pages/contact.html" class="side-help-card">
+        <span class="help-headset" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+          </svg>
+        </span>
+        <span>
+          <strong>Need Help?</strong>
+          <span>Contact Support →</span>
+        </span>
+      </a>
+    </aside>
+
+    <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+    <div class="main-column">
+      <main>
+        <!-- STRIP 1: COMPACT BACK & BREADCRUMB BAR -->
+        <div class="compact-back-strip">
+          <button type="button" class="btn-back-pill" onclick="goBackToList()" aria-label="Go back to previous page">← Back</button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <a href="../airdrop-pages/airdrops.html">Airdrops &amp; Campaigns</a>
+            <span>/</span>
+            <span class="current notranslate" translate="no">Perceptron Network</span>
+          </nav>
+        </div>
+
+        <!-- STRIP 2: STICKY 9-TAB SHORTCUT JUMP BAR -->
+        <nav class="jump-strip" aria-label="Project sections">
+          <div class="jump-inner" id="jumpInner">
+            <a class="jump-tab active" data-target="overview" href="#overview">1. Overview</a>
+            <a class="jump-tab" data-target="how-it-works" href="#how-it-works">2. How It Works</a>
+            <a class="jump-tab" data-target="platforms" href="#platforms">3. Platforms</a>
+            <a class="jump-tab" data-target="safety" href="#safety">4. Safety</a>
+            <a class="jump-tab" data-target="earning" href="#earning">5. Earning</a>
+            <a class="jump-tab" data-target="tokenomics" href="#tokenomics">6. Tokenomics</a>
+            <a class="jump-tab" data-target="team" href="#team">7. Team</a>
+            <a class="jump-tab" data-target="join-guide" href="#join-guide">8. Join Guide</a>
+            <a class="jump-tab" data-target="faq" href="#faq">9. FAQ</a>
+          </div>
+        </nav>
+
+        <!-- MINT-GREEN & WHITE HERO BANNER -->
+        <section class="project-hero" aria-labelledby="projectTitle">
+          <div class="hero-identity">
+            <div class="hero-logo-box">
+              <img src="../logos/perceptron-network.png" alt="Perceptron Network" onerror="this.style.display='none';this.parentElement.textContent='PN';">
+            </div>
+            <div class="hero-title-group">
+              <div class="hero-badges">
+                <span class="badge-pill">🤖 Distributed AI Data Layer</span>
+                <span class="badge-pill">🌐 Browser &amp; Mobile Node</span>
+                <span class="badge-pill">🆓 $0.00 Entry</span>
+                <span class="badge-pill">🎯 Loyalty Quests</span>
+              </div>
+              <h1 id="projectTitle" class="notranslate" translate="no">Perceptron Network</h1>
+              <p>Decentralized AI data and node infrastructure (perceptrons.xyz) coordinating lightweight browser extension and mobile nodes to earn loyalty points through quests and daily node activity.</p>
+            </div>
+          </div>
+
+          <!-- JOINING CARD: INVITE CODE BOX + COPY BUTTON + PRIMARY LAUNCH BUTTON -->
+          <div class="portal-action-card">
+            <div class="invite-code-box">
+              <div class="invite-code-meta">
+                <span class="invite-code-label">REFERRAL CODE</span>
+                <span class="invite-code-value notranslate" id="inviteCode" translate="no">D3L8F0XL</span>
+              </div>
+              <button type="button" class="btn-copy-code" id="copyBtn" onclick="copyCode()">
+                📋 Copy
+              </button>
+            </div>
+
+            <a class="btn-launch-primary" href="https://quests.perceptrons.xyz/loyalty?referral_code=D3L8F0XL" target="_blank" rel="noopener noreferrer">
+              🚀 Launch Perceptron Loyalty Hub →
             </a>
-            
-            <div class="header-right">
-                <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()">🌙</button>
-                <button onclick="goBackToAirdrops()" class="btn-back-capsule">← Back to Airdrops</button>
+          </div>
+        </section>
+
+        <!-- FULL-PAGE SINGLE-COLUMN STACK OF 9 SECTION BOXES -->
+        <div class="single-column-stack">
+          <!-- 1. OVERVIEW -->
+          <article class="info-card" id="overview">
+            <h2 class="card-heading">
+              <span class="card-heading-icon">🌐</span>
+1. Overview (Distributed AI Data Layer &amp; Lightweight Nodes)
+            </h2>
+            <p><strong>What Perceptron Network Is:</strong> <strong>Perceptron Network</strong> is a decentralized physical infrastructure and AI data network (DePIN + AI) designed to source distributed data and validation via consumer-run lightweight nodes.</p>
+            <p><strong>Browser &amp; Mobile Node Model:</strong> Instead of relying solely on centralized server farms, Perceptron coordinates browser extension nodes and mobile clients to participate in distributed AI indexing and loyalty quest campaigns.</p>
+            <div class="mini-grid">
+              <div class="mini-box">
+                <h3>🧩 Lightweight Browser Node</h3>
+                <p>Runs inside standard desktop browsers (such as Brave or Chrome) without requiring dedicated GPU mining hardware.</p>
+              </div>
+              <div class="mini-box">
+                <h3>📱 Mobile App Node</h3>
+                <p>Supports mobile participation so users can connect their account and track loyalty tasks across devices.</p>
+              </div>
             </div>
+          </article>
+
+          <!-- 2. HOW IT WORKS -->
+          <article class="info-card" id="how-it-works">
+            <h2 class="card-heading">
+              <span class="card-heading-icon">⚙️</span>
+2. How It Works (Loyalty Hub, Quests &amp; Node Connection)
+            </h2>
+            <p>How participating in <strong>Perceptron Network</strong> and its Loyalty Hub works:</p>
+            <div class="mini-grid">
+              <div class="mini-box">
+                <h3>🎟️ Step 1: Join via Loyalty Hub</h3>
+                <p>Open <code>quests.perceptrons.xyz/loyalty?referral_code=D3L8F0XL</code> and register or verify your account details.</p>
+              </div>
+              <div class="mini-box">
+                <h3>🧩 Step 2: Connect Browser Node</h3>
+                <p>Install the official Perceptron browser extension and sign in with your account credentials.</p>
+              </div>
+              <div class="mini-box">
+                <h3>📱 Step 3: Link Mobile App</h3>
+                <p>Sign into the mobile application using matching account details to expand multi-device participation.</p>
+              </div>
+              <div class="mini-box">
+                <h3>✅ Step 4: Complete Quests &amp; Check-Ins</h3>
+                <p>Complete available loyalty quests, daily check-ins/node proofs, and referral tasks shown inside the Loyalty Hub.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. PLATFORMS -->
+          <article class="info-card" id="platforms">
+            <h2 class="card-heading">
+              <span class="card-heading-icon">💻</span>
+3. Platforms, Extensions &amp; Supported Environments
+            </h2>
+            <p>Web portals, browser environments, and client modes associated with <strong>Perceptron Network</strong>:</p>
+            <div class="perm-pills">
+              <span class="perm-pill">Perceptron Loyalty Hub (quests.perceptrons.xyz)</span>
+              <span class="perm-pill">Desktop Browser Extension</span>
+              <span class="perm-pill">Brave / Chromium Browsers</span>
+              <span class="perm-pill">Mobile App Node</span>
+            </div>
+          </article>
+
+          <!-- 4. SAFETY -->
+          <article class="info-card" id="safety">
+            <h2 class="card-heading">
+              <span class="card-heading-icon">🛡️</span>
+4. Safety Rules, Extension Permissions &amp; Wallet Security
+            </h2>
+            <p>Essential security practices when running browser extensions, mobile nodes, and Web3 quests:</p>
+            <table class="stats-table">
+              <tbody>
+                <tr>
+                  <th>1. Never Share Seed Phrases</th>
+                  <td>Never enter wallet seed phrases or private keys into node extensions, quest portals, or third-party sites.</td>
+                </tr>
+                <tr>
+                  <th>2. Use a Secondary Wallet</th>
+                  <td>If a quest asks to connect a wallet, use a <strong>secondary wallet</strong> rather than a main long-term vault.</td>
+                </tr>
+                <tr>
+                  <th>3. Isolate Browser Profiles</th>
+                  <td>Run browser extensions on a dedicated browser profile (such as Brave or a separate Edge/Chrome profile) for cleaner isolation.</td>
+                </tr>
+                <tr>
+                  <th>4. Verify Official Links</th>
+                  <td>Only use official <code>perceptrons.xyz</code> / <code>quests.perceptrons.xyz</code> links and check extension/app authenticity.</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <!-- 5. EARNING -->
+          <article class="info-card" id="earning">
+            <h2 class="card-heading">
+              <span class="card-heading-icon">⚡</span>
+5. Earning Mechanics (Loyalty Points, Quests &amp; Referrals)
+            </h2>
+            <p>How loyalty rewards and quest tasks are structured on the <strong>Perceptron Loyalty Hub</strong>:</p>
+            <table class="stats-table">
+              <tbody>
+                <tr>
+                  <th>Entry Cost</th>
+                  <td><strong>Free ($0.00)</strong>—joining the loyalty portal and running lightweight nodes does not require buying tokens.</td>
+                </tr>
+                <tr>
+                  <th>Onboarding &amp; Setup Quests</th>
+                  <td>Loyalty points are awarded for completing profile/email verification and connecting browser extension or mobile app nodes (exact point values and quest availability can change over time).</td>
+                </tr>
+                <tr>
+                  <th>Recurring &amp; Daily Tasks</th>
+                  <td>Ongoing daily tasks, node verifications, and leaderboard streaks help build cumulative points.</td>
+                </tr>
+                <tr>
+                  <th>Referral Participation</th>
+                  <td>Sharing your referral invite can add bonus referral rewards according to current campaign rules.</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <!-- 6. TOKENOMICS -->
+          <article class="info-card" id="tokenomics">
+            <h2 class="card-heading">
+              <span class="card-heading-icon">🪙</span>
+6. Tokenomics &amp; Reward Allocation Notes
+            </h2>
+            <p>Key points regarding loyalty points and any future token or reward plans for <strong>Perceptron Network</strong>:</p>
+            <table class="stats-table">
+              <tbody>
+                <tr>
+                  <th>Current Reward Unit</th>
+                  <td>Participants accumulate <strong>Loyalty Points</strong> on the Loyalty Hub rather than claiming guaranteed on-chain tokens upfront.</td>
+                </tr>
+                <tr>
+                  <th>Conversion &amp; TGE Terms</th>
+                  <td>Any future token generation event (TGE), point conversion formula, or eligibility criteria depend on official protocol announcements and anti-Sybil rules.</td>
+                </tr>
+                <tr>
+                  <th>Anti-Sybil &amp; Uptime</th>
+                  <td>Authentic account activity and consistent node connection matter more than automated or duplicate accounts.</td>
+                </tr>
+                <tr>
+                  <th>Official Portal</th>
+                  <td>Check <code>quests.perceptrons.xyz/loyalty</code> for active quests and updated program rules.</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="doc-links-row">
+              <a class="doc-link-pill" href="https://quests.perceptrons.xyz/loyalty?referral_code=D3L8F0XL" target="_blank" rel="noopener noreferrer">🚀 Perceptron Loyalty Hub →</a>
+              <a class="doc-link-pill" href="https://quests.perceptrons.xyz" target="_blank" rel="noopener noreferrer">🌐 Perceptron Quests Portal →</a>
+            </div>
+          </article>
+
+          <!-- 7. TEAM -->
+          <article class="info-card" id="team">
+            <h2 class="card-heading">
+              <span class="card-heading-icon">👥</span>
+7. Team
+            </h2>
+            <p><strong>Perceptron Network</strong> builds distributed AI data and lightweight node tools across browser and mobile interfaces. Visit the official portals below for current announcements and quest updates:</p>
+            <div class="doc-links-row">
+              <a class="doc-link-pill" href="https://quests.perceptrons.xyz/loyalty?referral_code=D3L8F0XL" target="_blank" rel="noopener noreferrer">🚀 Perceptron Loyalty Hub →</a>
+              <a class="doc-link-pill" href="https://quests.perceptrons.xyz" target="_blank" rel="noopener noreferrer">🌐 Perceptron Quests Portal →</a>
+            </div>
+          </article>
+
+          <!-- 8. JOIN GUIDE (STEPS + SINGLE SETUP GUIDE VIDEO) -->
+          <article class="info-card" id="join-guide">
+            <h2 class="card-heading">
+              <span class="card-heading-icon">🚀</span>
+8. Join Guide &amp; Setup Video
+            </h2>
+            <div class="steps-list">
+              <div class="step-row">
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <h4>Open the Perceptron Loyalty Hub</h4>
+                  <p>Visit <code>https://quests.perceptrons.xyz/loyalty?referral_code=D3L8F0XL</code> (code <code>D3L8F0XL</code>) and create or sign in to your account.</p>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <h4>Complete Account &amp; Quest Tasks</h4>
+                  <p>Verify your email/profile and complete available onboarding quests inside the Loyalty Hub.</p>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-num">3</span>
+                <div class="step-body">
+                  <h4>Set Up Browser Extension &amp; Mobile Node</h4>
+                  <p>Install the official browser extension on a dedicated profile and sign into the mobile app with matching credentials.</p>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-num">4</span>
+                <div class="step-body">
+                  <h4>Maintain Consistent Check-Ins Safely</h4>
+                  <p>Keep nodes connected over reliable internet, check daily quests, and never share seed phrases or private keys.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="join-video-block">
+              <div class="join-video-header">
+                <h3>🎬 Setup Guide Video</h3>
+                <a class="btn-channel-link" href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer">
+                  ▶ Watch on Total Crypto Network
+                </a>
+              </div>
+              <div class="video-single-wrap">
+                <div class="video-card-item">
+                  <h4>🤖 Perceptron Network Loyalty Hub &amp; Node Setup Guide</h4>
+                  <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer" class="video-frame-box" title="Watch Perceptron Network Loyalty Hub & Node Setup Guide on YouTube">
+                    <div class="video-placeholder">
+                      <div class="video-play-badge" aria-hidden="true">▶</div>
+                      <strong>Watch Perceptron Network Loyalty Hub &amp; Node Setup Guide</strong>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. FAQ -->
+          <article class="info-card" id="faq">
+            <h2 class="card-heading">
+              <span class="card-heading-icon">❓</span>
+9. FAQ
+            </h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>What is Perceptron Network?</summary>
+                <p><strong>Perceptron Network</strong> is a decentralized AI data and node network that uses lightweight browser extension and mobile clients alongside loyalty quests.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How do I join with the referral code?</summary>
+                <p>Open <code>https://quests.perceptrons.xyz/loyalty?referral_code=D3L8F0XL</code> or copy referral code <code>D3L8F0XL</code> during registration.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Does running Perceptron cost money?</summary>
+                <p>No, joining the Loyalty Hub and running lightweight browser or mobile nodes does not require upfront capital investment.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Are loyalty points guaranteed to convert into tokens?</summary>
+                <p>Loyalty points track quest and node activity; any future token distribution, conversion rate, or eligibility rules depend on official announcements from Perceptron Network.</p>
+              </details>
+              <details class="faq-item">
+                <summary>What security precautions should I follow?</summary>
+                <p>Use a dedicated browser profile and a secondary wallet if connecting Web3, verify official <code>perceptrons.xyz</code> URLs, and never share seed phrases or private keys.</p>
+              </details>
+            </div>
+          </article>
         </div>
-    </header>
 
-    <main>
-        <div class="site-container">
-            <!-- Project Hero with Top Action Boxes -->
-            <div class="project-hero">
-                <div class="hero-split-row">
-                    <div class="hero-left">
-                        <div class="hero-avatar">
-                            <img src="../logos/perceptron-network.png" alt="Perceptron Network Logo" onerror="this.src='../logos/tcn-logo.png'">
-                        </div>
-                        <div class="hero-meta">
-                            <h1>Perceptron Network <span class="badge-verified">Verified AI Node</span></h1>
-                            <p>Distributed AI Data Layer & Light Browser/Mobile Node Infrastructure</p>
-                        </div>
-                    </div>
+        <!-- COMMUNITY BANNER -->
+        <section class="community-banner" aria-label="Join the Total Crypto Hub community">
+          <div class="community-banner-icon" aria-hidden="true">↗</div>
+          <div class="community-banner-copy">
+            <strong>Be Part of the Crypto Community</strong>
+            <span>Learn. Earn. Connect with the Total Crypto Hub community.</span>
+          </div>
+          <nav class="social-links" aria-label="Social channels">
+            <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+            <a href="https://x.com/TotalCryptoOff" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a>
+            <a href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">◉</a>
+          </nav>
+          <a class="community-join" href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer">Join the Community →</a>
+        </section>
 
-                    <div class="hero-right-boxes">
-                        <!-- Box 1: Referral Code Box with Copy Action -->
-                        <div class="action-box-ref">
-                            <span class="action-box-label">Referral Code</span>
-                            <div class="action-box-code-row">
-                                <span class="action-box-code" id="refCodeText">D3L8F0XL</span>
-                                <button class="btn-copy-code" id="copyBtn" onclick="copyReferralCode()">Copy</button>
-                            </div>
-                        </div>
+        <p class="disclaimer"><strong>Important Disclosure:</strong> Total Crypto Hub provides educational and informational guides only (NFA / DYOR). Loyalty points, quest availability, node uptime rules, and any future token or reward distributions depend on official Perceptron Network updates and terms. Always verify official links and never share seed phrases or private keys.</p>
 
-                        <!-- Box 2: Direct Join / Launch Link Box -->
-                        <a href="https://quests.perceptrons.xyz/loyalty?referral_code=D3L8F0XL" target="_blank" rel="noopener noreferrer" class="btn-launch-join">
-                            Launch Perceptron Loyalty Hub →
-                        </a>
-                    </div>
-                </div>
+        <footer>
+          <a href="../index.html" class="footer-brand" translate="no">
+            <img src="../logos/tcn-logo.png" alt="Total Crypto Network Logo" onerror="this.style.display='none';">
+            <span>Total Crypto Hub</span>
+          </a>
+          <p class="footer-copy">&copy; <span class="notranslate" translate="no">2026 Total Crypto Network</span>. All rights reserved.</p>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="../index.html">Home</a>
+            <a href="../legal-pages/about.html">About Us</a>
+            <a href="../legal-pages/contact.html">Contact Us</a>
+            <a href="../legal-pages/privacy.html">Privacy Policy</a>
+            <a href="../legal-pages/terms.html">Terms &amp; Conditions</a>
+            <a href="../legal-pages/disclaimer.html">Disclaimer</a>
+          </nav>
+        </footer>
+      </main>
+    </div>
+  </div>
 
-                <!-- Stats Overview Row -->
-                <div class="stats-grid">
-                    <div class="stat-box">
-                        <div class="stat-label">Infrastructure Category</div>
-                        <div class="stat-value highlight">AI Browser & Mobile Node</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">Entry Investment</div>
-                        <div class="stat-value">$0.00 (Zero Capital Node)</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">Reward Settlement</div>
-                        <div class="stat-value highlight">Daily Loyalty Points / TGE Share</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">TCN Audit Score</div>
-                        <div class="stat-value highlight">9.0 / 10</div>
-                    </div>
-                </div>
-            </div>
+  <script>
+    const THEME_ICONS = { light: "🌙", dim: "🌘", dark: "☀️" };
+    const THEME_LABELS = {
+      light: "Choose theme (Current: Light)",
+      dim: "Choose theme (Current: Dim)",
+      dark: "Choose theme (Current: Dark)"
+    };
 
-            <!-- Protocol Overview & Distributed AI Architecture -->
-            <div class="content-card">
-                <h2 class="section-title">Protocol Overview & AI Node Architecture</h2>
-                <p class="desc-text">
-                    <b>Perceptron Network</b> is a decentralized physical infrastructure and intelligence network (DePIN + AI) built to democratize artificial intelligence data pipelines. In conventional centralized machine learning systems, enterprise hyperscalers harvest public web intelligence using centralized server farms that are frequently IP-restricted and geographically isolated.
-                </p>
-                <p class="desc-text">
-                    Perceptron solves this infrastructure bottleneck by coordinating a global, privacy-preserving mesh of <b>Lightweight Consumer Nodes</b> deployed across desktop browser extensions and mobile clients. Everyday contributors supply verified data validation and network bandwidth to power the training of next-generation distributed Large Language Models (LLMs).
-                </p>
+    function copyCode() {
+      const codeEl = document.getElementById('inviteCode');
+      const btn = document.getElementById('copyBtn');
+      if (!codeEl) return;
+      const code = codeEl.innerText.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        if (btn) {
+          const prev = btn.innerHTML;
+          btn.textContent = "✓ Copied!";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.innerHTML = prev;
+            btn.classList.remove("copied");
+          }, 1800);
+        }
+      });
+    }
 
-                <div class="arch-grid">
-                    <div class="arch-box">
-                        <div class="arch-title">Lightweight Browser Node</div>
-                        <div class="arch-desc">Operates silently within standard web browsers (Brave, Chrome) without requiring expensive GPU setups or heavy CPU utilization.</div>
-                    </div>
-                    <div class="arch-box">
-                        <div class="arch-title">Mobile Edge Consensus</div>
-                        <div class="arch-desc">Android app node integration enables seamless background validation with negligible battery impact and zero hardware degradation.</div>
-                    </div>
-                    <div class="arch-box">
-                        <div class="arch-title">Data Privacy & Sandbox Isolation</div>
-                        <div class="arch-desc">The node client operates strictly within an isolated sandbox environment, ensuring zero read or write access to user credentials or personal storage.</div>
-                    </div>
-                </div>
-            </div>
+    function goBackToList() {
+      if (document.referrer && document.referrer.trim() !== "" && !document.referrer.includes(window.location.pathname)) {
+        window.history.back();
+      } else {
+        window.location.href = '../airdrop-pages/airdrops.html';
+      }
+    }
 
-            <!-- Whitepaper, Ecosystem Roadmap & Tokenomics Model -->
-            <div class="content-card">
-                <h2 class="section-title">Whitepaper, Ecosystem Roadmap & Reward Engine</h2>
-                <p class="desc-text">
-                    According to protocol architectural outlines and technical disclosures, Perceptron Network aligns community node operators directly with future protocol ownership:
-                </p>
-                <p class="desc-text">
-                    • <b>Decentralized AI Coordination Layer:</b> Node operators receive periodic micro-tasks that validate decentralized AI indexing requests across distributed web endpoints.<br>
-                    • <b>Points-to-Token Conversion Formula:</b> Loyalty points accumulated through verified product setup and daily uptime directly determine Genesis allocation weightings during the Token Generation Event (TGE).<br>
-                    • <b>Fair Distribution Architecture:</b> Enforces strict anti-Sybil algorithms to prevent automated bot clusters, rewarding authentic human participation and persistent daily node connections.
-                </p>
-            </div>
+    function applyTheme(theme) {
+      const safeTheme = (theme === 'dark' || theme === 'dim') ? theme : 'light';
+      document.body.setAttribute('data-theme', safeTheme);
+      document.documentElement.setAttribute('data-theme', safeTheme);
 
-            <!-- Loyalty Program & Earning Mechanism -->
-            <div class="content-card">
-                <h2 class="section-title">Loyalty Program: Product Quests & Daily Earnings</h2>
-                <p class="desc-text">
-                    The <b>Perceptron Network Loyalty Program</b> allows participants to secure verified allocation without buying tokens or committing financial capital:
-                </p>
-                <p class="desc-text">
-                    • <b>Connect & Verify Email:</b> Instant setup task awarding <b>20 Loyalty Points</b> to initialize your pseudonymous profile.<br>
-                    • <b>Browser Extension Node (500 Points):</b> Install and log into the official Perceptron extension to start earning continuous node points.<br>
-                    • <b>Mobile App Node (500 Points):</b> Download and authenticate the mobile application using matching credentials to unlock multi-device node rewards.<br>
-                    • <b>Daily Node Proof Tasks (25 Pts/day):</b> Submit daily node dashboard verifications to build consistent streak multipliers on the community leaderboard.
-                </p>
-            </div>
+      const toggle = document.getElementById('themeToggle');
+      if (toggle) {
+        toggle.textContent = THEME_ICONS[safeTheme];
+        toggle.setAttribute('aria-label', THEME_LABELS[safeTheme]);
+      }
 
-            <!-- Dedicated Video Walkthrough Section -->
-            <div class="content-card">
-                <h2 class="section-title">Dedicated Video Walkthrough (Total Crypto Network)</h2>
-                <p class="desc-text">
-                    Watch our full technical breakdown from <b>Total Crypto Network</b> covering Perceptron browser extension installation, mobile app background setup, points tracking, and maximizing your leaderboard score for the airdrop.
-                </p>
-                <div class="video-wrapper">
-                    <!-- Replace the embed URL below with your dedicated Perceptron video link once uploaded -->
-                    <iframe 
-                        src="https://www.youtube.com/embed?listType=user_uploads&list=TotalCryptoNetwork" 
-                        title="Perceptron Network Complete Node & Airdrop Guide" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
+      document.querySelectorAll('.theme-option-btn').forEach((optBtn) => {
+        const active = optBtn.getAttribute('data-theme-choice') === safeTheme;
+        optBtn.classList.toggle('active', active);
+      });
 
-            <!-- Security & Risk Clearance -->
-            <div class="content-card">
-                <h2 class="section-title">Total Crypto Network Security Clearance</h2>
-                <p class="desc-text">
-                    • <b>Zero Capital Risk:</b> Running Perceptron lightweight nodes and claiming loyalty points is completely free ($0.00).<br>
-                    • <b>Permission Integrity:</b> Never enter wallet seed phrases or grant token-spending permissions to participate in the node network.<br>
-                    • <b>Recommended Practice:</b> Run browser extension nodes on dedicated profiles (or Brave) with steady residential Wi-Fi to ensure consistent uptime scoring.
-                </p>
-            </div>
-        </div>
-    </main>
+      try { localStorage.setItem('theme', safeTheme); } catch (e) {}
+    }
 
-    <footer>
-        <div class="site-container">
-            <div style="margin-bottom: 8px; color: var(--text-muted); font-size: 12px; font-weight: 500;">&copy; 2026 Total Crypto Network. All rights reserved.</div>
-            <div class="footer-links">
-                <a href="../legal-pages/about.html">About Us</a>
-                <a href="../legal-pages/privacy.html">Privacy Policy</a>
-                <a href="../legal-pages/terms.html">Terms & Conditions</a>
-                <a href="../legal-pages/disclaimer.html">Disclaimer</a>
-            </div>
-        </div>
-    </footer>
+    function closeMobileMenu() {
+      document.body.classList.remove('menu-open');
+      const button = document.getElementById('mobileMenuBtn');
+      if (button) button.setAttribute('aria-expanded', 'false');
+    }
 
-    <script>
-        // Exact history back preservation function
-        function goBackToAirdrops() {
-            if (document.referrer && document.referrer.indexOf('airdrops.html') !== -1) {
-                history.back();
-            } else {
-                window.location.href = '../airdrop-pages/airdrops.html';
-            }
+    function closePopups() {
+      const commPop = document.getElementById('communityPop');
+      const commBtn = document.getElementById('communityBtn');
+      const themePop = document.getElementById('themePop');
+      const themeBtn = document.getElementById('themeToggle');
+      if (commPop) commPop.classList.remove('show');
+      if (commBtn) commBtn.setAttribute('aria-expanded', 'false');
+      if (themePop) themePop.classList.remove('show');
+      if (themeBtn) themeBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function initScrollSpyTabs() {
+      const tabs = Array.from(document.querySelectorAll('.jump-tab'));
+      const jumpInner = document.getElementById('jumpInner');
+      const sections = Array.from(document.querySelectorAll('.single-column-stack > article[id]'));
+      if (!tabs.length || !sections.length) return;
+
+      const tabById = new Map();
+      tabs.forEach(tab => {
+        const targetId = tab.getAttribute('data-target');
+        if (targetId) tabById.set(targetId, tab);
+      });
+
+      function setActiveTab(sectionId) {
+        const activeTab = tabById.get(sectionId);
+        if (!activeTab) return;
+        tabs.forEach(t => t.classList.remove('active'));
+        activeTab.classList.add('active');
+
+        if (jumpInner) {
+          const tabLeft = activeTab.offsetLeft;
+          const tabWidth = activeTab.offsetWidth;
+          const containerWidth = jumpInner.clientWidth;
+          const desiredScroll = tabLeft - (containerWidth / 2) + (tabWidth / 2);
+          jumpInner.scrollTo({ left: Math.max(0, desiredScroll), behavior: 'smooth' });
+        }
+      }
+
+      let scrollTicking = false;
+      function updateOnScroll() {
+        scrollTicking = false;
+        const headerOffset = 135;
+        let currentId = sections[0].id;
+
+        for (const section of sections) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= headerOffset) {
+            currentId = section.id;
+          } else {
+            break;
+          }
         }
 
-        function copyReferralCode() {
-            const code = document.getElementById('refCodeText').innerText;
-            navigator.clipboard.writeText(code).then(() => {
-                const btn = document.getElementById('copyBtn');
-                btn.innerText = 'Copied!';
-                btn.style.background = 'var(--accent-primary)';
-                btn.style.color = '#ffffff';
-                setTimeout(() => {
-                    btn.innerText = 'Copy';
-                    btn.style.background = 'transparent';
-                    btn.style.color = 'var(--accent-primary)';
-                }, 2000);
-            });
+        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        if (nearBottom) {
+          currentId = sections[sections.length - 1].id;
         }
 
-        function toggleTheme() {
-            const body = document.body;
-            const toggleBtn = document.getElementById('themeToggle');
-            if (body.getAttribute('data-theme') === 'light') {
-                body.setAttribute('data-theme', 'dark');
-                toggleBtn.innerText = '☀️';
-                localStorage.setItem('theme', 'dark');
-            } else {
-                body.setAttribute('data-theme', 'light');
-                toggleBtn.innerText = '🌙';
-                localStorage.setItem('theme', 'light');
-            }
+        setActiveTab(currentId);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(updateOnScroll);
         }
-        window.onload = function() {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.body.setAttribute('data-theme', savedTheme);
-            document.getElementById('themeToggle').innerText = savedTheme === 'light' ? '🌙' : '☀️';
-        };
-    </script>
+      }, { passive: true });
+
+      updateOnScroll();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initScrollSpyTabs();
+
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem('theme') || 'light'; } catch (e) {}
+      applyTheme(savedTheme);
+
+      const themeWrap = document.getElementById('themeWrap');
+      const themeToggle = document.getElementById('themeToggle');
+      const themePop = document.getElementById('themePop');
+      if (themeToggle && themePop) {
+        themeToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const commPop = document.getElementById('communityPop');
+          const commBtn = document.getElementById('communityBtn');
+          if (commPop) commPop.classList.remove('show');
+          if (commBtn) commBtn.setAttribute('aria-expanded', 'false');
+
+          const open = themePop.classList.toggle('show');
+          themeToggle.setAttribute('aria-expanded', String(open));
+        });
+
+        document.querySelectorAll('.theme-option-btn').forEach((optBtn) => {
+          optBtn.addEventListener('click', () => {
+            const choice = optBtn.getAttribute('data-theme-choice') || 'light';
+            applyTheme(choice);
+            themePop.classList.remove('show');
+            themeToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (themeWrap && !themeWrap.contains(e.target)) {
+            themePop.classList.remove('show');
+            themeToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const commWrap = document.getElementById('communityWrap');
+      const commBtn = document.getElementById('communityBtn');
+      const commPop = document.getElementById('communityPop');
+      if (commBtn && commPop) {
+        commBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (themePop) themePop.classList.remove('show');
+          if (themeToggle) themeToggle.setAttribute('aria-expanded', 'false');
+
+          const open = commPop.classList.toggle('show');
+          commBtn.setAttribute('aria-expanded', String(open));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (commWrap && !commWrap.contains(e.target)) {
+            commPop.classList.remove('show');
+            commBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const menuButton = document.getElementById('mobileMenuBtn');
+      const overlay = document.getElementById('mobileOverlay');
+      if (menuButton) {
+        menuButton.addEventListener('click', function () {
+          const isOpen = document.body.classList.toggle('menu-open');
+          this.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+      if (overlay) overlay.addEventListener('click', closeMobileMenu);
+      document.querySelectorAll('.side-link').forEach(link => link.addEventListener('click', closeMobileMenu));
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closePopups();
+          closeMobileMenu();
+        }
+      });
+    });
+  </script>
+
+  <script src="../ai-assistant/assistant.js" defer></script>
+  <script src="../ai-assistant/robot-animation.js" defer></script>
 </body>
 </html>
