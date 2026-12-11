@@ -111,7 +111,7 @@
     button { cursor: pointer; }
 
     /* ==========================================
-       0. THIN GLOBAL TOP BAR (LOGO + BRAND + CTAS)
+0. THIN GLOBAL TOP BAR (LOGO + BRAND + CTAS)
     ========================================== */
     .global-topbar {
       position: fixed;
@@ -359,7 +359,7 @@
     }
 
     /* ==========================================
-       1. MINT-GREEN SIDEBAR (STARTS BELOW TOP BAR WITH HOME FIRST)
+1. MINT-GREEN SIDEBAR (STARTS BELOW TOP BAR WITH HOME FIRST)
     ========================================== */
     .sidebar {
       position: fixed;
@@ -614,7 +614,7 @@
     [data-theme="dark"] .side-help-card span:last-child { color: var(--emerald-bright); }
 
     /* ==========================================
-       2. MAIN COLUMN & FULL-SCALE HERO BANNER
+2. MAIN COLUMN & FULL-SCALE HERO BANNER
     ========================================== */
     .main-column {
       min-height: calc(100vh - var(--topbar-height));
@@ -849,7 +849,7 @@
     }
 
     /* ==========================================
-       3. SIZED & BALANCED SPONSORSHIP BANNER
+3. SIZED & BALANCED SPONSORSHIP BANNER
     ========================================== */
     .sponsors-bar {
       position: relative;
@@ -999,7 +999,7 @@
     .sponsors-right-cta span { font-size: 9.2px; font-weight: 700; color: #bbf7d0; margin-top: 2px; white-space: nowrap; }
 
     /* ==========================================
-       4. POPULAR CATEGORIES, FILTERS & SEARCH
+4. POPULAR CATEGORIES, FILTERS & SEARCH
     ========================================== */
     .section-head {
       display: flex;
@@ -1128,7 +1128,7 @@
     }
 
     /* ==========================================
-       5. BRAND-STYLED COMMUNITY PROJECT CARDS
+5. BRAND-STYLED COMMUNITY PROJECT CARDS
     ========================================== */
     .projects-topline {
       display: flex;
@@ -1423,7 +1423,7 @@
     }
 
     /* ==========================================
-       6. COMMUNITY STRIP + FOOTER
+6. COMMUNITY STRIP + FOOTER
     ========================================== */
     .hub-community-cta {
       position: relative;
@@ -1576,7 +1576,7 @@
     }
 
     /* ==========================================
-       7. RESPONSIVE ADAPTATION (PC + MOBILE)
+7. RESPONSIVE ADAPTATION (PC + MOBILE)
     ========================================== */
     @media (max-width: 1250px) {
       :root { --sidebar-width: 235px; }
@@ -1891,7 +1891,7 @@
               <p>Discover mobile-first Web3 communities, SocialFi platforms, tap-to-earn apps and blockchain games on Total Crypto Hub.</p>
 
               <div class="hero-checks">
-                <span class="hero-check-item"><span class="check-circle">✓</span>31+ Mobile &amp; SocialFi Apps</span>
+                <span class="hero-check-item"><span class="check-circle">✓</span>32+ Mobile &amp; SocialFi Apps</span>
                 <span class="hero-check-item"><span class="check-circle">✓</span>Category &amp; Token Filters</span>
                 <span class="hero-check-item"><span class="check-circle">✓</span>Transparent &amp; DYOR-First</span>
               </div>
@@ -2137,6 +2137,7 @@
     ];
 
     const MOBILE_PROJECTS = [
+      {name:"Lia Labs",sub:"Mobile Community & Rewards • Pre-TGE ($LIA) • Invite: @totalcryptonet",category:"Community",type:"socialfi",isListed:false,isNew:true,score:"⭐ 8.5 / 10",statusText:"Not Listed (Pre-TGE)",link:"../mobile-projects/lia-labs.html",logo:"../logos/lia-labs.png"},
       {name:"XCROLL",sub:"Watch Shorts & Earn rewards connected to XCR",category:"SocialFi & Earn",type:"socialfi",isListed:true,isNew:true,score:"⭐ 9.4 / 10",link:"../mobile-projects/xcroll.html",logo:"../logos/xcroll.png"},
       {name:"Realgo",sub:"AR + Web3 Mobile Game • Daily In-App Rewards & Move-to-Earn",category:"Gaming",type:"gaming",isListed:true,isNew:true,score:"⭐ 9.1 / 10",link:"../mobile-projects/realgo.html",logo:"../logos/realgo.png"},
       {name:"Drops App",sub:"Build Where You Own • Mobile SocialFi & Tipping",category:"Mobile SocialFi",type:"socialfi",isListed:true,isNew:false,score:"⭐ 9.1 / 10",link:"../mobile-projects/drops.html",logo:"../logos/drops.png"},
@@ -2199,11 +2200,12 @@
     }
 
     function categoryLabel(project) {
+      if (project.category) return project.category;
       if (project.type === 'socialfi') return 'SocialFi';
       if (project.type === 'gaming') return 'Gaming';
       if (project.type === 'mining') return 'Tap-to-Earn';
       if (project.isListed) return 'Token Listed';
-      return project.category || 'Community';
+      return 'Community';
     }
 
     function renderSponsors() {
@@ -2234,7 +2236,7 @@
     }
 
     function projectMatches(project, query) {
-      const searchable = `${project.name} ${project.sub} ${project.category} ${project.type} ${project.status || ''}`.toLowerCase();
+      const searchable = `${project.name} ${project.sub} ${project.category} ${project.type} ${project.statusText || ''} ${project.status || ''}`.toLowerCase();
       const matchesSearch = searchable.includes(query);
       const matchesFilter = currentFilter === 'all' ||
         (currentFilter === 'listed' && project.isListed === true) ||
@@ -2265,9 +2267,8 @@
         const avatarColor = getAvatarColor(project.name || 'Community');
         const typeClass = ['socialfi','gaming','listed','mining'].includes(project.type) ? project.type : 'listed';
         const tag = escapeHtml(categoryLabel(project));
-        const status = project.isListed
-          ? '<span class="project-status">● Token Listed</span>'
-          : '<span class="project-status">● Upcoming</span>';
+        const statusLabel = project.statusText ? escapeHtml(project.statusText) : (project.isListed ? 'Token Listed' : 'Upcoming');
+        const status = `<span class="project-status">● ${statusLabel}</span>`;
         const newBadge = project.isNew ? '<span class="badge-new">NEW</span>' : '';
         const avatar = safeLogo
           ? `<div class="project-avatar-box"><img src="${safeLogo}" alt="${safeName} logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="project-initial" style="display:none;background:${avatarColor}">${initial}</span></div>`
