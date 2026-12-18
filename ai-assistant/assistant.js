@@ -16,7 +16,7 @@
       position: fixed;
       bottom: 18px;
       right: 18px;
-      z-index: 9999;
+      z-index: 9998;
       display: inline-flex;
       align-items: center;
       justify-content: flex-start;
@@ -76,13 +76,13 @@
 
     #tch-chat-box {
       position: fixed;
-      bottom: 78px;
+      bottom: 18px;
       right: 18px;
-      z-index: 9999;
+      z-index: 99999;
       width: 365px;
       max-width: calc(100vw - 24px);
       height: 520px;
-      max-height: calc(100vh - 100px);
+      max-height: calc(100vh - 36px);
       display: none;
       flex-direction: column;
       border-radius: 22px;
@@ -417,11 +417,11 @@
       }
       .tch-btn-logo { width: 28px; height: 28px; flex: 0 0 28px; }
       #tch-chat-box {
-        bottom: 68px;
+        bottom: 12px;
         right: 10px;
         width: calc(100vw - 20px);
-        height: 74vh;
-        max-height: 520px;
+        height: 82vh;
+        max-height: calc(100vh - 24px);
       }
     }
   `;
@@ -695,21 +695,23 @@
     }
   }
 
+  // Click karte hi chat box khulega aur floating logo turant gayab ho jayega
   btn.addEventListener("click", () => {
-    box.classList.toggle("open");
-    if (box.classList.contains("open")) {
-      if (savedName) {
-        input.focus();
-      } else {
-        nameInput.focus();
-      }
+    box.classList.add("open");
+    btn.classList.add("tch-hidden");
+    if (savedName) {
+      input.focus();
+    } else {
+      nameInput.focus();
     }
   });
 
+  // Close (✕) karte hi chat box band hoga aur floating logo wapas dikhega
   closeBtn.addEventListener("click", () => {
     box.classList.remove("open");
     box.classList.remove("maximized");
     resizeBtn.textContent = "⤢";
+    btn.classList.remove("tch-hidden");
   });
 
   resizeBtn.addEventListener("click", () => {
