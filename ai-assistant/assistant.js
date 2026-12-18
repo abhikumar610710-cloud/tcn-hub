@@ -9,56 +9,58 @@
   style.textContent = `
     #tch-chat-btn {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
+      bottom: 16px;
+      right: 16px;
       z-index: 9999;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 6px 15px 6px 6px;
-      border: 1.5px solid #34d399;
+      gap: 7px;
+      padding: 4px 12px 4px 4px;
+      border: 1px solid rgba(52, 211, 153, 0.75);
       border-radius: 999px;
       background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
-      box-shadow: 0 6px 20px rgba(4, 120, 87, 0.38);
+      letter-spacing: 0.2px;
+      box-shadow: 0 5px 16px rgba(4, 120, 87, 0.34);
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     #tch-chat-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(4, 120, 87, 0.45);
+      box-shadow: 0 8px 22px rgba(4, 120, 87, 0.45);
     }
     .tch-btn-logo {
-      width: 34px;
-      height: 34px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       overflow: hidden;
-      flex: 0 0 34px;
-      display: grid;
-      place-items: center;
-      background: #022c22;
-      border: 1.5px solid #6ee7b7;
+      flex: 0 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
     }
     .tch-btn-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 50%;
+      transform: scale(1.18);
+      mix-blend-mode: screen;
       display: block;
     }
 
     #tch-chat-box {
       position: fixed;
-      bottom: 72px;
-      right: 18px;
+      bottom: 58px;
+      right: 16px;
       z-index: 9999;
-      width: 335px;
+      width: 340px;
       max-width: calc(100vw - 24px);
-      height: 440px;
-      max-height: calc(100vh - 96px);
+      height: 465px;
+      max-height: calc(100vh - 82px);
       display: none;
       flex-direction: column;
       border-radius: 18px;
@@ -72,7 +74,7 @@
     #tch-chat-box.open { display: flex; }
 
     .tch-header {
-      padding: 11px 14px;
+      padding: 10px 13px;
       background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
       display: flex;
@@ -83,30 +85,40 @@
     .tch-header-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
     }
-    .tch-header-logo {
-      width: 30px;
-      height: 30px;
+    .tch-header-logo-wrap {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #6ee7b7;
-      background: #022c22;
-      flex: 0 0 30px;
+      overflow: hidden;
+      flex: 0 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
     }
-    .tch-header strong { font-size: 13.5px; display: block; line-height: 1.2; }
-    .tch-header small { font-size: 10.5px; opacity: 0.92; display: block; }
+    .tch-header-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.18);
+      mix-blend-mode: screen;
+      display: block;
+    }
+    .tch-header strong { font-size: 13px; display: block; line-height: 1.2; }
+    .tch-header small { font-size: 10px; opacity: 0.9; display: block; }
     .tch-close {
       background: rgba(255, 255, 255, 0.2);
       border: none;
       color: #ffffff;
-      width: 26px;
-      height: 26px;
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
-      flex: 0 0 26px;
+      flex: 0 0 25px;
     }
 
     .tch-messages {
@@ -116,14 +128,14 @@
       background: #f2fff9;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.5;
     }
     .tch-msg {
-      max-width: 90%;
-      padding: 9px 11px;
-      border-radius: 12px;
+      max-width: 92%;
+      padding: 9px 12px;
+      border-radius: 13px;
       word-wrap: break-word;
     }
     .tch-msg.bot {
@@ -143,27 +155,52 @@
       text-decoration: underline;
     }
 
-    .tch-quick {
-      display: flex;
-      flex-wrap: wrap;
+    .tch-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 6px;
-      padding: 8px 10px;
+      margin-top: 8px;
+    }
+    .tch-opt-btn {
+      border: 1px solid #6ee7b7;
       background: #ecfdf5;
-      border-top: 1px solid #b7eed8;
-    }
-    .tch-quick button {
-      border: 1px solid #34d399;
-      background: #ffffff;
-      color: #047857;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 10.5px;
+      color: #065f46;
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 11px;
       font-weight: 700;
+      text-align: left;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .tch-quick button:hover {
+    .tch-opt-btn:hover {
       background: #059669;
       color: #ffffff;
+      border-color: #059669;
+    }
+    .tch-opt-btn.full {
+      grid-column: 1 / -1;
+    }
+
+    .tch-list-links {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .tch-list-links a {
+      display: block;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 11.5px;
+    }
+    .tch-list-links a:hover {
+      background: #d1fae5;
     }
 
     .tch-input-row {
@@ -199,27 +236,22 @@
 
     @media (max-width: 640px) {
       #tch-chat-btn {
-        width: 48px;
-        height: 48px;
-        padding: 0;
-        justify-content: center;
-        border-radius: 50%;
         bottom: 14px;
-        right: 14px;
+        right: 12px;
+        padding: 4px 10px 4px 4px;
+        font-size: 11px;
       }
-      #tch-chat-btn .tch-btn-text { display: none; }
       .tch-btn-logo {
-        width: 42px;
-        height: 42px;
-        flex: 0 0 42px;
-        border: none;
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
       }
       #tch-chat-box {
-        bottom: 70px;
-        right: 12px;
-        width: calc(100vw - 24px);
-        height: 68vh;
-        max-height: 440px;
+        bottom: 54px;
+        right: 10px;
+        width: calc(100vw - 20px);
+        height: 70vh;
+        max-height: 465px;
       }
     }
   `;
@@ -231,34 +263,37 @@
     <div id="tch-chat-box" role="dialog" aria-label="Total Crypto Hub Assistant">
       <div class="tch-header">
         <div class="tch-header-left">
-          <img class="tch-header-logo" src="${LOGO_URL}" alt="TCH" onerror="this.style.display='none';">
+          <div class="tch-header-logo-wrap">
+            <img class="tch-header-logo" src="${LOGO_URL}" alt="TCH" onerror="this.parentElement.style.display='none';">
+          </div>
           <div>
-            <strong>Total Crypto Hub AI</strong>
-            <small>Website Guide &amp; Support</small>
+            <strong>Total Crypto Hub</strong>
+            <small>Online • Ready to help</small>
           </div>
         </div>
         <button class="tch-close" id="tch-close-btn" type="button" aria-label="Close chat">✕</button>
       </div>
       <div class="tch-messages" id="tch-messages">
         <div class="tch-msg bot">
-          Welcome to <b>Total Crypto Hub</b>! Ask me anything about DePIN projects, tools, calculators, tutorials, or support.
+          <b>Welcome to Total Crypto Hub! 👋</b><br>
+          आपको क्या हेल्प चाहिए? आप इसी चैट में अपना सवाल लिखकर पूछ सकते हैं, या नीचे से कोई ऑप्शन चुनें:
+          <div class="tch-options-grid">
+            <button type="button" class="tch-opt-btn" data-menu="projects">🚀 Top Projects Join Karein</button>
+            <button type="button" class="tch-opt-btn" data-menu="tools">🛠️ Tools &amp; Calculators</button>
+            <button type="button" class="tch-opt-btn" data-menu="airdrops">🎁 Airdrops &amp; Mobile</button>
+            <button type="button" class="tch-opt-btn" data-menu="wallets">👛 Wallets &amp; Exchanges</button>
+            <button type="button" class="tch-opt-btn full" data-menu="support">📩 Help, Tutorials &amp; Contact Email</button>
+          </div>
         </div>
       </div>
-      <div class="tch-quick" id="tch-quick">
-        <button type="button" data-q="What DePIN projects are on Total Crypto Hub?">DePIN Projects</button>
-        <button type="button" data-q="How do I use the tools and calculators on this site?">Tools &amp; Calculators</button>
-        <button type="button" data-q="Tell me about mobile mining and airdrops.">Airdrops</button>
-        <button type="button" data-q="Which wallets and exchanges are recommended?">Wallets</button>
-        <button type="button" data-q="How can I contact support or business team?">Help &amp; Email</button>
-      </div>
       <form class="tch-input-row" id="tch-form">
-        <input type="text" id="tch-input" placeholder="Ask anything in Hindi or English..." autocomplete="off" />
+        <input type="text" id="tch-input" placeholder="Apna sawal yahan likhein..." autocomplete="off" />
         <button type="submit" id="tch-send-btn">Send</button>
       </form>
     </div>
     <button id="tch-chat-btn" type="button" aria-label="Chat with us">
       <span class="tch-btn-logo">
-        <img src="${LOGO_URL}" alt="Total Crypto Hub" onerror="this.parentElement.innerHTML='💬';">
+        <img src="${LOGO_URL}" alt="TCH" onerror="this.parentElement.innerHTML='💬';">
       </span>
       <span class="tch-btn-text">Chat with us</span>
     </button>
@@ -272,6 +307,40 @@
   const form = document.getElementById("tch-form");
   const input = document.getElementById("tch-input");
   const sendBtn = document.getElementById("tch-send-btn");
+
+  const MENUS = {
+    projects: `<b>Top Projects &amp; DePIN Guides</b><br>Aap kaunsa project join ya check karna chahte hain?
+      <div class="tch-list-links">
+        <a href="${BASE}/depin-pages/depin.html">🌐 All DePIN &amp; Node Projects</a>
+        <a href="${BASE}/mobile-pages/mobile-mining.html">📱 Mobile Mining Projects</a>
+        <a href="${BASE}/airdrop-pages/airdrops.html">🎁 Latest Airdrops &amp; Campaigns</a>
+      </div>`,
+    tools: `<b>Free Crypto Tools &amp; Calculators</b><br>Direct tool kholne ke liye neeche click karein:
+      <div class="tch-list-links">
+        <a href="${BASE}/earning-pages/earning-calculator.html">💰 Earning Calculator</a>
+        <a href="${BASE}/tools-pages/gas-checker.html">⛽ Gas Fee Checker</a>
+        <a href="${BASE}/tools-pages/inr-payout.html">₹ INR Payout Calculator</a>
+        <a href="${BASE}/token-pages/token-checker.html">🔎 Smart Token Finder</a>
+      </div>`,
+    airdrops: `<b>Airdrops, Mobile &amp; Community</b><br>Naye updates aur campaigns yahan dekhein:
+      <div class="tch-list-links">
+        <a href="${BASE}/airdrop-pages/airdrops.html">🎁 Airdrops &amp; Campaigns</a>
+        <a href="${BASE}/mobile-pages/mobile-mining.html">📱 Mobile &amp; Community Projects</a>
+        <a href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer">💬 Join WhatsApp Channel</a>
+      </div>`,
+    wallets: `<b>Recommended Wallets &amp; Exchanges</b>
+      <div class="tch-list-links">
+        <a href="${BASE}/wallet-pages/wallets.html">👛 Open Wallets &amp; Exchanges Page</a>
+      </div>`,
+    support: `<b>Help, Tutorials &amp; Contact</b>
+      <div class="tch-list-links">
+        <a href="${BASE}/legal-pages/contact.html">📋 Contact Us Page</a>
+        <a href="mailto:support@totalcryptohub.com">🛠️ Tech Support: support@totalcryptohub.com</a>
+        <a href="mailto:help@totalcryptohub.com">🎥 Tutorials: help@totalcryptohub.com</a>
+        <a href="mailto:business@totalcryptohub.com">🤝 Business: business@totalcryptohub.com</a>
+        <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer">▶️ Total Crypto Network YouTube</a>
+      </div>`
+  };
 
   function formatBotText(text) {
     const escaped = text
@@ -300,7 +369,7 @@
 
   async function askAI(query) {
     sendBtn.disabled = true;
-    const typingEl = addMsg("Thinking...", "bot", true);
+    const typingEl = addMsg("Typing...", "bot", true);
 
     try {
       const res = await fetch(WORKER_URL, {
@@ -314,11 +383,11 @@
       if (data && data.reply) {
         addMsg(data.reply, "bot");
       } else {
-        addMsg("Sorry, abhi reply generate nahi ho paya. Please dobara try karein ya contact@totalcryptohub.com par mail karein.", "bot");
+        addMsg("Maaf kijiye, abhi jawab nahi mil paya. Aap upar diye gaye options dekh sakte hain ya support@totalcryptohub.com par mail karein.", "bot");
       }
     } catch (err) {
       typingEl.remove();
-      addMsg("Connection error aa gaya. Please check your internet ya https://totalcryptohub.com/legal-pages/contact.html par jayein.", "bot");
+      addMsg("Connection mein thodi dikkat hai. Kripya internet check karein ya support@totalcryptohub.com par mail karein.", "bot");
     } finally {
       sendBtn.disabled = false;
       input.focus();
@@ -328,12 +397,14 @@
   btn.addEventListener("click", () => box.classList.toggle("open"));
   closeBtn.addEventListener("click", () => box.classList.remove("open"));
 
-  document.querySelectorAll("#tch-quick button").forEach((b) => {
-    b.addEventListener("click", () => {
-      const q = b.dataset.q;
-      addMsg(b.textContent, "user");
-      askAI(q);
-    });
+  messages.addEventListener("click", (e) => {
+    const optBtn = e.target.closest(".tch-opt-btn");
+    if (!optBtn) return;
+    const key = optBtn.dataset.menu;
+    addMsg(optBtn.textContent.trim(), "user");
+    if (MENUS[key]) {
+      setTimeout(() => addMsg(MENUS[key], "bot", true), 180);
+    }
   });
 
   form.addEventListener("submit", (e) => {
