@@ -7,6 +7,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
+    /* Floating Circular Launcher with Hover "Chat with us" */
     #tch-chat-btn {
       position: fixed;
       bottom: 18px;
@@ -14,29 +15,30 @@
       z-index: 9999;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      padding: 0;
-      border: 1.5px solid rgba(52, 211, 153, 0.85);
+      justify-content: flex-start;
+      width: 50px;
+      height: 50px;
+      padding: 0 8px;
+      gap: 0;
+      border: 1.5px solid rgba(52, 211, 153, 0.9);
       border-radius: 999px;
       background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
-      font-family: "Plus Jakarta Sans", sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.2px;
-      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.38);
+      box-shadow: 0 6px 20px rgba(4, 120, 87, 0.4);
       cursor: pointer;
       overflow: hidden;
-      transition: width 0.26s ease, padding 0.26s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: width 0.28s ease, padding 0.28s ease, gap 0.28s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     #tch-chat-btn:hover {
-      width: 102px;
-      padding: 0 12px 0 8px;
-      gap: 7px;
+      width: 146px;
+      padding: 0 14px 0 8px;
+      gap: 8px;
       transform: translateY(-2px);
-      box-shadow: 0 9px 24px rgba(4, 120, 87, 0.48);
+      box-shadow: 0 10px 26px rgba(4, 120, 87, 0.5);
     }
     .tch-btn-logo {
       width: 32px;
@@ -61,36 +63,37 @@
       opacity: 0;
       max-width: 0;
       white-space: nowrap;
-      transition: opacity 0.2s ease, max-width 0.25s ease;
+      transition: opacity 0.2s ease, max-width 0.28s ease;
     }
     #tch-chat-btn:hover .tch-btn-text {
       opacity: 1;
-      max-width: 48px;
+      max-width: 96px;
     }
 
+    /* Chat Window */
     #tch-chat-box {
       position: fixed;
-      bottom: 76px;
+      bottom: 78px;
       right: 18px;
       z-index: 9999;
-      width: 345px;
+      width: 365px;
       max-width: calc(100vw - 24px);
-      height: 470px;
-      max-height: calc(100vh - 96px);
+      height: 520px;
+      max-height: calc(100vh - 100px);
       display: none;
       flex-direction: column;
-      border-radius: 18px;
-      border: 1.5px solid #7ee2be;
-      background: #ffffff;
+      border-radius: 22px;
+      border: 1.5px solid #86efac;
+      background: #f8fffe;
       color: #0b2239;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      box-shadow: 0 14px 36px rgba(4, 120, 87, 0.22);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      box-shadow: 0 18px 46px rgba(4, 120, 87, 0.22);
       overflow: hidden;
-      transition: all 0.22s ease;
+      transition: all 0.24s ease;
     }
     #tch-chat-box.open { display: flex; }
 
-    /* Bada (Fullscreen) Mode */
+    /* Fullscreen (Maximized) Mode */
     #tch-chat-box.maximized {
       top: 12px !important;
       left: 12px !important;
@@ -100,30 +103,32 @@
       height: calc(100vh - 24px) !important;
       max-width: none !important;
       max-height: none !important;
-      border-radius: 16px;
+      border-radius: 20px;
     }
 
+    /* Header */
     .tch-header {
-      padding: 10px 13px;
+      padding: 12px 16px;
       background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-shrink: 0;
     }
     .tch-header-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
     }
     .tch-header-logo-wrap {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       overflow: hidden;
-      flex: 0 0 28px;
+      flex: 0 0 30px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -137,8 +142,8 @@
       mix-blend-mode: screen;
       display: block;
     }
-    .tch-header strong { font-size: 13px; display: block; line-height: 1.2; }
-    .tch-header small { font-size: 10px; opacity: 0.9; display: block; }
+    .tch-header strong { font-size: 13.5px; display: block; line-height: 1.2; }
+    .tch-header small { font-size: 10.5px; opacity: 0.92; display: block; }
     .tch-header-actions {
       display: flex;
       align-items: center;
@@ -149,10 +154,10 @@
       background: rgba(255, 255, 255, 0.2);
       border: none;
       color: #ffffff;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      font-size: 13px;
+      font-size: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -163,32 +168,81 @@
       background: rgba(255, 255, 255, 0.35);
     }
 
+    /* Scrollable Messages Container */
     .tch-messages {
       flex: 1;
-      padding: 12px;
+      padding: 16px 14px;
       overflow-y: auto;
-      background: #f2fff9;
+      background: linear-gradient(180deg, #f0fdf8 0%, #f8fffe 100%);
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      font-size: 12.5px;
-      line-height: 1.5;
+      gap: 11px;
+      font-size: 13px;
+      line-height: 1.55;
     }
+    #tch-chat-box.maximized .tch-messages-inner {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .tch-messages-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      width: 100%;
+    }
+
+    /* Welcome Card (Expands cleanly in Fullscreen) */
+    .tch-welcome-card {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.06);
+    }
+    .tch-welcome-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #047857;
+      margin-bottom: 4px;
+      letter-spacing: -0.2px;
+    }
+    .tch-welcome-sub {
+      font-size: 12.5px;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+    #tch-chat-box.maximized .tch-welcome-card {
+      padding: 26px 28px;
+      margin-top: 18px;
+      border-radius: 22px;
+    }
+    #tch-chat-box.maximized .tch-welcome-title {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    #tch-chat-box.maximized .tch-welcome-sub {
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    /* Messages */
     .tch-msg {
-      max-width: 90%;
-      padding: 9px 12px;
-      border-radius: 13px;
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 16px;
       word-wrap: break-word;
     }
     .tch-msg.bot {
       align-self: flex-start;
       background: #ffffff;
-      border: 1px solid #b7eed8;
+      border: 1px solid #bbf7d0;
       color: #0b2239;
+      box-shadow: 0 2px 8px rgba(4, 120, 87, 0.05);
     }
     .tch-msg.user {
       align-self: flex-end;
-      background: #059669;
+      background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
     }
     .tch-msg a {
@@ -197,28 +251,37 @@
       text-decoration: underline;
     }
 
+    /* Quick Action Buttons */
     .tch-options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 8px;
+    }
+    #tch-chat-box.maximized .tch-options-grid {
+      gap: 12px;
     }
     .tch-opt-btn {
-      border: 1px solid #6ee7b7;
+      border: 1px solid #a7f3d0;
       background: #ecfdf5;
       color: #065f46;
-      border-radius: 10px;
-      padding: 7px 8px;
-      font-size: 11px;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
+    }
+    #tch-chat-box.maximized .tch-opt-btn {
+      padding: 13px 15px;
+      font-size: 13.5px;
+      border-radius: 14px;
     }
     .tch-opt-btn:hover {
       background: #059669;
       color: #ffffff;
       border-color: #059669;
+      transform: translateY(-1px);
     }
     .tch-opt-btn.full {
       grid-column: 1 / -1;
@@ -227,61 +290,102 @@
     .tch-list-links {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      margin-top: 6px;
+      gap: 6px;
+      margin-top: 8px;
     }
     .tch-list-links a {
       display: block;
-      padding: 6px 9px;
-      border-radius: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
       color: #065f46;
       font-weight: 700;
       text-decoration: none;
-      font-size: 11.5px;
+      font-size: 12px;
     }
     .tch-list-links a:hover {
       background: #d1fae5;
     }
 
+    /* Gemini-Style Pill Input Bar Area */
+    .tch-composer-wrap {
+      padding: 10px 12px 8px;
+      background: #f8fffe;
+      border-top: 1px solid #dcfce7;
+      flex-shrink: 0;
+    }
+    #tch-chat-box.maximized .tch-composer-inner {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
     .tch-input-row {
       display: flex;
-      padding: 8px;
-      gap: 6px;
-      border-top: 1px solid #b7eed8;
+      align-items: center;
+      padding: 5px 6px 5px 16px;
+      gap: 8px;
+      border-radius: 999px;
       background: #ffffff;
+      border: 1.5px solid #a7f3d0;
+      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.1);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tch-input-row:focus-within {
+      border-color: #059669;
+      box-shadow: 0 4px 20px rgba(5, 150, 105, 0.18);
     }
     .tch-input-row input {
       flex: 1;
-      border: 1px solid #7ee2be;
-      border-radius: 999px;
-      padding: 8px 13px;
-      font-size: 12.5px;
+      border: none;
+      background: transparent;
+      padding: 8px 0;
+      font-size: 13px;
       color: #0b2239;
       outline: none;
     }
-    .tch-input-row button {
-      border: none;
-      border-radius: 999px;
-      padding: 8px 15px;
-      background: #059669;
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+    .tch-input-row input::placeholder {
+      color: #64748b;
     }
-    .tch-input-row button:disabled {
-      opacity: 0.6;
+    .tch-send-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .tch-send-btn:hover {
+      transform: scale(1.06);
+    }
+    .tch-send-btn:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
+      transform: none;
+    }
+    .tch-footer-note {
+      text-align: center;
+      font-size: 10.5px;
+      color: #64748b;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .tch-footer-note strong {
+      color: #047857;
     }
 
     @media (max-width: 640px) {
       #tch-chat-btn {
         bottom: 14px;
         right: 12px;
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
       }
       .tch-btn-logo {
         width: 28px;
@@ -289,11 +393,11 @@
         flex: 0 0 28px;
       }
       #tch-chat-box {
-        bottom: 66px;
+        bottom: 68px;
         right: 10px;
         width: calc(100vw - 20px);
-        height: 70vh;
-        max-height: 470px;
+        height: 74vh;
+        max-height: 520px;
       }
     }
   `;
@@ -310,7 +414,7 @@
           </div>
           <div>
             <strong>Total Crypto Hub</strong>
-            <small>Online • Ready to help</small>
+            <small>Online • Total Crypto Assistant</small>
           </div>
         </div>
         <div class="tch-header-actions">
@@ -318,29 +422,48 @@
           <button class="tch-hdr-btn" id="tch-close-btn" type="button" title="Band karein" aria-label="Close chat">✕</button>
         </div>
       </div>
+
       <div class="tch-messages" id="tch-messages">
-        <div class="tch-msg bot">
-          <b>Welcome to Total Crypto Hub! 👋</b><br>
-          Bataiye, aaj aapki kya help kar sakta hoon? Apna sawal yahan likhein ya neeche se trending option chunein:
-          <div class="tch-options-grid">
-            <button type="button" class="tch-opt-btn" data-menu="trending">🔥 Trending Projects</button>
-            <button type="button" class="tch-opt-btn" data-menu="depin">💰 Join DePIN Earning</button>
-            <button type="button" class="tch-opt-btn" data-menu="airdrops">🎁 Live Airdrops</button>
-            <button type="button" class="tch-opt-btn" data-menu="videos">▶️ Setup Video Guides</button>
-            <button type="button" class="tch-opt-btn full" data-menu="support">📩 Help, Tutorials &amp; Contact Email</button>
+        <div class="tch-messages-inner" id="tch-messages-inner">
+          <div class="tch-welcome-card">
+            <div class="tch-welcome-title">Welcome to Total Crypto Hub! 👋</div>
+            <div class="tch-welcome-sub">
+              Namaste! Aaj main aapki kya help kar sakta hoon? Apna sawal neeche poochhein ya koi trending option chunein:
+            </div>
+            <div class="tch-options-grid">
+              <button type="button" class="tch-opt-btn" data-menu="trending">🔥 Trending Projects</button>
+              <button type="button" class="tch-opt-btn" data-menu="depin">💰 Join DePIN Earning</button>
+              <button type="button" class="tch-opt-btn" data-menu="airdrops">🎁 Live Airdrops</button>
+              <button type="button" class="tch-opt-btn" data-menu="videos">▶️ Setup Video Guides</button>
+              <button type="button" class="tch-opt-btn full" data-menu="support">📩 Help, Tutorials &amp; Contact Email</button>
+            </div>
           </div>
         </div>
       </div>
-      <form class="tch-input-row" id="tch-form">
-        <input type="text" id="tch-input" placeholder="Apna sawal yahan likhein..." autocomplete="off" />
-        <button type="submit" id="tch-send-btn">Send</button>
-      </form>
+
+      <div class="tch-composer-wrap">
+        <div class="tch-composer-inner">
+          <form class="tch-input-row" id="tch-form">
+            <input type="text" id="tch-input" placeholder="Total Crypto Hub se kuch bhi poochhein..." autocomplete="off" />
+            <button type="submit" class="tch-send-btn" id="tch-send-btn" aria-label="Send message">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+          <div class="tch-footer-note">
+            <strong>Total Crypto Assistant</strong> • Powered by Total Crypto Hub
+          </div>
+        </div>
+      </div>
     </div>
-    <button id="tch-chat-btn" type="button" aria-label="Chat">
+
+    <button id="tch-chat-btn" type="button" aria-label="Chat with us">
       <span class="tch-btn-logo">
         <img src="${LOGO_URL}" alt="TCH" onerror="this.parentElement.innerHTML='💬';">
       </span>
-      <span class="tch-btn-text">Chat</span>
+      <span class="tch-btn-text">Chat with us</span>
     </button>
   `;
   document.body.appendChild(widget);
@@ -350,6 +473,7 @@
   const resizeBtn = document.getElementById("tch-resize-btn");
   const closeBtn = document.getElementById("tch-close-btn");
   const messages = document.getElementById("tch-messages");
+  const messagesInner = document.getElementById("tch-messages-inner");
   const form = document.getElementById("tch-form");
   const input = document.getElementById("tch-input");
   const sendBtn = document.getElementById("tch-send-btn");
@@ -406,14 +530,14 @@
     } else {
       div.textContent = text;
     }
-    messages.appendChild(div);
+    messagesInner.appendChild(div);
     messages.scrollTop = messages.scrollHeight;
     return div;
   }
 
   async function askAI(query) {
     sendBtn.disabled = true;
-    const typingEl = addMsg("Typing...", "bot", true);
+    const typingEl = addMsg("Soch raha hoon...", "bot", true);
 
     try {
       const res = await fetch(WORKER_URL, {
@@ -455,7 +579,7 @@
     resizeBtn.title = isMax ? "Chhota karein" : "Bada karein";
   });
 
-  messages.addEventListener("click", (e) => {
+  messagesInner.addEventListener("click", (e) => {
     const optBtn = e.target.closest(".tch-opt-btn");
     if (!optBtn) return;
     const key = optBtn.dataset.menu;
