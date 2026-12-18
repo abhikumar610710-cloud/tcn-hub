@@ -5,6 +5,10 @@
   const LOGO_URL = `${BASE}/logos/tcn-logo.png`;
   const WORKER_URL = "https://tch-ai-chat.abhikumar610710.workers.dev";
   const NAME_KEY = "tch_user_name";
+  const LIMIT_KEY = "tch_daily_limit";
+  const DAILY_LIMIT = 35;
+  const WARN_AT = 30; // 30 sawal ke baad 5 baaki ka sandesh aayega
+  const COOLDOWN_MS = 3000; // 3 second spam protection
 
   const style = document.createElement("style");
   style.textContent = `
@@ -517,9 +521,33 @@
 
   let savedName = "";
   let chatHistory = [];
+  let lastSentAt = 0;
+
   try {
     savedName = (localStorage.getItem(NAME_KEY) || "").trim();
   } catch {}
+
+  function getTodayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  }
+
+  function getDailyCount() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(LIMIT_KEY) || "{}");
+      if (saved.date === getTodayKey()) return Number(saved.count) || 0;
+    } catch {}
+    return 0;
+  }
+
+  function setDailyCount(count) {
+    try {
+      localStorage.setItem(
+        LIMIT_KEY,
+        JSON.stringify({ date: getTodayKey(), count })
+      );
+    } catch {}
+  }
 
   function showChatUI(name) {
     welcomeTitle.textContent = `Welcome, ${name}! 👋`;
@@ -602,6 +630,26 @@
   }
 
   async function askAI(query) {
+    const now = Date.now();
+    const who = savedName ? `${savedName} ji` : "Aap";
+
+    // 3-second cooldown check
+    if (now - lastSentAt < COOLDOWN_MS) {
+      addMsg(`${who}, kripya agla sawal bhejne se pehle 3 second wait karein.`, "bot");
+      return;
+    }
+
+    // Daily limit check (35/day)
+    const count = getDailyCount();
+    if (count >= DAILY_LIMIT) {
+      addMsg(
+        `${who}, aaj ke ${DAILY_LIMIT} sawal poore ho gaye hain. Kal phir poochh sakte hain ya support@totalcryptohub.com par mail karein.`,
+        "bot"
+      );
+      return;
+    }
+
+    lastSentAt = now;
     sendBtn.disabled = true;
     const typingEl = addMsg("Soch raha hoon...", "bot", true);
 
@@ -622,6 +670,19 @@
         addMsg(data.reply, "bot");
         chatHistory.push({ role: "user", text: query });
         chatHistory.push({ role: "model", text: data.reply });
+
+        const newCount = count + 1;
+        setDailyCount(newCount);
+
+        // 30 sawal poore hone par chhota polite sandesh (5 baaki hain)
+        if (newCount === WARN_AT) {
+          const left = DAILY_LIMIT - newCount;
+          addMsg(
+            `<i>Chhota sa update: ${who}, aaj ke liye ab aap ${left} sawal hi pooch sakte hain.</i>`,
+            "bot",
+            true
+          );
+        }
       } else {
         addMsg("Maaf kijiye, abhi jawab nahi mil paya. Aap upar diye gaye options dekh sakte hain ya support@totalcryptohub.com par mail karein.", "bot");
       }
