@@ -2,7 +2,6 @@
   if (document.getElementById("tch-chat-widget")) return;
 
   const BASE = "https://totalcryptohub.com";
-  const LOGO_URL = `${BASE}/logos/tcn-logo.png`;
 
   // Lightweight, mobile-friendly CSS
   const style = document.createElement("style");
@@ -14,40 +13,26 @@
       z-index: 9999;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 6px 15px 6px 6px;
-      border: 1.5px solid #34d399;
+      gap: 8px;
+      padding: 10px 16px;
+      border: none;
       border-radius: 999px;
       background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 6px 20px rgba(4, 120, 87, 0.38);
+      box-shadow: 0 6px 20px rgba(4, 120, 87, 0.35);
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease;
     }
-    #tch-chat-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(4, 120, 87, 0.45);
-    }
-    .tch-btn-logo {
-      width: 34px;
-      height: 34px;
+    #tch-chat-btn:hover { transform: translateY(-2px); }
+    #tch-chat-btn span.tch-dot {
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      overflow: hidden;
-      flex: 0 0 34px;
-      display: grid;
-      place-items: center;
-      background: #022c22;
-      border: 1.5px solid #6ee7b7;
-    }
-    .tch-btn-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
+      background: #6ee7b7;
+      box-shadow: 0 0 8px #6ee7b7;
     }
 
     #tch-chat-box {
@@ -72,31 +57,15 @@
     #tch-chat-box.open { display: flex; }
 
     .tch-header {
-      padding: 11px 14px;
+      padding: 12px 14px;
       background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
     }
-    .tch-header-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-    .tch-header-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #6ee7b7;
-      background: #022c22;
-      flex: 0 0 30px;
-    }
-    .tch-header strong { font-size: 13.5px; display: block; line-height: 1.2; }
-    .tch-header small { font-size: 10.5px; opacity: 0.92; display: block; }
+    .tch-header strong { font-size: 13.5px; display: block; }
+    .tch-header small { font-size: 10.5px; opacity: 0.92; }
     .tch-close {
       background: rgba(255, 255, 255, 0.2);
       border: none;
@@ -106,7 +75,6 @@
       border-radius: 50%;
       font-size: 14px;
       cursor: pointer;
-      flex: 0 0 26px;
     }
 
     .tch-messages {
@@ -197,35 +165,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    /* Mobile: compact round logo button only */
-    @media (max-width: 640px) {
-      #tch-chat-btn {
-        width: 48px;
-        height: 48px;
-        padding: 0;
-        justify-content: center;
-        border-radius: 50%;
-        bottom: 14px;
-        right: 14px;
-      }
-      #tch-chat-btn .tch-btn-text {
-        display: none;
-      }
-      .tch-btn-logo {
-        width: 42px;
-        height: 42px;
-        flex: 0 0 42px;
-        border: none;
-      }
-      #tch-chat-box {
-        bottom: 70px;
-        right: 12px;
-        width: calc(100vw - 24px);
-        height: 68vh;
-        max-height: 440px;
-      }
-    }
   `;
   document.head.appendChild(style);
 
@@ -235,12 +174,9 @@
   widget.innerHTML = `
     <div id="tch-chat-box" role="dialog" aria-label="Total Crypto Hub Assistant">
       <div class="tch-header">
-        <div class="tch-header-left">
-          <img class="tch-header-logo" src="${LOGO_URL}" alt="TCH" onerror="this.style.display='none';">
-          <div>
-            <strong>Total Crypto Hub AI</strong>
-            <small>Website Guide &amp; Support</small>
-          </div>
+        <div>
+          <strong>Total Crypto Hub AI</strong>
+          <small>Website Guide &amp; Support</small>
         </div>
         <button class="tch-close" id="tch-close-btn" type="button" aria-label="Close chat">✕</button>
       </div>
@@ -263,10 +199,8 @@
       </form>
     </div>
     <button id="tch-chat-btn" type="button" aria-label="Chat with us">
-      <span class="tch-btn-logo">
-        <img src="${LOGO_URL}" alt="Total Crypto Hub" onerror="this.parentElement.innerHTML='💬';">
-      </span>
-      <span class="tch-btn-text">Chat with us</span>
+      <span class="tch-dot"></span>
+      <span>Chat with us</span>
     </button>
   `;
   document.body.appendChild(widget);
