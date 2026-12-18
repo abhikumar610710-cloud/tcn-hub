@@ -1,7 +1,7 @@
 (function () {
   if (document.getElementById("tch-chat-widget")) return;
 
-  // CSS जोड़ना (मोबाइल और डेस्कटॉप दोनों के लिए हल्का और साफ़)
+  // Lightweight, mobile-friendly CSS
   const style = document.createElement("style");
   style.textContent = `
     #tch-chat-btn {
@@ -65,9 +65,9 @@
     .tch-header strong { font-size: 13.5px; display: block; }
     .tch-header small { font-size: 10.5px; opacity: 0.9; }
     .tch-close {
-      background: rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.2);
       border: none;
-      color: #fff;
+      color: #ffffff;
       width: 26px;
       height: 26px;
       border-radius: 50%;
@@ -103,7 +103,11 @@
       background: #059669;
       color: #ffffff;
     }
-    .tch-msg a { color: #047857; font-weight: 700; text-decoration: underline; }
+    .tch-msg a {
+      color: #047857;
+      font-weight: 700;
+      text-decoration: underline;
+    }
 
     .tch-quick {
       display: flex;
@@ -123,7 +127,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .tch-quick button:hover { background: #059669; color: #fff; }
+    .tch-quick button:hover { background: #059669; color: #ffffff; }
 
     .tch-input-row {
       display: flex;
@@ -138,6 +142,7 @@
       border-radius: 999px;
       padding: 7px 12px;
       font-size: 12px;
+      color: #0b2239;
       outline: none;
     }
     .tch-input-row button {
@@ -145,7 +150,7 @@
       border-radius: 999px;
       padding: 7px 14px;
       background: #059669;
-      color: #fff;
+      color: #ffffff;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -153,7 +158,7 @@
   `;
   document.head.appendChild(style);
 
-  // विजेट HTML बनाना
+  // Widget HTML
   const widget = document.createElement("div");
   widget.id = "tch-chat-widget";
   widget.innerHTML = `
@@ -163,19 +168,19 @@
           <strong>Total Crypto Hub AI</strong>
           <small>DePIN &amp; Project Help</small>
         </div>
-        <button class="tch-close" id="tch-close-btn" aria-label="Close chat">✕</button>
+        <button class="tch-close" id="tch-close-btn" type="button" aria-label="Close chat">✕</button>
       </div>
       <div class="tch-messages" id="tch-messages">
-        <div class="tch-msg bot">नमस्ते! Total Crypto Hub में आपका स्वागत है। DePIN प्रोजेक्ट, जॉइनिंग या विथड्रॉल से जुड़ा कोई भी सवाल पूछें।</div>
+        <div class="tch-msg bot">Welcome to Total Crypto Hub! Ask anything about DePIN projects, setup guides, joining links, or payouts.</div>
       </div>
       <div class="tch-quick" id="tch-quick">
         <button type="button" data-q="traffmonetizer">Traffmonetizer</button>
-        <button type="button" data-q="depin">DePIN क्या है?</button>
+        <button type="button" data-q="depin">What is DePIN?</button>
         <button type="button" data-q="payout">Withdrawal / Payout</button>
         <button type="button" data-q="support">Support</button>
       </div>
       <form class="tch-input-row" id="tch-form">
-        <input type="text" id="tch-input" placeholder="अपना सवाल लिखें..." autocomplete="off" />
+        <input type="text" id="tch-input" placeholder="Type your question..." autocomplete="off" />
         <button type="submit">Send</button>
       </form>
     </div>
@@ -205,18 +210,18 @@
   function getReply(q) {
     const s = q.toLowerCase();
     if (s.includes("traff") || s.includes("1911314")) {
-      return 'Traffmonetizer जॉइन करने के लिए <a href="https://traffmonetizer.io/?aff=1911314" target="_blank" rel="noopener noreferrer">Official Link (ID: 1911314)</a> खोलें, अकाउंट बनाकर API Token कॉपी करें और ऐप या Docker में पेस्ट करें। Minimum payout $10 (USDT Arbitrum) है।';
+      return 'To join Traffmonetizer, open the <a href="https://traffmonetizer.io/?aff=1911314" target="_blank" rel="noopener noreferrer">Official Link (ID: 1911314)</a>, create your account, copy your API token, and paste it into the app or Docker container. Minimum payout is $10 (USDT on Arbitrum).';
     }
     if (s.includes("depin")) {
-      return 'DePIN (Decentralized Physical Infrastructure Network) में आप अपना खाली इंटरनेट या डिवाइस शेयर करके रिवॉर्ड कमाते हैं। सभी प्रोजेक्ट्स देखने के लिए साइडबार में <b>DePIN Projects</b> खोलें।';
+      return 'DePIN (Decentralized Physical Infrastructure Network) lets you earn rewards by sharing unused internet bandwidth or device resources. Open <b>DePIN Projects</b> in the sidebar to browse all listed guides.';
     }
     if (s.includes("payout") || s.includes("withdraw") || s.includes("usdt")) {
-      return 'अधिकतर प्रोजेक्ट्स USDT या टोकन में विथड्रॉल देते हैं। Traffmonetizer पर <b>$10</b> पूरे होने पर <b>USDT (Arbitrum)</b> नेटवर्क से विथड्रॉल लिया जा सकता है।';
+      return 'Most listed projects pay out in USDT or project tokens. On Traffmonetizer, you can withdraw once your balance reaches <b>$10.00</b> in <b>USDT (Arbitrum)</b>.';
     }
     if (s.includes("support") || s.includes("contact") || s.includes("help")) {
-      return 'मदद के लिए आप हमारे <a href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a> से जुड़ सकते हैं या Contact Us पेज पर मैसेज करें।';
+      return 'For direct help, join our <a href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a> or visit the Contact Us page.';
     }
-    return 'इस विषय के लिए आप साइडबार में संबंधित सेक्शन देखें, या नीचे दिए गए Quick बटन (<b>Traffmonetizer</b>, <b>DePIN</b>, <b>Payout</b>) पर क्लिक करें।';
+    return 'Please check the relevant section in the sidebar, or tap one of the quick buttons below (<b>Traffmonetizer</b>, <b>What is DePIN?</b>, <b>Withdrawal / Payout</b>, or <b>Support</b>).';
   }
 
   btn.addEventListener("click", () => box.classList.toggle("open"));
