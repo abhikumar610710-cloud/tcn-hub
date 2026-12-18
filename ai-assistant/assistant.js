@@ -4,10 +4,10 @@
   const BASE = "https://totalcryptohub.com";
   const LOGO_URL = `${BASE}/logos/tcn-logo.png`;
   const WORKER_URL = "https://tch-ai-chat.abhikumar610710.workers.dev";
+  const NAME_KEY = "tch_user_name";
 
   const style = document.createElement("style");
   style.textContent = `
-    /* Floating Circular Launcher with Hover "Chat with us" */
     #tch-chat-btn {
       position: fixed;
       bottom: 18px;
@@ -70,7 +70,6 @@
       max-width: 96px;
     }
 
-    /* Chat Window */
     #tch-chat-box {
       position: fixed;
       bottom: 78px;
@@ -93,7 +92,6 @@
     }
     #tch-chat-box.open { display: flex; }
 
-    /* Fullscreen (Maximized) Mode */
     #tch-chat-box.maximized {
       top: 12px !important;
       left: 12px !important;
@@ -106,7 +104,6 @@
       border-radius: 20px;
     }
 
-    /* Header */
     .tch-header {
       padding: 12px 16px;
       background: linear-gradient(135deg, #059669, #047857);
@@ -164,11 +161,64 @@
       justify-content: center;
       transition: background 0.15s ease;
     }
-    .tch-hdr-btn:hover {
-      background: rgba(255, 255, 255, 0.35);
+    .tch-hdr-btn:hover { background: rgba(255, 255, 255, 0.35); }
+
+    /* Name Gate Card */
+    .tch-name-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, #f0fdf8 0%, #f8fffe 100%);
+    }
+    .tch-name-card {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.1);
+    }
+    .tch-name-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: #047857;
+    }
+    .tch-name-card p {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .tch-name-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tch-name-form input {
+      border: 1.5px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      outline: none;
+      color: #0b2239;
+    }
+    .tch-name-form input:focus { border-color: #059669; }
+    .tch-name-form button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    /* Scrollable Messages Container */
     .tch-messages {
       flex: 1;
       padding: 16px 14px;
@@ -192,7 +242,6 @@
       width: 100%;
     }
 
-    /* Welcome Card (Expands cleanly in Fullscreen) */
     .tch-welcome-card {
       background: #ffffff;
       border: 1px solid #bbf7d0;
@@ -217,16 +266,9 @@
       margin-top: 18px;
       border-radius: 22px;
     }
-    #tch-chat-box.maximized .tch-welcome-title {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
-    #tch-chat-box.maximized .tch-welcome-sub {
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
+    #tch-chat-box.maximized .tch-welcome-title { font-size: 24px; margin-bottom: 8px; }
+    #tch-chat-box.maximized .tch-welcome-sub { font-size: 15px; margin-bottom: 18px; }
 
-    /* Messages */
     .tch-msg {
       max-width: 88%;
       padding: 10px 14px;
@@ -251,15 +293,12 @@
       text-decoration: underline;
     }
 
-    /* Quick Action Buttons */
     .tch-options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-    #tch-chat-box.maximized .tch-options-grid {
-      gap: 12px;
-    }
+    #tch-chat-box.maximized .tch-options-grid { gap: 12px; }
     .tch-opt-btn {
       border: 1px solid #a7f3d0;
       background: #ecfdf5;
@@ -283,9 +322,7 @@
       border-color: #059669;
       transform: translateY(-1px);
     }
-    .tch-opt-btn.full {
-      grid-column: 1 / -1;
-    }
+    .tch-opt-btn.full { grid-column: 1 / -1; }
 
     .tch-list-links {
       display: flex;
@@ -304,11 +341,8 @@
       text-decoration: none;
       font-size: 12px;
     }
-    .tch-list-links a:hover {
-      background: #d1fae5;
-    }
+    .tch-list-links a:hover { background: #d1fae5; }
 
-    /* Gemini-Style Pill Input Bar Area */
     .tch-composer-wrap {
       padding: 10px 12px 8px;
       background: #f8fffe;
@@ -329,7 +363,6 @@
       background: #ffffff;
       border: 1.5px solid #a7f3d0;
       box-shadow: 0 4px 16px rgba(5, 150, 105, 0.1);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .tch-input-row:focus-within {
       border-color: #059669;
@@ -344,9 +377,7 @@
       color: #0b2239;
       outline: none;
     }
-    .tch-input-row input::placeholder {
-      color: #64748b;
-    }
+    .tch-input-row input::placeholder { color: #64748b; }
     .tch-send-btn {
       width: 36px;
       height: 36px;
@@ -359,16 +390,8 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .tch-send-btn:hover {
-      transform: scale(1.06);
-    }
-    .tch-send-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .tch-send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .tch-footer-note {
       text-align: center;
       font-size: 10.5px;
@@ -376,9 +399,9 @@
       margin-top: 6px;
       font-weight: 500;
     }
-    .tch-footer-note strong {
-      color: #047857;
-    }
+    .tch-footer-note strong { color: #047857; }
+
+    .tch-hidden { display: none !important; }
 
     @media (max-width: 640px) {
       #tch-chat-btn {
@@ -387,11 +410,7 @@
         width: 46px;
         height: 46px;
       }
-      .tch-btn-logo {
-        width: 28px;
-        height: 28px;
-        flex: 0 0 28px;
-      }
+      .tch-btn-logo { width: 28px; height: 28px; flex: 0 0 28px; }
       #tch-chat-box {
         bottom: 68px;
         right: 10px;
@@ -423,12 +442,24 @@
         </div>
       </div>
 
-      <div class="tch-messages" id="tch-messages">
+      <!-- First-time Name Screen (Saves permanently in localStorage) -->
+      <div class="tch-name-screen" id="tch-name-screen">
+        <div class="tch-name-card">
+          <h3>Welcome to Total Crypto Hub! 👋</h3>
+          <p>Chat shuru karne ke liye apna naam dalein. Yeh ek hi baar save hoga, baar-baar nahi poochha jayega.</p>
+          <form class="tch-name-form" id="tch-name-form">
+            <input type="text" id="tch-name-input" placeholder="Apna naam yahan likhein..." maxlength="50" required autocomplete="name" />
+            <button type="submit">Start Chat →</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="tch-messages tch-hidden" id="tch-messages">
         <div class="tch-messages-inner" id="tch-messages-inner">
           <div class="tch-welcome-card">
-            <div class="tch-welcome-title">Welcome to Total Crypto Hub! 👋</div>
+            <div class="tch-welcome-title" id="tch-welcome-title">Welcome to Total Crypto Hub! 👋</div>
             <div class="tch-welcome-sub">
-              Namaste! Aaj main aapki kya help kar sakta hoon? Apna sawal neeche poochhein ya koi trending option chunein:
+              Aaj main aapki kya help kar sakta hoon? Apna sawal neeche poochhein ya koi trending option chunein:
             </div>
             <div class="tch-options-grid">
               <button type="button" class="tch-opt-btn" data-menu="trending">🔥 Trending Projects</button>
@@ -441,7 +472,7 @@
         </div>
       </div>
 
-      <div class="tch-composer-wrap">
+      <div class="tch-composer-wrap tch-hidden" id="tch-composer-wrap">
         <div class="tch-composer-inner">
           <form class="tch-input-row" id="tch-form">
             <input type="text" id="tch-input" placeholder="Total Crypto Hub se kuch bhi poochhein..." autocomplete="off" />
@@ -472,11 +503,44 @@
   const box = document.getElementById("tch-chat-box");
   const resizeBtn = document.getElementById("tch-resize-btn");
   const closeBtn = document.getElementById("tch-close-btn");
+  const nameScreen = document.getElementById("tch-name-screen");
+  const nameForm = document.getElementById("tch-name-form");
+  const nameInput = document.getElementById("tch-name-input");
+  const welcomeTitle = document.getElementById("tch-welcome-title");
   const messages = document.getElementById("tch-messages");
   const messagesInner = document.getElementById("tch-messages-inner");
+  const composerWrap = document.getElementById("tch-composer-wrap");
   const form = document.getElementById("tch-form");
   const input = document.getElementById("tch-input");
   const sendBtn = document.getElementById("tch-send-btn");
+
+  let savedName = "";
+  try {
+    savedName = (localStorage.getItem(NAME_KEY) || "").trim();
+  } catch {}
+
+  function showChatUI(name) {
+    welcomeTitle.textContent = `Welcome, ${name}! 👋`;
+    nameScreen.classList.add("tch-hidden");
+    messages.classList.remove("tch-hidden");
+    composerWrap.classList.remove("tch-hidden");
+    input.focus();
+  }
+
+  if (savedName) {
+    showChatUI(savedName);
+  }
+
+  nameForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const entered = nameInput.value.trim();
+    if (!entered) return;
+    savedName = entered.slice(0, 50);
+    try {
+      localStorage.setItem(NAME_KEY, savedName);
+    } catch {}
+    showChatUI(savedName);
+  });
 
   const MENUS = {
     trending: `<b>🔥 Trending Projects (High Demand)</b><br>Abhi sabse zyada join kiye ja rahe projects yahan dekhein:
@@ -543,7 +607,10 @@
       const res = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: query })
+        body: JSON.stringify({
+          message: query,
+          userName: savedName || "Guest"
+        })
       });
       const data = await res.json();
       typingEl.remove();
@@ -564,7 +631,13 @@
 
   btn.addEventListener("click", () => {
     box.classList.toggle("open");
-    if (box.classList.contains("open")) input.focus();
+    if (box.classList.contains("open")) {
+      if (savedName) {
+        input.focus();
+      } else {
+        nameInput.focus();
+      }
+    }
   });
 
   closeBtn.addEventListener("click", () => {
