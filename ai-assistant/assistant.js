@@ -1,6 +1,8 @@
 (function () {
   if (document.getElementById("tch-chat-widget")) return;
 
+  const BASE = "https://totalcryptohub.com";
+
   // Lightweight, mobile-friendly CSS
   const style = document.createElement("style");
   style.textContent = `
@@ -38,10 +40,10 @@
       bottom: 72px;
       right: 18px;
       z-index: 9999;
-      width: 320px;
-      max-width: calc(100vw - 28px);
-      height: 410px;
-      max-height: calc(100vh - 100px);
+      width: 335px;
+      max-width: calc(100vw - 24px);
+      height: 440px;
+      max-height: calc(100vh - 96px);
       display: none;
       flex-direction: column;
       border-radius: 18px;
@@ -63,7 +65,7 @@
       justify-content: space-between;
     }
     .tch-header strong { font-size: 13.5px; display: block; }
-    .tch-header small { font-size: 10.5px; opacity: 0.9; }
+    .tch-header small { font-size: 10.5px; opacity: 0.92; }
     .tch-close {
       background: rgba(255, 255, 255, 0.2);
       border: none;
@@ -83,12 +85,12 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 12.2px;
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.55;
     }
     .tch-msg {
-      max-width: 86%;
-      padding: 8px 11px;
+      max-width: 90%;
+      padding: 9px 11px;
       border-radius: 12px;
       word-wrap: break-word;
     }
@@ -108,6 +110,11 @@
       font-weight: 700;
       text-decoration: underline;
     }
+    .tch-msg ul {
+      margin: 5px 0 0;
+      padding-left: 16px;
+    }
+    .tch-msg li { margin-bottom: 3px; }
 
     .tch-quick {
       display: flex;
@@ -127,7 +134,10 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .tch-quick button:hover { background: #059669; color: #ffffff; }
+    .tch-quick button:hover {
+      background: #059669;
+      color: #ffffff;
+    }
 
     .tch-input-row {
       display: flex;
@@ -166,21 +176,25 @@
       <div class="tch-header">
         <div>
           <strong>Total Crypto Hub AI</strong>
-          <small>DePIN &amp; Project Help</small>
+          <small>Website Guide &amp; Support</small>
         </div>
         <button class="tch-close" id="tch-close-btn" type="button" aria-label="Close chat">✕</button>
       </div>
       <div class="tch-messages" id="tch-messages">
-        <div class="tch-msg bot">Welcome to Total Crypto Hub! Ask anything about DePIN projects, setup guides, joining links, or payouts.</div>
+        <div class="tch-msg bot">
+          Welcome to <b>Total Crypto Hub</b>! I can help you explore projects, crypto tools, calculators, tutorials, business inquiries, and support. What are you looking for?
+        </div>
       </div>
       <div class="tch-quick" id="tch-quick">
-        <button type="button" data-q="traffmonetizer">Traffmonetizer</button>
-        <button type="button" data-q="depin">What is DePIN?</button>
-        <button type="button" data-q="payout">Withdrawal / Payout</button>
-        <button type="button" data-q="support">Support</button>
+        <button type="button" data-q="depin">DePIN Projects</button>
+        <button type="button" data-q="community">Mobile &amp; Airdrops</button>
+        <button type="button" data-q="tools">Tools &amp; Calculators</button>
+        <button type="button" data-q="wallets">Wallets</button>
+        <button type="button" data-q="business">Business</button>
+        <button type="button" data-q="support">Help &amp; Email</button>
       </div>
       <form class="tch-input-row" id="tch-form">
-        <input type="text" id="tch-input" placeholder="Type your question..." autocomplete="off" />
+        <input type="text" id="tch-input" placeholder="Ask about any page, tool, or email..." autocomplete="off" />
         <button type="submit">Send</button>
       </form>
     </div>
@@ -209,19 +223,64 @@
 
   function getReply(q) {
     const s = q.toLowerCase();
-    if (s.includes("traff") || s.includes("1911314")) {
-      return 'To join Traffmonetizer, open the <a href="https://traffmonetizer.io/?aff=1911314" target="_blank" rel="noopener noreferrer">Official Link (ID: 1911314)</a>, create your account, copy your API token, and paste it into the app or Docker container. Minimum payout is $10 (USDT on Arbitrum).';
+
+    if (s.includes("inr") || s.includes("rupee") || s.includes("payout")) {
+      return `Use the <a href="${BASE}/tools-pages/inr-payout.html">INR Payout Calculator</a> to convert and estimate your crypto payouts in Indian Rupees.`;
     }
-    if (s.includes("depin")) {
-      return 'DePIN (Decentralized Physical Infrastructure Network) lets you earn rewards by sharing unused internet bandwidth or device resources. Open <b>DePIN Projects</b> in the sidebar to browse all listed guides.';
+    if (s.includes("gas") || s.includes("fee")) {
+      return `Check live network fees using our <a href="${BASE}/tools-pages/gas-checker.html">Gas Fee Checker</a>.`;
     }
-    if (s.includes("payout") || s.includes("withdraw") || s.includes("usdt")) {
-      return 'Most listed projects pay out in USDT or project tokens. On Traffmonetizer, you can withdraw once your balance reaches <b>$10.00</b> in <b>USDT (Arbitrum)</b>.';
+    if (s.includes("token") || s.includes("finder") || s.includes("checker")) {
+      return `Verify tokens quickly with the <a href="${BASE}/token-pages/token-checker.html">Smart Token Finder</a>.`;
     }
-    if (s.includes("support") || s.includes("contact") || s.includes("help")) {
-      return 'For direct help, join our <a href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a> or visit the Contact Us page.';
+    if (s.includes("calc") || s.includes("earning")) {
+      return `Estimate your potential rewards with the <a href="${BASE}/earning-pages/earning-calculator.html">Earning Calculator</a>.`;
     }
-    return 'Please check the relevant section in the sidebar, or tap one of the quick buttons below (<b>Traffmonetizer</b>, <b>What is DePIN?</b>, <b>Withdrawal / Payout</b>, or <b>Support</b>).';
+    if (s.includes("tool")) {
+      return `All Total Crypto Hub tools &amp; calculators:
+        <ul>
+          <li><a href="${BASE}/token-pages/token-checker.html">Smart Token Finder</a></li>
+          <li><a href="${BASE}/earning-pages/earning-calculator.html">Earning Calculator</a></li>
+          <li><a href="${BASE}/tools-pages/gas-checker.html">Gas Fee Checker</a></li>
+          <li><a href="${BASE}/tools-pages/inr-payout.html">INR Payout Calculator</a></li>
+        </ul>`;
+    }
+    if (s.includes("depin") || s.includes("node") || s.includes("project")) {
+      return `Browse all DePIN &amp; bandwidth-sharing guides on our <a href="${BASE}/depin-pages/depin.html">DePIN Projects</a> page.`;
+    }
+    if (s.includes("mobile") || s.includes("airdrop") || s.includes("campaign") || s.includes("community")) {
+      return `Explore mobile mining, community projects, and campaigns:
+        <ul>
+          <li><a href="${BASE}/mobile-pages/mobile-mining.html">Mobile &amp; Community</a></li>
+          <li><a href="${BASE}/airdrop-pages/airdrops.html">Airdrops &amp; Campaigns</a></li>
+          <li><a href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer">Join WhatsApp Community</a></li>
+        </ul>`;
+    }
+    if (s.includes("wallet") || s.includes("exchange")) {
+      return `Compare recommended wallets and exchanges on the <a href="${BASE}/wallet-pages/wallets.html">Wallets &amp; Exchanges</a> page.`;
+    }
+    if (s.includes("business") || s.includes("sponsor") || s.includes("partner") || s.includes("collab") || s.includes("list")) {
+      return `<b>Business &amp; Sponsorships</b><br>For banner placements, project listings, YouTube reviews &amp; collaborations:<br><a href="mailto:business@totalcryptohub.com">business@totalcryptohub.com</a><br>Or use the <a href="${BASE}/legal-pages/contact.html">Contact Us form</a>.`;
+    }
+    if (s.includes("youtube") || s.includes("tutorial") || s.includes("video") || s.includes("guide")) {
+      return `<b>YouTube &amp; Tutorial Help</b><br>Questions about setup videos, step-by-step guides &amp; airdrop tasks:<br><a href="mailto:help@totalcryptohub.com">help@totalcryptohub.com</a><br>Channel: <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer">Total Crypto Network</a>`;
+    }
+    if (s.includes("bug") || s.includes("broken") || s.includes("error") || s.includes("tech")) {
+      return `<b>Technical &amp; Website Support</b><br>Report broken links, bugs, calculator issues or node setup problems:<br><a href="mailto:support@totalcryptohub.com">support@totalcryptohub.com</a>`;
+    }
+    if (s.includes("support") || s.includes("contact") || s.includes("email") || s.includes("mail") || s.includes("help")) {
+      return `Contact the right department directly or open our <a href="${BASE}/legal-pages/contact.html">Contact Us page</a>:
+        <ul>
+          <li><b>Business &amp; Sponsorships:</b> <a href="mailto:business@totalcryptohub.com">business@totalcryptohub.com</a></li>
+          <li><b>Tech &amp; Website Support:</b> <a href="mailto:support@totalcryptohub.com">support@totalcryptohub.com</a></li>
+          <li><b>YouTube &amp; Tutorial Help:</b> <a href="mailto:help@totalcryptohub.com">help@totalcryptohub.com</a></li>
+          <li><b>General Inquiries:</b> <a href="mailto:contact@totalcryptohub.com">contact@totalcryptohub.com</a></li>
+        </ul>`;
+    }
+    if (s.includes("home")) {
+      return `Go back to the <a href="${BASE}/index.html">Total Crypto Hub Home Page</a>.`;
+    }
+    return `You can explore the full site using the quick buttons below, or visit our <a href="${BASE}/legal-pages/contact.html">Contact Us page</a> to reach our team by email.`;
   }
 
   btn.addEventListener("click", () => box.classList.toggle("open"));
@@ -231,7 +290,7 @@
     b.addEventListener("click", () => {
       const label = b.textContent;
       addMsg(label, "user");
-      setTimeout(() => addMsg(getReply(b.dataset.q), "bot"), 250);
+      setTimeout(() => addMsg(getReply(b.dataset.q), "bot"), 220);
     });
   });
 
@@ -241,6 +300,6 @@
     if (!text) return;
     addMsg(text, "user");
     input.value = "";
-    setTimeout(() => addMsg(getReply(text), "bot"), 250);
+    setTimeout(() => addMsg(getReply(text), "bot"), 220);
   });
 })();
