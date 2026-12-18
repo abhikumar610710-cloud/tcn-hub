@@ -394,9 +394,10 @@
     .tch-send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .tch-footer-note {
       text-align: center;
-      font-size: 10.5px;
+      font-size: 10px;
       color: #64748b;
       margin-top: 6px;
+      line-height: 1.35;
       font-weight: 500;
     }
     .tch-footer-note strong { color: #047857; }
@@ -484,7 +485,7 @@
             </button>
           </form>
           <div class="tch-footer-note">
-            <strong>Total Crypto Assistant</strong> • Powered by Total Crypto Hub
+            Powered by <strong>Total Crypto Network</strong> • AI se galtiyan ho sakti hain. Yeh financial advice nahi hai.
           </div>
         </div>
       </div>
@@ -515,6 +516,7 @@
   const sendBtn = document.getElementById("tch-send-btn");
 
   let savedName = "";
+  let chatHistory = [];
   try {
     savedName = (localStorage.getItem(NAME_KEY) || "").trim();
   } catch {}
@@ -609,7 +611,8 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: query,
-          userName: savedName || "Guest"
+          userName: savedName || "Guest",
+          history: chatHistory.slice(-12)
         })
       });
       const data = await res.json();
@@ -617,6 +620,8 @@
 
       if (data && data.reply) {
         addMsg(data.reply, "bot");
+        chatHistory.push({ role: "user", text: query });
+        chatHistory.push({ role: "model", text: data.reply });
       } else {
         addMsg("Maaf kijiye, abhi jawab nahi mil paya. Aap upar diye gaye options dekh sakte hain ya support@totalcryptohub.com par mail karein.", "bot");
       }
