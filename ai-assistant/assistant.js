@@ -4,11 +4,12 @@
   const BASE = "https://totalcryptohub.com";
   const LOGO_URL = `${BASE}/logos/tcn-logo.png`;
   const WORKER_URL = "https://tch-ai-chat.abhikumar610710.workers.dev";
+  const YT_SUB_URL = "https://www.youtube.com/@TotalCryptoNetwork?sub_confirmation=1";
   const NAME_KEY = "tch_user_name";
   const LIMIT_KEY = "tch_daily_limit";
   const DAILY_LIMIT = 35;
-  const WARN_AT = 30; // 30 sawal ke baad 5 baaki ka sandesh aayega
-  const COOLDOWN_MS = 3000; // 3 second spam protection
+  const WARN_AT = 30;
+  const COOLDOWN_MS = 3000;
 
   const style = document.createElement("style");
   style.textContent = `
@@ -79,17 +80,17 @@
       bottom: 18px;
       right: 18px;
       z-index: 99999;
-      width: 365px;
+      width: 390px;
       max-width: calc(100vw - 24px);
-      height: 520px;
+      height: 570px;
       max-height: calc(100vh - 36px);
       display: none;
       flex-direction: column;
       border-radius: 22px;
       border: 1.5px solid #86efac;
-      background: #f8fffe;
-      color: #0b2239;
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: #f0fdf8;
+      color: #061a2e;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       box-shadow: 0 18px 46px rgba(4, 120, 87, 0.22);
       overflow: hidden;
       transition: all 0.24s ease;
@@ -109,7 +110,7 @@
     }
 
     .tch-header {
-      padding: 12px 16px;
+      padding: 13px 16px;
       background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
       display: flex;
@@ -143,8 +144,8 @@
       mix-blend-mode: screen;
       display: block;
     }
-    .tch-header strong { font-size: 13.5px; display: block; line-height: 1.2; }
-    .tch-header small { font-size: 10.5px; opacity: 0.92; display: block; }
+    .tch-header strong { font-size: 14px; display: block; line-height: 1.2; }
+    .tch-header small { font-size: 11px; opacity: 0.92; display: block; }
     .tch-header-actions {
       display: flex;
       align-items: center;
@@ -155,8 +156,8 @@
       background: rgba(255, 255, 255, 0.2);
       border: none;
       color: #ffffff;
-      width: 28px;
-      height: 28px;
+      width: 29px;
+      height: 29px;
       border-radius: 50%;
       font-size: 14px;
       cursor: pointer;
@@ -176,27 +177,27 @@
       justify-content: center;
       padding: 24px 20px;
       text-align: center;
-      background: linear-gradient(180deg, #f0fdf8 0%, #f8fffe 100%);
+      background: linear-gradient(180deg, #dcfce7 0%, #f0fdf8 100%);
     }
     .tch-name-card {
       width: 100%;
       max-width: 340px;
       background: #ffffff;
-      border: 1.5px solid #bbf7d0;
+      border: 1.5px solid #86efac;
       border-radius: 20px;
       padding: 22px 18px;
-      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.1);
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.12);
     }
     .tch-name-card h3 {
       margin: 0 0 6px;
-      font-size: 16px;
+      font-size: 17px;
       color: #047857;
     }
     .tch-name-card p {
       margin: 0 0 14px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: #475569;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .tch-name-form {
       display: flex;
@@ -206,95 +207,198 @@
     .tch-name-form input {
       border: 1.5px solid #a7f3d0;
       border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 13.5px;
+      padding: 11px 13px;
+      font-size: 14.5px;
       outline: none;
-      color: #0b2239;
+      color: #061a2e;
     }
     .tch-name-form input:focus { border-color: #059669; }
     .tch-name-form button {
       border: none;
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
+    /* Upgraded Gemini-Style Crisp & Larger Text */
     .tch-messages {
       flex: 1;
       padding: 16px 14px;
       overflow-y: auto;
-      background: linear-gradient(180deg, #f0fdf8 0%, #f8fffe 100%);
+      background: linear-gradient(180deg, #e6fbf2 0%, #f8fffe 100%);
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      font-size: 13px;
-      line-height: 1.55;
+      gap: 12px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+    }
+    #tch-chat-box.maximized .tch-messages {
+      font-size: 15.5px;
+      line-height: 1.72;
     }
     #tch-chat-box.maximized .tch-messages-inner {
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
     }
     .tch-messages-inner {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
       width: 100%;
     }
 
+    /* Upgraded Mint Green Colorful Welcome Card */
     .tch-welcome-card {
+      background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 55%, #ffffff 100%);
+      border: 1.5px solid #6ee7b7;
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.12);
+    }
+    .tch-welcome-badge {
+      display: inline-block;
       background: #ffffff;
-      border: 1px solid #bbf7d0;
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.06);
+      border: 1px solid #6ee7b7;
+      color: #047857;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
     }
     .tch-welcome-title {
-      font-size: 15px;
+      font-size: 19px;
       font-weight: 800;
-      color: #047857;
-      margin-bottom: 4px;
-      letter-spacing: -0.2px;
+      background: linear-gradient(90deg, #047857, #059669, #0284c7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
     }
     .tch-welcome-sub {
-      font-size: 12.5px;
-      color: #334155;
-      margin-bottom: 10px;
+      font-size: 13.5px;
+      color: #1e293b;
+      margin-bottom: 13px;
+      line-height: 1.5;
+      font-weight: 500;
     }
+    .tch-sub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #ffffff !important;
+      text-decoration: none !important;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-top: 11px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tch-sub-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+    }
+
     #tch-chat-box.maximized .tch-welcome-card {
       padding: 26px 28px;
-      margin-top: 18px;
-      border-radius: 22px;
+      margin-top: 14px;
+      border-radius: 24px;
     }
-    #tch-chat-box.maximized .tch-welcome-title { font-size: 24px; margin-bottom: 8px; }
-    #tch-chat-box.maximized .tch-welcome-sub { font-size: 15px; margin-bottom: 18px; }
+    #tch-chat-box.maximized .tch-welcome-title { font-size: 27px; margin-bottom: 8px; }
+    #tch-chat-box.maximized .tch-welcome-sub { font-size: 15.5px; margin-bottom: 18px; }
+
+    .tch-msg-wrap {
+      display: flex;
+      flex-direction: column;
+      max-width: 90%;
+    }
+    .tch-msg-wrap.bot { align-self: flex-start; }
+    .tch-msg-wrap.user { align-self: flex-end; }
 
     .tch-msg {
-      max-width: 88%;
-      padding: 10px 14px;
+      padding: 11px 15px;
       border-radius: 16px;
       word-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
     }
     .tch-msg.bot {
-      align-self: flex-start;
       background: #ffffff;
-      border: 1px solid #bbf7d0;
-      color: #0b2239;
-      box-shadow: 0 2px 8px rgba(4, 120, 87, 0.05);
+      border: 1px solid #a7f3d0;
+      color: #061a2e;
+      font-weight: 450;
+      box-shadow: 0 3px 12px rgba(4, 120, 87, 0.07);
     }
-    .tch-msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #059669, #047857);
-      color: #ffffff;
-    }
-    .tch-msg a {
+    .tch-msg.bot b {
       color: #047857;
       font-weight: 700;
+    }
+    .tch-msg.user {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      font-weight: 500;
+      box-shadow: 0 3px 10px rgba(4, 120, 87, 0.18);
+    }
+    .tch-msg a {
+      color: #059669;
+      font-weight: 700;
       text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .tch-msg a:hover { color: #047857; }
+
+    /* Like / Dislike / Copy Feedback Bar */
+    .tch-feedback-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+      padding-left: 4px;
+    }
+    .tch-fb-btn {
+      background: transparent;
+      border: 1px solid #d1fae5;
+      color: #475569;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .tch-fb-btn:hover {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #6ee7b7;
+    }
+    .tch-fb-btn.active-like {
+      background: #dcfce7;
+      color: #047857;
+      border-color: #059669;
+    }
+    .tch-fb-btn.active-dislike {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #ef4444;
+    }
+    .tch-fb-note {
+      font-size: 11px;
+      color: #059669;
+      font-weight: 600;
+      margin-left: 2px;
     }
 
     .tch-options-grid {
@@ -302,21 +406,25 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-    #tch-chat-box.maximized .tch-options-grid { gap: 12px; }
+    #tch-chat-box.maximized .tch-options-grid {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 11px;
+    }
     .tch-opt-btn {
-      border: 1px solid #a7f3d0;
-      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      background: #ffffff;
       color: #065f46;
       border-radius: 12px;
-      padding: 9px 10px;
-      font-size: 11.5px;
+      padding: 10px 11px;
+      font-size: 12.5px;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.06);
       transition: all 0.16s ease;
     }
     #tch-chat-box.maximized .tch-opt-btn {
-      padding: 13px 15px;
+      padding: 12px 14px;
       font-size: 13.5px;
       border-radius: 14px;
     }
@@ -326,7 +434,6 @@
       border-color: #059669;
       transform: translateY(-1px);
     }
-    .tch-opt-btn.full { grid-column: 1 / -1; }
 
     .tch-list-links {
       display: flex;
@@ -336,14 +443,14 @@
     }
     .tch-list-links a {
       display: block;
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: 10px;
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
       color: #065f46;
       font-weight: 700;
       text-decoration: none;
-      font-size: 12px;
+      font-size: 13px;
     }
     .tch-list-links a:hover { background: #d1fae5; }
 
@@ -355,7 +462,7 @@
     }
     #tch-chat-box.maximized .tch-composer-inner {
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
     }
     .tch-input-row {
@@ -377,14 +484,14 @@
       border: none;
       background: transparent;
       padding: 8px 0;
-      font-size: 13px;
-      color: #0b2239;
+      font-size: 14.5px;
+      color: #061a2e;
       outline: none;
     }
     .tch-input-row input::placeholder { color: #64748b; }
     .tch-send-btn {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border: none;
       border-radius: 50%;
       background: linear-gradient(135deg, #059669, #047857);
@@ -398,7 +505,7 @@
     .tch-send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .tch-footer-note {
       text-align: center;
-      font-size: 10px;
+      font-size: 10.5px;
       color: #64748b;
       margin-top: 6px;
       line-height: 1.35;
@@ -420,8 +527,11 @@
         bottom: 12px;
         right: 10px;
         width: calc(100vw - 20px);
-        height: 82vh;
+        height: 85vh;
         max-height: calc(100vh - 24px);
+      }
+      #tch-chat-box.maximized .tch-options-grid {
+        grid-template-columns: 1fr 1fr;
       }
     }
   `;
@@ -438,7 +548,7 @@
           </div>
           <div>
             <strong>Total Crypto Hub</strong>
-            <small>Online • Total Crypto Assistant</small>
+            <small>Online • Smart AI Assistant</small>
           </div>
         </div>
         <div class="tch-header-actions">
@@ -447,7 +557,7 @@
         </div>
       </div>
 
-      <!-- First-time Name Screen (Saves permanently in localStorage) -->
+      <!-- First-time Name Screen -->
       <div class="tch-name-screen" id="tch-name-screen">
         <div class="tch-name-card">
           <h3>Welcome to Total Crypto Hub! 👋</h3>
@@ -462,17 +572,22 @@
       <div class="tch-messages tch-hidden" id="tch-messages">
         <div class="tch-messages-inner" id="tch-messages-inner">
           <div class="tch-welcome-card">
+            <span class="tch-welcome-badge">⚡ All-in-One Web3 &amp; DePIN AI</span>
             <div class="tch-welcome-title" id="tch-welcome-title">Welcome to Total Crypto Hub! 👋</div>
             <div class="tch-welcome-sub">
-              Aaj main aapki kya help kar sakta hoon? Apna sawal neeche poochhein ya koi trending option chunein:
+              Your safe gateway to <b>DePIN, Airdrops, Mobile Mining &amp; Crypto Tools</b>. Neeche se direct jump karein ya apna sawaal poochhein:
             </div>
             <div class="tch-options-grid">
-              <button type="button" class="tch-opt-btn" data-menu="trending">🔥 Trending Projects</button>
-              <button type="button" class="tch-opt-btn" data-menu="depin">💰 Join DePIN Earning</button>
+              <button type="button" class="tch-opt-btn" data-menu="trending">🔥 Trending DePIN</button>
+              <button type="button" class="tch-opt-btn" data-menu="mobile">📱 Mobile &amp; Community</button>
               <button type="button" class="tch-opt-btn" data-menu="airdrops">🎁 Live Airdrops</button>
+              <button type="button" class="tch-opt-btn" data-menu="wallets">👛 Wallets &amp; Tools</button>
               <button type="button" class="tch-opt-btn" data-menu="videos">▶️ Setup Video Guides</button>
-              <button type="button" class="tch-opt-btn full" data-menu="support">📩 Help, Tutorials &amp; Contact Email</button>
+              <button type="button" class="tch-opt-btn" data-menu="support">📩 Help &amp; Contact</button>
             </div>
+            <a class="tch-sub-btn" href="${YT_SUB_URL}" target="_blank" rel="noopener noreferrer">
+              🔔 Subscribe Total Crypto Network
+            </a>
           </div>
         </div>
       </div>
@@ -573,26 +688,32 @@
   });
 
   const MENUS = {
-    trending: `<b>🔥 Trending Projects (High Demand)</b><br>Abhi sabse zyada join kiye ja rahe projects yahan dekhein:
+    trending: `<b>🔥 Trending DePIN Projects</b><br>Abhi sabse zyada join kiye ja rahe verified projects yahan dekhein:
       <div class="tch-list-links">
-        <a href="${BASE}/depin-pages/depin.html">🌐 Top DePIN &amp; Node Projects</a>
-        <a href="${BASE}/mobile-pages/mobile-mining.html">📱 Trending Mobile Mining</a>
-        <a href="${BASE}/airdrop-pages/airdrops.html">🎁 Viral Airdrops &amp; Campaigns</a>
+        <a href="${BASE}/depin-pages/depin.html">🌐 All DePIN &amp; Node Projects</a>
+        <a href="${BASE}/projects/titan.html">🚀 Titan Network</a>
+        <a href="${BASE}/projects/grass.html">🌱 Grass Network</a>
+        <a href="${BASE}/projects/u2u.html">⚡ U2U Network</a>
       </div>`,
-    depin: `<b>💰 Join Best DePIN Earning Projects</b><br>PC aur mobile se passive earning start karne ke liye neeche click karein:
+    mobile: `<b>📱 Mobile &amp; Community Projects</b><br>Phone se passive earning start karne ke liye yahan jump karein:
       <div class="tch-list-links">
+        <a href="${BASE}/mobile-pages/mobile-mining.html">📱 Open Mobile &amp; Community Page</a>
         <a href="${BASE}/depin-pages/depin.html">💻 All DePIN &amp; Bandwidth Projects</a>
-        <a href="${BASE}/mobile-pages/mobile-mining.html">📱 Mobile &amp; Community Projects</a>
-        <a href="${BASE}/wallet-pages/wallets.html">👛 Safe Wallets &amp; Exchanges</a>
       </div>`,
-    airdrops: `<b>🎁 Live Airdrops &amp; Fast Updates</b><br>Latest active campaigns aur daily updates ke liye join karein:
+    airdrops: `<b>🎁 Live Airdrops &amp; Campaigns</b><br>Latest active campaigns aur daily updates ke liye join karein:
       <div class="tch-list-links">
         <a href="${BASE}/airdrop-pages/airdrops.html">🚀 Open Live Airdrops Page</a>
         <a href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer">💬 Join WhatsApp Channel</a>
       </div>`,
+    wallets: `<b>👛 Wallets, Exchanges &amp; Tools</b><br>Safe wallets aur Web3 utilities yahan se open karein:
+      <div class="tch-list-links">
+        <a href="${BASE}/wallet-pages/wallets.html">👛 Safe Wallets &amp; Exchanges</a>
+        <a href="${BASE}/index.html">🧮 Home &amp; Crypto Calculators</a>
+      </div>`,
     videos: `<b>▶️ Step-by-Step Setup Videos</b><br>PC, Mobile aur Extension setup ke liye hamara official YouTube channel dekhein:
       <div class="tch-list-links">
-        <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer">▶️ Total Crypto Network YouTube</a>
+        <a href="${YT_SUB_URL}" target="_blank" rel="noopener noreferrer">🔔 Subscribe Total Crypto Network</a>
+        <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer">▶️ Open YouTube Channel</a>
       </div>`,
     support: `<b>📩 Help, Tutorials &amp; Contact</b>
       <div class="tch-list-links">
@@ -600,7 +721,6 @@
         <a href="mailto:support@totalcryptohub.com">🛠️ Tech Support: support@totalcryptohub.com</a>
         <a href="mailto:help@totalcryptohub.com">🎥 Tutorials: help@totalcryptohub.com</a>
         <a href="mailto:business@totalcryptohub.com">🤝 Business: business@totalcryptohub.com</a>
-        <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer">▶️ Total Crypto Network YouTube</a>
       </div>`
   };
 
@@ -616,7 +736,10 @@
       .replace(/\n/g, "<br>");
   }
 
-  function addMsg(text, type, rawHtml = false) {
+  function addMsg(text, type, rawHtml = false, showFeedback = false) {
+    const wrap = document.createElement("div");
+    wrap.className = "tch-msg-wrap " + type;
+
     const div = document.createElement("div");
     div.className = "tch-msg " + type;
     if (type === "bot") {
@@ -624,22 +747,76 @@
     } else {
       div.textContent = text;
     }
-    messagesInner.appendChild(div);
+    wrap.appendChild(div);
+
+    if (type === "bot" && showFeedback) {
+      const fbBar = document.createElement("div");
+      fbBar.className = "tch-feedback-bar";
+
+      const likeBtn = document.createElement("button");
+      likeBtn.type = "button";
+      likeBtn.className = "tch-fb-btn";
+      likeBtn.title = "Helpful";
+      likeBtn.textContent = "👍";
+
+      const dislikeBtn = document.createElement("button");
+      dislikeBtn.type = "button";
+      dislikeBtn.className = "tch-fb-btn";
+      dislikeBtn.title = "Not helpful";
+      dislikeBtn.textContent = "👎";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "tch-fb-btn";
+      copyBtn.title = "Copy reply";
+      copyBtn.textContent = "📋 Copy";
+
+      const note = document.createElement("span");
+      note.className = "tch-fb-note";
+
+      likeBtn.addEventListener("click", () => {
+        likeBtn.classList.add("active-like");
+        dislikeBtn.classList.remove("active-dislike");
+        note.textContent = "Thanks!";
+      });
+
+      dislikeBtn.addEventListener("click", () => {
+        dislikeBtn.classList.add("active-dislike");
+        likeBtn.classList.remove("active-like");
+        note.textContent = "Feedback noted";
+      });
+
+      copyBtn.addEventListener("click", () => {
+        const plain = div.innerText || text;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(plain).then(() => {
+            copyBtn.textContent = "✅ Copied";
+            setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 1800);
+          }).catch(() => {});
+        }
+      });
+
+      fbBar.appendChild(likeBtn);
+      fbBar.appendChild(dislikeBtn);
+      fbBar.appendChild(copyBtn);
+      fbBar.appendChild(note);
+      wrap.appendChild(fbBar);
+    }
+
+    messagesInner.appendChild(wrap);
     messages.scrollTop = messages.scrollHeight;
-    return div;
+    return wrap;
   }
 
   async function askAI(query) {
     const now = Date.now();
     const who = savedName ? `${savedName} ji` : "Aap";
 
-    // 3-second cooldown check
     if (now - lastSentAt < COOLDOWN_MS) {
       addMsg(`${who}, kripya agla sawal bhejne se pehle 3 second wait karein.`, "bot");
       return;
     }
 
-    // Daily limit check (35/day)
     const count = getDailyCount();
     if (count >= DAILY_LIMIT) {
       addMsg(
@@ -651,7 +828,7 @@
 
     lastSentAt = now;
     sendBtn.disabled = true;
-    const typingEl = addMsg("Soch raha hoon...", "bot", true);
+    const typingEl = addMsg("Soch raha hoon...", "bot", true, false);
 
     try {
       const res = await fetch(WORKER_URL, {
@@ -667,20 +844,20 @@
       typingEl.remove();
 
       if (data && data.reply) {
-        addMsg(data.reply, "bot");
+        addMsg(data.reply, "bot", false, true);
         chatHistory.push({ role: "user", text: query });
         chatHistory.push({ role: "model", text: data.reply });
 
         const newCount = count + 1;
         setDailyCount(newCount);
 
-        // 30 sawal poore hone par chhota polite sandesh (5 baaki hain)
         if (newCount === WARN_AT) {
           const left = DAILY_LIMIT - newCount;
           addMsg(
             `<i>Chhota sa update: ${who}, aaj ke liye ab aap ${left} sawal hi pooch sakte hain.</i>`,
             "bot",
-            true
+            true,
+            false
           );
         }
       } else {
@@ -695,7 +872,6 @@
     }
   }
 
-  // Click karte hi chat box khulega aur floating logo turant gayab ho jayega
   btn.addEventListener("click", () => {
     box.classList.add("open");
     btn.classList.add("tch-hidden");
@@ -706,7 +882,6 @@
     }
   });
 
-  // Close (✕) karte hi chat box band hoga aur floating logo wapas dikhega
   closeBtn.addEventListener("click", () => {
     box.classList.remove("open");
     box.classList.remove("maximized");
@@ -726,7 +901,7 @@
     const key = optBtn.dataset.menu;
     addMsg(optBtn.textContent.trim(), "user");
     if (MENUS[key]) {
-      setTimeout(() => addMsg(MENUS[key], "bot", true), 180);
+      setTimeout(() => addMsg(MENUS[key], "bot", true, false), 180);
     }
   });
 
