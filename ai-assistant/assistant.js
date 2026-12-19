@@ -290,24 +290,28 @@
       line-height: 1.5;
       font-weight: 500;
     }
+
+    /* Clean Emerald / Mint Subscribe Button (Matches Website Theme) */
     .tch-sub-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff !important;
       text-decoration: none !important;
       font-size: 12.5px;
       font-weight: 700;
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
-      margin-top: 11px;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid #34d399;
+      margin-top: 12px;
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
     .tch-sub-btn:hover {
+      background: linear-gradient(135deg, #047857, #065f46);
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+      box-shadow: 0 6px 16px rgba(4, 120, 87, 0.35);
     }
 
     #tch-chat-box.maximized .tch-welcome-card {
@@ -401,6 +405,7 @@
       margin-left: 2px;
     }
 
+    /* Mint Green Quick-Jump Buttons */
     .tch-options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -411,8 +416,8 @@
       gap: 11px;
     }
     .tch-opt-btn {
-      border: 1px solid #6ee7b7;
-      background: #ffffff;
+      border: 1.2px solid #6ee7b7;
+      background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%);
       color: #065f46;
       border-radius: 12px;
       padding: 10px 11px;
@@ -420,7 +425,7 @@
       font-weight: 700;
       text-align: left;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.06);
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.08);
       transition: all 0.16s ease;
     }
     #tch-chat-box.maximized .tch-opt-btn {
@@ -429,7 +434,7 @@
       border-radius: 14px;
     }
     .tch-opt-btn:hover {
-      background: #059669;
+      background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
       border-color: #059669;
       transform: translateY(-1px);
@@ -530,8 +535,26 @@
         height: 85vh;
         max-height: calc(100vh - 24px);
       }
+      /* Phone par 1-line slideable chips */
+      .tch-options-grid,
       #tch-chat-box.maximized .tch-options-grid {
-        grid-template-columns: 1fr 1fr;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .tch-options-grid::-webkit-scrollbar {
+        display: none;
+      }
+      .tch-opt-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 8px 13px;
+        border-radius: 999px;
+        font-size: 12.5px;
       }
     }
   `;
