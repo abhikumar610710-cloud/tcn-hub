@@ -374,19 +374,24 @@ header {
     color:var(--muted);
 }
 
-/* MAIN GRID */
+/* MAIN GRID - EQUAL HEIGHT COLUMNS */
 
 .contact-grid {
     display:grid;
-    grid-template-columns:1.05fr .95fr;
+    grid-template-columns:1fr 1fr;
     gap:24px;
-    align-items:start;
+    align-items:stretch;
 }
 
 .left-column {
     display:flex;
     flex-direction:column;
-    gap:18px;
+    gap:16px;
+}
+
+.right-column {
+    display:flex;
+    flex-direction:column;
 }
 
 /* DEPARTMENT CARDS */
@@ -517,37 +522,35 @@ header {
     transform:translateY(-2px);
 }
 
-/* SIDE INFO CARDS FITTED IN LEFT COLUMN */
-
-.side-info-grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px;
-}
+/* FULL-WIDTH INFO CARDS IN LEFT COLUMN */
 
 .info-card {
     background:var(--surface);
     border:1px solid var(--border);
-    border-radius:16px;
-    padding:16px 18px;
+    border-radius:17px;
+    padding:20px 22px;
     box-shadow:var(--shadow);
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
 }
 
 .info-card h4 {
     color:var(--heading);
-    font-size:13.5px;
+    font-size:15px;
     font-weight:800;
-    margin-bottom:8px;
+    margin-bottom:10px;
 }
 
 .info-card ul {
-    padding-left:17px;
-    font-size:11.5px;
+    padding-left:20px;
+    font-size:12.5px;
     color:var(--text);
-    line-height:1.65;
+    line-height:1.8;
 }
 
-.info-card li {margin-bottom:4px}
+.info-card li {margin-bottom:6px}
 
 .security-card {
     border-left:4px solid var(--green);
@@ -555,14 +558,17 @@ header {
 }
 
 .security-card p {
-    font-size:11.5px;
-    line-height:1.65;
+    font-size:12.5px;
+    line-height:1.8;
     color:var(--text);
 }
 
 /* CONTACT FORM */
 
 .form-card {
+    flex:1;
+    display:flex;
+    flex-direction:column;
     background:var(--surface);
     border:1px solid var(--border);
     border-radius:21px;
@@ -634,7 +640,7 @@ header {
 .form-control::placeholder {color:var(--muted)}
 
 textarea.form-control {
-    min-height:110px;
+    min-height:125px;
     resize:vertical;
 }
 
@@ -715,6 +721,7 @@ textarea.form-control {
     cursor:pointer;
     box-shadow:0 8px 22px #00a87330;
     transition:.25s;
+    margin-top:auto;
 }
 
 .submit-btn:hover {
@@ -869,7 +876,6 @@ footer {
     .btn {flex:1}
 
     .form-card {padding:18px}
-    .side-info-grid {grid-template-columns:1fr}
     .section-heading h3 {font-size:18px}
 }
 
@@ -1057,30 +1063,27 @@ footer {
         </div>
     </section>
 
-    <!-- INFORMATION FITTED IN LEFT COLUMN -->
-    <div class="side-info-grid">
-        <div class="info-card">
-            <h4>📌 Before Contacting Our Team</h4>
-            <ul>
-                <li><b>Sponsorships:</b> Include website, docs &amp; social links.</li>
-                <li><b>Website Issues:</b> Share page URL &amp; screenshot.</li>
-                <li><b>Tutorial Help:</b> Mention the video or guide.</li>
-            </ul>
-        </div>
+    <div class="info-card">
+        <h4>📌 Before Contacting Our Team</h4>
+        <ul>
+            <li><b>Sponsorships:</b> Include your official website, project documentation and social media links.</li>
+            <li><b>Website Issues:</b> Share the affected page URL and attach a screenshot of the problem.</li>
+            <li><b>Tutorial Help:</b> Mention the video or guide you need assistance with.</li>
+        </ul>
+    </div>
 
-        <div class="info-card security-card">
-            <h4>🛡 Official Security &amp; Anti-Scam Notice</h4>
-            <p>
-                We <b>NEVER</b> ask for seed phrases, private keys, passwords,
-                or crypto transfers. Always verify replies from
-                <b>@totalcryptohub.com</b>.
-            </p>
-        </div>
+    <div class="info-card security-card">
+        <h4>🛡 Official Security &amp; Anti-Scam Notice</h4>
+        <p>
+            Total Crypto Hub and Total Crypto Network will <b>NEVER</b> ask for your wallet seed phrase,
+            private keys, passwords or cryptocurrency transfers through email or direct messages. Always verify
+            official communication from an <b>@totalcryptohub.com</b> email address.
+        </p>
     </div>
 </div>
 
 <!-- CONTACT FORM -->
-<section>
+<section class="right-column">
 
     <div class="section-heading">
         <h3>✍ Send Us a Message</h3>
