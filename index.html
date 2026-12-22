@@ -879,167 +879,412 @@
     }
 
     /* ==========================================
-3. SIZED & BALANCED SPONSORSHIP BANNER
+3. AUTO-ROTATING LIVE SPONSOR & YOUTUBE BANNER
+   Slide 1: Royal Navy + Gold (Official Sponsors)
+   Slide 2: Dark + YouTube Red (Total Crypto Network)
     ========================================== */
 
-    .sponsors-bar{
+    .tch-rotator,
+    .tch-rotator *{
+      box-sizing:border-box;
+    }
+
+    .tch-rotator{
       position:relative;
-      overflow:hidden;
       margin-top:14px;
-      min-height:84px;
       border-radius:18px;
-      border:1.5px solid #5eead4;
-      background:
-        radial-gradient(circle at 5% 50%,rgba(16,185,129,.26),transparent 28%),
-        radial-gradient(circle at 75% 50%,rgba(52,211,153,.2),transparent 38%),
-        linear-gradient(92deg,#cbf8e4 0%,#f2fff9 38%,#e2fbf0 72%,#baf2da 100%);
-      box-shadow:0 8px 20px rgba(4,120,87,.09);
-      display:flex;
-      align-items:stretch;
-      justify-content:space-between;
-      gap:6px;
+      overflow:hidden;
+      min-height:86px;
+      box-shadow:0 12px 28px rgba(8,19,37,.22);
     }
 
-    [data-theme="dim"] .sponsors-bar{
-      border-color:#4b8f82;
-      background:linear-gradient(92deg,#244148 0%,#2d5058 48%,#244148 100%);
-    }
-
-    [data-theme="dark"] .sponsors-bar{
-      border-color:#2b685a;
-      background:linear-gradient(92deg,#132429 0%,#193036 48%,#132429 100%);
-    }
-
-    .sponsors-left{
+    .tch-slides-stack{
       position:relative;
+      display:grid;
+      width:100%;
+    }
+
+    .tch-slide{
+      grid-area:1 / 1;
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:minmax(200px,.92fr) minmax(0,2.15fr) minmax(170px,.8fr);
+      align-items:center;
+      gap:12px;
+      width:100%;
+      min-height:86px;
+      padding:10px 20px 14px;
+      border-radius:18px;
+      opacity:0;
+      visibility:hidden;
+      transform:translateY(8px);
+      pointer-events:none;
+      transition:opacity .48s ease,transform .48s ease,visibility .48s ease;
+    }
+
+    .tch-slide.is-active{
+      opacity:1;
+      visibility:visible;
+      transform:translateY(0);
+      pointer-events:auto;
+      z-index:2;
+    }
+
+    /* SLIDE 1 THEME: ROYAL NAVY + GOLD */
+    .tch-slide--sponsor{
+      border:1.5px solid rgba(251,191,36,.72);
+      background:
+        radial-gradient(ellipse at 10% 10%,rgba(251,191,36,.22),transparent 42%),
+        radial-gradient(ellipse at 92% 90%,rgba(56,189,248,.16),transparent 44%),
+        linear-gradient(112deg,#091628 0%,#102542 52%,#163259 100%);
+      color:#f8fafc;
+      box-shadow:inset 0 1px 0 rgba(254,240,138,.35);
+    }
+
+    /* SLIDE 2 THEME: DARK CHARCOAL + YOUTUBE RED */
+    .tch-slide--youtube{
+      grid-template-columns:minmax(0,1fr) minmax(168px,.35fr);
+      border:1.5px solid rgba(255,51,85,.72);
+      background:
+        radial-gradient(ellipse at 12% 20%,rgba(255,0,51,.28),transparent 44%),
+        radial-gradient(ellipse at 88% 85%,rgba(255,107,107,.16),transparent 42%),
+        linear-gradient(112deg,#16090d 0%,#240d14 52%,#110c14 100%);
+      color:#fff7f8;
+      box-shadow:inset 0 1px 0 rgba(255,179,193,.28);
+    }
+
+    /* Moving light shimmer sweep across active slide */
+    .tch-slide::after{
+      content:"";
+      position:absolute;
+      z-index:0;
+      top:-45%;
+      bottom:-45%;
+      left:-38%;
+      width:22%;
+      transform:skewX(-22deg);
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+      pointer-events:none;
+      animation:tch-sweep 8.5s ease-in-out infinite;
+    }
+
+    .tch-brand,
+    .tch-track,
+    .tch-cta,
+    .tch-yt-main{
+      position:relative;
+      z-index:1;
+      min-width:0;
+    }
+
+    .tch-brand{
       display:flex;
       align-items:center;
       gap:10px;
-      padding:10px 14px 10px 18px;
-      border-right:1.5px solid rgba(5,150,105,.24);
-      flex:0 0 auto;
     }
 
-    .sponsors-left::before{
-      content:"";
-      position:absolute;
-      inset:0 auto 0 0;
-      width:34px;
-      background:linear-gradient(155deg,#10b981 0%,#047857 100%);
-      clip-path:polygon(0 0,100% 0,24% 100%,0 100%);
-    }
-
-    .megaphone-3d{
-      position:relative;
-      z-index:1;
-      width:40px;
-      height:40px;
-      flex:0 0 40px;
-      display:grid;
-      place-items:center;
-      filter:drop-shadow(0 4px 9px rgba(4,120,87,.22));
-    }
-
-    .megaphone-3d svg{
-      width:40px;
-      height:40px;
-    }
-
-    .sponsors-title-box{position:relative;z-index:1}
-    .sponsors-title-box strong{
+    .tch-megaphone{
       display:block;
-      color:var(--heading);
-      font-size:15px;
-      font-weight:800;
-      letter-spacing:-.35px;
-      line-height:1.15;
+      flex:0 0 42px;
+      width:42px;
+      height:42px;
+      overflow:visible;
+      filter:drop-shadow(0 4px 10px rgba(251,191,36,.35));
     }
 
-    .sponsors-title-box span{
+    .tch-mega-wave{
+      transform-box:fill-box;
+      transform-origin:left center;
+      animation:tch-wave-pulse 2s ease-in-out infinite;
+    }
+    .tch-mega-wave--two{animation-delay:.45s}
+
+    .tch-brand-copy{
       display:block;
-      color:var(--emerald);
-      font-size:9.8px;
-      font-weight:700;
-      margin-top:2px;
-    }
-
-    [data-theme="dim"] .sponsors-title-box span,
-    [data-theme="dark"] .sponsors-title-box span{color:var(--emerald-bright)}
-
-    .sponsors-center{
-      flex:1 1 auto;
       min-width:0;
-      display:flex;
-      align-items:center;
-      justify-content:space-evenly;
-      flex-wrap:wrap;
-      gap:6px 8px;
-      padding:9px 8px;
-    }
-
-    .sponsor-brand-item{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      padding:5.5px 10px;
-      border-radius:10px;
-      border:1px solid rgba(5,150,105,.2);
-      background:rgba(255,255,255,.76);
-      color:var(--heading);
-      text-decoration:none;
-      font-size:11.5px;
+      font-size:clamp(12.5px,1.08vw,15px);
       font-weight:800;
-      letter-spacing:-.2px;
-      box-shadow:0 2px 7px rgba(4,120,87,.05);
+      line-height:1.15;
+      letter-spacing:-.3px;
+      color:#fef3c7;
       white-space:nowrap;
-      transition:transform .18s ease,background .18s ease,border-color .18s ease;
     }
 
-    .sponsor-brand-item:hover{
-      transform:translateY(-1.5px);
-      background:#ffffff;
-      border-color:var(--emerald-bright);
+    .tch-brand-copy .tch-mobile-title{display:none}
+
+    .tch-brand-sub{
+      display:block;
+      margin-top:2px;
+      color:#cbd5e1;
+      font-size:9.2px;
+      font-weight:700;
+      white-space:nowrap;
     }
 
-    [data-theme="dim"] .sponsor-brand-item,
-    [data-theme="dark"] .sponsor-brand-item{
-      background:var(--surface-solid);
-      border-color:var(--border-soft);
-    }
-
-    .sp-icon{
-      width:21px;
-      height:21px;
-      flex:0 0 21px;
-      border-radius:6px;
-      display:grid;
-      place-items:center;
-      color:#ffffff;
-      font-size:9.5px;
-      font-weight:900;
-      box-shadow:0 2px 6px rgba(0,0,0,.15);
-    }
-
-    .sponsors-right-cta{
-      position:relative;
-      flex:0 0 auto;
+    .tch-track{
       display:flex;
-      flex-direction:column;
       align-items:center;
       justify-content:center;
-      padding:10px 20px 10px 28px;
-      background:
-        radial-gradient(circle at 20% 20%,rgba(52,211,153,.32),transparent 55%),
-        linear-gradient(135deg,#059669 0%,#047857 55%,#064e3b 100%);
-      color:#ffffff;
+      gap:7px;
+      min-width:0;
+      overflow-x:auto;
+      overflow-y:hidden;
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      padding:2px 0;
+    }
+    .tch-track::-webkit-scrollbar{display:none}
+
+    .tch-pill{
+      display:inline-flex;
+      flex:0 0 auto;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      min-height:34px;
+      padding:6px 12px;
+      border-radius:999px;
+      border:1px solid rgba(251,191,36,.36);
+      background:rgba(255,255,255,.1);
+      backdrop-filter:blur(4px);
+      color:#f8fafc;
+      font-size:11px;
+      font-weight:800;
+      line-height:1;
       text-decoration:none;
-      clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);
-      transition:filter .18s ease;
+      white-space:nowrap;
+      transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
     }
 
-    .sponsors-right-cta:hover{filter:brightness(1.08)}
-    .sponsors-right-cta strong{font-size:13px;font-weight:800;white-space:nowrap}
-    .sponsors-right-cta span{font-size:9.2px;font-weight:700;color:#bbf7d0;margin-top:2px;white-space:nowrap}
+    .tch-pill:hover,
+    .tch-pill:focus-visible{
+      transform:translateY(-2px);
+      border-color:#fde047;
+      background:rgba(251,191,36,.2);
+      box-shadow:0 6px 16px rgba(251,191,36,.25);
+      outline:none;
+    }
+
+    .tch-pill--tcn{
+      border-color:rgba(251,191,36,.75);
+      background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(245,158,11,.12));
+      color:#fef08a;
+      font-weight:900;
+      letter-spacing:.35px;
+    }
+
+    .tch-pill--open{
+      border-color:rgba(52,211,153,.62);
+    }
+
+    .tch-status-dot{
+      width:7px;
+      height:7px;
+      flex:0 0 7px;
+      border-radius:50%;
+      background:#34d399;
+      box-shadow:0 0 8px rgba(52,211,153,.8);
+      animation:tch-dot-blink 1.8s ease-in-out infinite;
+    }
+
+    /* YouTube Main Area */
+    .tch-yt-main{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .tch-yt-icon{
+      width:52px;
+      height:36px;
+      flex:0 0 52px;
+      display:grid;
+      place-items:center;
+      border-radius:10px;
+      background:linear-gradient(145deg,#ff1f4b,#cc0029);
+      box-shadow:0 6px 18px rgba(255,0,51,.48),0 0 0 2px rgba(255,255,255,.16);
+      animation:tch-yt-glow 2.6s ease-in-out infinite;
+    }
+
+    .tch-yt-icon svg{
+      width:20px;
+      height:20px;
+      fill:#ffffff;
+      margin-left:2px;
+    }
+
+    .tch-yt-copy{min-width:0}
+
+    .tch-yt-kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      font-size:9px;
+      font-weight:800;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      color:#ff8fa3;
+      margin-bottom:2px;
+    }
+
+    .tch-yt-live-dot{
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:#ff2e55;
+      box-shadow:0 0 8px #ff2e55;
+      animation:tch-dot-blink 1.6s ease-in-out infinite;
+    }
+
+    .tch-yt-copy strong{
+      display:block;
+      font-size:clamp(14px,1.25vw,17px);
+      font-weight:800;
+      color:#ffffff;
+      letter-spacing:-.25px;
+      line-height:1.15;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .tch-yt-copy span.tch-yt-sub{
+      display:block;
+      margin-top:2px;
+      font-size:10.5px;
+      font-weight:600;
+      color:#e2c6cb;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    /* CTA Buttons */
+    .tch-cta{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      justify-self:end;
+      gap:7px;
+      width:100%;
+      min-height:42px;
+      padding:0 16px;
+      overflow:hidden;
+      border-radius:999px;
+      font-size:11.8px;
+      font-weight:900;
+      line-height:1;
+      text-decoration:none;
+      white-space:nowrap;
+      transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+    }
+
+    .tch-cta::after{
+      content:"";
+      position:absolute;
+      top:-60%;
+      bottom:-60%;
+      left:-45%;
+      width:28%;
+      transform:skewX(-20deg);
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+      animation:tch-cta-shine 5.2s ease-in-out infinite;
+      pointer-events:none;
+    }
+
+    .tch-cta--gold{
+      background:linear-gradient(135deg,#fde047 0%,#fbbf24 48%,#f59e0b 100%);
+      color:#0b192c;
+      border:1px solid #fef08a;
+      box-shadow:0 6px 18px rgba(245,158,11,.42);
+    }
+
+    .tch-cta--gold:hover{
+      transform:translateY(-2px);
+      filter:brightness(1.06);
+      box-shadow:0 9px 22px rgba(251,191,36,.55);
+    }
+
+    .tch-cta--red{
+      background:linear-gradient(135deg,#ff2e55 0%,#e6002e 60%,#b80025 100%);
+      color:#ffffff;
+      border:1px solid #ff99ab;
+      box-shadow:0 6px 18px rgba(255,0,51,.45);
+    }
+
+    .tch-cta--red:hover{
+      transform:translateY(-2px);
+      filter:brightness(1.08);
+      box-shadow:0 9px 22px rgba(255,46,85,.58);
+    }
+
+    .tch-cta .tch-cta-mobile{display:none}
+
+    /* Slide Switcher Dots */
+    .tch-rotator-dots{
+      position:absolute;
+      bottom:5px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:5;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .tch-dot{
+      width:18px;
+      height:4px;
+      padding:0;
+      border:0;
+      border-radius:999px;
+      background:rgba(255,255,255,.32);
+      transition:width .25s ease,background .25s ease;
+    }
+
+    .tch-dot.is-active{
+      width:28px;
+      background:#fbbf24;
+    }
+
+    .tch-rotator[data-active-slide="1"] .tch-dot.is-active{
+      background:#ff4d6d;
+    }
+
+    @keyframes tch-wave-pulse{
+      0%,100%{opacity:.45;transform:scale(.94)}
+      50%{opacity:1;transform:scale(1.06)}
+    }
+    @keyframes tch-sweep{
+      0%,14%{left:-38%;opacity:0}
+      24%{opacity:.8}
+      44%{left:118%;opacity:0}
+      100%{left:118%;opacity:0}
+    }
+    @keyframes tch-cta-shine{
+      0%,26%{left:-45%;opacity:0}
+      38%{opacity:.85}
+      60%{left:130%;opacity:0}
+      100%{left:130%;opacity:0}
+    }
+    @keyframes tch-dot-blink{
+      0%,100%{opacity:.6;transform:scale(.9)}
+      50%{opacity:1;transform:scale(1.15)}
+    }
+    @keyframes tch-yt-glow{
+      0%,100%{box-shadow:0 6px 16px rgba(255,0,51,.42),0 0 0 2px rgba(255,255,255,.15)}
+      50%{box-shadow:0 6px 24px rgba(255,46,85,.7),0 0 0 3px rgba(255,153,171,.35)}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      .tch-slide::after,.tch-cta::after,.tch-mega-wave,.tch-status-dot,.tch-yt-live-dot,.tch-yt-icon{
+        animation:none !important;
+      }
+      .tch-slide,.tch-pill,.tch-cta{transition:none !important}
+    }
 
     /* ==========================================
 4. TRENDING DEPIN PROJECTS (MINT GREEN CARDS)
@@ -1574,18 +1819,81 @@
       }
       .hero-right-wave,.hero-motto{display:none}
       .hero-globe-stage{min-height:196px}
-      .sponsors-bar{flex-wrap:wrap;min-height:86px}
-      .sponsors-left{border-right:0}
-      .sponsors-right-cta{width:100%;clip-path:none;padding:9px 16px}
       .trust-strip-bar{flex-direction:column}
       .trust-right-brand{clip-path:none;justify-content:center;padding:10px 16px}
+
+      /* Compact 2-Row Rotating Banner for Tablets & Phones */
+      .tch-rotator{margin-top:10px;border-radius:15px}
+      .tch-slide--sponsor{
+        grid-template-columns:minmax(0,1fr);
+        grid-template-rows:34px 32px;
+        gap:6px;
+        min-height:96px;
+        padding:8px 12px 15px;
+        border-radius:15px;
+      }
+      .tch-slide--sponsor .tch-brand{
+        grid-column:1;
+        grid-row:1;
+        padding-right:104px;
+        gap:7px;
+      }
+      .tch-megaphone{flex-basis:30px;width:30px;height:30px}
+      .tch-brand-copy{font-size:12.5px;letter-spacing:-.2px}
+      .tch-brand-copy .tch-desktop-title{display:none}
+      .tch-brand-copy .tch-mobile-title{display:inline}
+      .tch-brand-sub{font-size:8.5px;margin-top:1px}
+      .tch-slide--sponsor .tch-cta{
+        position:absolute;
+        top:9px;
+        right:12px;
+        width:auto;
+        min-width:90px;
+        min-height:30px;
+        padding:0 11px;
+        font-size:10.5px;
+      }
+      .tch-cta .tch-cta-desktop{display:none}
+      .tch-cta .tch-cta-mobile{display:inline}
+      .tch-slide--sponsor .tch-track{
+        grid-column:1;
+        grid-row:2;
+        justify-content:flex-start;
+        gap:6px;
+        width:100%;
+      }
+      .tch-pill{
+        min-height:28px;
+        padding:5px 10px;
+        font-size:10.2px;
+      }
+
+      /* YouTube Slide Compact */
+      .tch-slide--youtube{
+        grid-template-columns:minmax(0,1fr) auto;
+        gap:10px;
+        min-height:96px;
+        padding:12px 12px 16px;
+        border-radius:15px;
+      }
+      .tch-yt-main{gap:10px}
+      .tch-yt-icon{width:42px;height:30px;flex-basis:42px;border-radius:8px}
+      .tch-yt-icon svg{width:16px;height:16px}
+      .tch-yt-copy strong{font-size:13.5px}
+      .tch-yt-copy span.tch-yt-sub{font-size:9.6px}
+      .tch-slide--youtube .tch-cta{
+        width:auto;
+        min-height:32px;
+        padding:0 12px;
+        font-size:10.5px;
+      }
     }
 
     @media(max-width:960px){
       .projects-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     }
 
-    /* COMPACT MOBILE LAYOUT (CLEAN SCROLL, UNIFORM SPONSOR GRID) */
+    /* COMPACT MOBILE LAYOUT */
     @media(max-width:820px){
       .menu-toggle-btn{display:grid}
       .sidebar{transform:translateX(-105%)}
@@ -1649,56 +1957,6 @@
         max-width:190px;
       }
 
-      /* Compact & Uniform Sponsorship Bar for Phone */
-      .sponsors-bar{
-        flex-direction:column;
-        min-height:0;
-        margin-top:10px;
-        border-radius:15px;
-        gap:0;
-      }
-      .sponsors-left{
-        width:100%;
-        padding:9px 12px 8px 16px;
-        border-right:0;
-        border-bottom:1px solid rgba(5,150,105,.18);
-        gap:8px;
-      }
-      .sponsors-left::before{width:22px}
-      .megaphone-3d{width:30px;height:30px;flex-basis:30px}
-      .megaphone-3d svg{width:30px;height:30px}
-      .sponsors-title-box strong{font-size:12.5px}
-      .sponsors-title-box span{font-size:9px;margin-top:1px}
-
-      .sponsors-center{
-        width:100%;
-        display:grid;
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:6px;
-        padding:8px 10px;
-      }
-      .sponsor-brand-item{
-        width:100%;
-        justify-content:flex-start;
-        padding:6px 8px;
-        font-size:10.2px;
-        white-space:normal;
-        line-height:1.2;
-      }
-      .sponsor-brand-item:last-child:nth-child(odd){
-        grid-column:1 / -1;
-        justify-content:center;
-      }
-      .sp-icon{width:19px;height:19px;flex-basis:19px;font-size:8.5px}
-
-      .sponsors-right-cta{
-        width:100%;
-        clip-path:none;
-        padding:8px 12px;
-      }
-      .sponsors-right-cta strong{font-size:11.5px}
-      .sponsors-right-cta span{font-size:8.8px}
-
       /* Trending Projects Grid on Phone */
       .trending-section{padding:12px 12px 14px;border-radius:17px;margin-top:10px}
       .trending-title-group h2{font-size:15.5px}
@@ -1716,6 +1974,8 @@
       .brand-sub{display:none}
       .hero-globe-stage svg{max-width:168px}
       .trust-items-grid{grid-template-columns:1fr}
+      .tch-yt-copy span.tch-yt-sub{display:none}
+      .tch-brand-byline{display:none}
     }
   </style>
 </head>
@@ -2078,44 +2338,71 @@
           </div>
         </section>
 
-        <!-- SIZED & BALANCED OFFICIAL SPONSORS BANNER -->
-        <section class="sponsors-bar" aria-label="Our Official Sponsors">
+        <!-- AUTO-ROTATING LIVE SPONSOR (NAVY + GOLD) & YOUTUBE (DARK + RED) BANNER -->
+        <section class="tch-rotator" id="tchRotator" data-active-slide="0" aria-label="Featured Sponsors and Total Crypto Network YouTube">
+          <div class="tch-slides-stack">
 
-          <div class="sponsors-left">
-            <div class="megaphone-3d" aria-hidden="true">
-              <svg viewBox="0 0 56 56" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="megaBody" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#34d399"/>
-                    <stop offset="1" stop-color="#047857"/>
-                  </linearGradient>
-                  <linearGradient id="megaRim" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#fde047"/>
-                    <stop offset="1" stop-color="#f59e0b"/>
-                  </linearGradient>
-                </defs>
-                <path d="M15 32 L20 46 L27 44 L22 32" fill="#065f46" stroke="#022c22" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M9 22.5 L34 11 L34 39.5 L9 30 Z" fill="url(#megaBody)" stroke="#064e3b" stroke-width="2" stroke-linejoin="round"/>
-                <ellipse cx="34" cy="25.2" rx="4.8" ry="14.2" fill="url(#megaRim)" stroke="#064e3b" stroke-width="2"/>
-                <path d="M42.5 17.5 Q49 25.2 42.5 33" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round"/>
-                <path d="M47.5 13 Q55 25.2 47.5 37.5" fill="none" stroke="#34d399" stroke-width="2.3" stroke-linecap="round"/>
-              </svg>
+            <!-- SLIDE 1: OFFICIAL SPONSORS (ROYAL NAVY + GOLD) -->
+            <div class="tch-slide tch-slide--sponsor is-active" data-slide-index="0" aria-hidden="false">
+              <div class="tch-brand">
+                <svg class="tch-megaphone" viewBox="0 0 72 72" role="img" aria-label="Sponsor announcement">
+                  <defs>
+                    <linearGradient id="tchGoldBody" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fef08a"/>
+                      <stop offset=".5" stop-color="#fbbf24"/>
+                      <stop offset="1" stop-color="#d97706"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M13 27 L43 15 L43 49 L13 39 Z" fill="url(#tchGoldBody)" stroke="#fef9c3" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M43 15 Q59 17 61 32 Q59 47 43 49 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                  <path d="M13 28 L7 30 Q4 32 7 36 L13 38 Z" fill="#92400e"/>
+                  <path d="M19 41 L24 58 Q25 62 29 60 L34 58 L29 44" fill="#b45309" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path class="tch-mega-wave" d="M52 20 Q63 32 52 44" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+                  <path class="tch-mega-wave tch-mega-wave--two" d="M58 13 Q74 32 58 51" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <div class="tch-brand-copy">
+                  <span class="tch-desktop-title">Our Official Sponsors</span>
+                  <span class="tch-mobile-title">Official Sponsors</span>
+                  <span class="tch-brand-sub">Total Crypto Hub<span class="tch-brand-byline"> • by Total Crypto Network</span></span>
+                </div>
+              </div>
+
+              <nav class="tch-track" id="sponsorsCenterRow" aria-label="Sponsor and partner links">
+                <!-- Populated from SHARED_SPONSOR_CONFIG -->
+              </nav>
+
+              <a class="tch-cta tch-cta--gold" href="legal-pages/contact.html" aria-label="Become a Sponsor">
+                <span class="tch-cta-desktop">Become a Sponsor →</span>
+                <span class="tch-cta-mobile">Sponsor →</span>
+              </a>
             </div>
-            <div class="sponsors-title-box">
-              <strong>Our Official Sponsors</strong>
-              <span>Building a Decentralized Future Together</span>
+
+            <!-- SLIDE 2: YOUTUBE PROMO (DARK + YOUTUBE RED) -->
+            <div class="tch-slide tch-slide--youtube" data-slide-index="1" aria-hidden="true">
+              <div class="tch-yt-main">
+                <div class="tch-yt-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <div class="tch-yt-copy">
+                  <span class="tch-yt-kicker"><span class="tch-yt-live-dot"></span> Official YouTube Channel</span>
+                  <strong>Total Crypto Network</strong>
+                  <span class="tch-yt-sub">DePIN Tutorials, Node Setups &amp; Web3 Guides — Subscribe Now</span>
+                </div>
+              </div>
+
+              <a class="tch-cta tch-cta--red" href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer" aria-label="Watch Total Crypto Network on YouTube">
+                <span class="tch-cta-desktop">Watch Now ▶</span>
+                <span class="tch-cta-mobile">Watch ▶</span>
+              </a>
             </div>
+
           </div>
 
-          <div class="sponsors-center" id="sponsorsCenterRow">
-            <!-- Populated from SHARED_SPONSOR_CONFIG -->
+          <!-- Switcher Dots -->
+          <div class="tch-rotator-dots" aria-label="Banner slides">
+            <button type="button" class="tch-dot is-active" data-goto-slide="0" aria-label="Show Official Sponsors slide"></button>
+            <button type="button" class="tch-dot" data-goto-slide="1" aria-label="Show Total Crypto Network YouTube slide"></button>
           </div>
-
-          <a href="legal-pages/contact.html" class="sponsors-right-cta">
-            <strong>Become a Sponsor →</strong>
-            <span>Grow Your Brand with Us</span>
-          </a>
-
         </section>
 
         <!-- TRENDING DEPIN PROJECTS -->
@@ -2476,13 +2763,13 @@
     (() => {
       "use strict";
 
-      /* SHARED SPONSOR CONFIGURATION */
+      /* SHARED SPONSOR CONFIGURATION — edit sponsor slots here */
       const SHARED_SPONSOR_CONFIG = [
-        { badge: "TCN", color: "#059669", name: "Total Crypto Network", url: "https://www.youtube.com/@TotalCryptoNetwork", external: true },
-        { badge: "S1", color: "#0284c7", name: "Partner Slot #1", url: "legal-pages/contact.html", external: false },
-        { badge: "S2", color: "#0d9488", name: "Partner Slot #2", url: "legal-pages/contact.html", external: false },
-        { badge: "S3", color: "#047857", name: "Partner Slot #3", url: "legal-pages/contact.html", external: false },
-        { badge: "AD", color: "#d97706", name: "Sponsor Slot Open", url: "legal-pages/contact.html", external: false }
+        { name: "TCN", url: "https://www.youtube.com/@TotalCryptoNetwork", external: true, type: "tcn" },
+        { name: "Partner #1", url: "legal-pages/contact.html", external: false, type: "normal" },
+        { name: "Partner #2", url: "legal-pages/contact.html", external: false, type: "normal" },
+        { name: "Partner #3", url: "legal-pages/contact.html", external: false, type: "normal" },
+        { name: "Sponsor Slot Open", url: "legal-pages/contact.html", external: false, type: "open" }
       ];
 
       const THEME_ICONS = {
@@ -2502,13 +2789,72 @@
         if (!row) return;
         row.innerHTML = SHARED_SPONSOR_CONFIG.map((sp) => {
           const ext = sp.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-          return `
-            <a href="${sp.url}" class="sponsor-brand-item"${ext}>
-              <span class="sp-icon" style="background:${sp.color}">${sp.badge}</span>
-              <span>${sp.name}</span>
-            </a>
-          `;
+          const cls = sp.type === "tcn"
+            ? "tch-pill tch-pill--tcn"
+            : sp.type === "open"
+              ? "tch-pill tch-pill--open"
+              : "tch-pill";
+          const dot = sp.type === "open" ? '<span class="tch-status-dot" aria-hidden="true"></span>' : "";
+          return `<a href="${sp.url}" class="${cls}"${ext}>${dot}${sp.name}</a>`;
         }).join("");
+      }
+
+      function initBannerRotator() {
+        const rotator = document.getElementById("tchRotator");
+        if (!rotator) return;
+
+        const slides = Array.from(rotator.querySelectorAll(".tch-slide"));
+        const dots = Array.from(rotator.querySelectorAll(".tch-dot"));
+        if (slides.length < 2) return;
+
+        let current = 0;
+        let timer = null;
+        const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function showSlide(index) {
+          current = (index + slides.length) % slides.length;
+          rotator.setAttribute("data-active-slide", String(current));
+          slides.forEach((slide, i) => {
+            const active = i === current;
+            slide.classList.toggle("is-active", active);
+            slide.setAttribute("aria-hidden", String(!active));
+          });
+          dots.forEach((dot, i) => {
+            dot.classList.toggle("is-active", i === current);
+          });
+        }
+
+        function startAuto() {
+          if (reducedMotion || timer) return;
+          timer = window.setInterval(() => showSlide(current + 1), 5000);
+        }
+
+        function stopAuto() {
+          if (timer) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        }
+
+        dots.forEach((dot) => {
+          dot.addEventListener("click", () => {
+            const idx = Number(dot.getAttribute("data-goto-slide")) || 0;
+            showSlide(idx);
+            stopAuto();
+            startAuto();
+          });
+        });
+
+        rotator.addEventListener("mouseenter", stopAuto);
+        rotator.addEventListener("mouseleave", startAuto);
+        rotator.addEventListener("focusin", stopAuto);
+        rotator.addEventListener("focusout", startAuto);
+        rotator.addEventListener("touchstart", stopAuto, { passive: true });
+        rotator.addEventListener("touchend", () => {
+          window.setTimeout(startAuto, 4000);
+        }, { passive: true });
+
+        startAuto();
       }
 
       function applyTheme(theme) {
@@ -2549,6 +2895,7 @@
 
       window.addEventListener("DOMContentLoaded", () => {
         renderSponsors();
+        initBannerRotator();
 
         let savedTheme = "light";
         try { savedTheme = localStorage.getItem("theme") || "light"; } catch (_) {}
