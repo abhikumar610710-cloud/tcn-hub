@@ -14,7 +14,6 @@
   <style>
     :root{
       color-scheme:dark;
-      /* DEFAULT: CYBER-NEON DARK EMERALD & TEAL */
       --bg:#020b0f;
       --bg-grad:
         radial-gradient(circle at 12% 18%,rgba(16,185,129,.18),transparent 36%),
@@ -30,32 +29,25 @@
       --border-soft:rgba(45,212,191,.22);
       --heading:#f4fbf9;
       --body:#d0e6df;
-      --muted:#8fb6ae;
+      --muted:#9ec2ba;
       --emerald:#10b981;
       --emerald-bright:#34d399;
-      --lime:#a3e635;
       --gold:#fde047;
-      --gold-deep:#f59e0b;
 
-      /* UNIFORM FIXED PROJECT CARD COLORS (BEST LOGO VISIBILITY) */
-      --card-bg:linear-gradient(180deg,#0d2229 0%,#08171c 100%);
-      --card-border:rgba(45,212,191,.28);
-      --card-border-hover:#34d399;
-      --logo-holder:#f4faf7;
-      --logo-ring:rgba(52,211,153,.55);
+      /* WHITE + PROJECT LOGO MIXED CARD TOKENS */
+      --card-white-top:rgba(248,252,251,.12);
+      --card-base-bottom:rgba(8,22,28,.96);
+      --logo-holder:#f7fbf9;
 
       --topbar-height:66px;
       --sidebar-width:254px;
       --gap:12px;
     }
 
-    /* SOFT DIM MODE (EASY ON EYES) */
     [data-theme="dim"]{
       color-scheme:dark;
       --bg:#192c32;
-      --bg-grad:
-        radial-gradient(circle at 18% 12%,rgba(52,211,153,.14),transparent 42%),
-        linear-gradient(150deg,#1a2f35 0%,#213a41 55%,#182b31 100%);
+      --bg-grad:linear-gradient(150deg,#1a2f35 0%,#213a41 55%,#182b31 100%);
       --grid-line:rgba(110,231,183,.03);
       --topbar-bg:rgba(28,49,56,.95);
       --panel-bg:rgba(34,58,66,.92);
@@ -65,15 +57,12 @@
       --border-soft:rgba(94,234,212,.22);
       --heading:#f4fbf9;
       --body:#dcebe7;
-      --muted:#a8c7c1;
-      --card-bg:linear-gradient(180deg,#26444d 0%,#1f3941 100%);
-      --card-border:rgba(94,234,212,.26);
-      --card-border-hover:#6ee7b7;
-      --logo-holder:#f6faf9;
-      --logo-ring:rgba(110,231,183,.55);
+      --muted:#b4d0ca;
+      --card-white-top:rgba(255,255,255,.15);
+      --card-base-bottom:rgba(28,51,58,.96);
+      --logo-holder:#f8fbfa;
     }
 
-    /* CLEAN LIGHT MODE */
     [data-theme="light"]{
       color-scheme:light;
       --bg:#ecfaf4;
@@ -90,11 +79,9 @@
       --muted:#587387;
       --emerald:#047857;
       --emerald-bright:#059669;
-      --card-bg:linear-gradient(180deg,#f5fcf9 0%,#ebf7f2 100%);
-      --card-border:#b7e5d2;
-      --card-border-hover:#059669;
+      --card-white-top:rgba(255,255,255,.98);
+      --card-base-bottom:rgba(235,248,243,.96);
       --logo-holder:#ffffff;
-      --logo-ring:rgba(5,150,105,.4);
     }
 
     *{box-sizing:border-box}
@@ -118,1454 +105,432 @@
     button,input{font:inherit}
     button{cursor:pointer}
 
-    /* ==========================================
-       1. GLOBAL TOP BAR
-    ========================================== */
+    /* 1. GLOBAL TOP BAR */
     .global-topbar{
-      position:fixed;
-      top:0;
-      left:0;
-      right:0;
-      z-index:220;
-      height:var(--topbar-height);
-      padding:0 16px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:14px;
-      background:var(--topbar-bg);
-      border-bottom:1.5px solid var(--panel-border);
-      backdrop-filter:blur(12px);
-      box-shadow:0 6px 24px rgba(0,0,0,.32);
+      position:fixed;top:0;left:0;right:0;z-index:220;
+      height:var(--topbar-height);padding:0 16px;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      background:var(--topbar-bg);border-bottom:1.5px solid var(--panel-border);
+      backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.32);
     }
-
-    .topbar-left{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      min-width:0;
-      flex:0 0 auto;
-    }
-
+    .topbar-left{display:flex;align-items:center;gap:12px;min-width:0;flex:0 0 auto}
     .menu-toggle-btn{
-      display:none;
-      width:38px;
-      height:38px;
-      flex:0 0 38px;
-      place-items:center;
-      border-radius:10px;
-      border:1.5px solid var(--panel-border);
-      background:var(--surface-soft);
-      color:var(--heading);
-      font-size:17px;
+      display:none;width:38px;height:38px;flex:0 0 38px;place-items:center;
+      border-radius:10px;border:1.5px solid var(--panel-border);
+      background:var(--surface-soft);color:var(--heading);font-size:17px;
     }
-
-    .topbar-brand{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      text-decoration:none;
-      min-width:0;
-    }
+    .topbar-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
     .brand-orb{
-      width:42px;
-      height:42px;
-      flex:0 0 42px;
-      border-radius:50%;
-      overflow:hidden;
-      display:grid;
-      place-items:center;
-      border:2px solid #34d399;
+      width:42px;height:42px;flex:0 0 42px;border-radius:50%;overflow:hidden;
+      display:grid;place-items:center;border:2px solid #34d399;
       background:radial-gradient(circle at 30% 25%,#6ee7b7,#059669 62%,#022c22);
-      box-shadow:0 0 16px rgba(16,185,129,.45);
-      color:#fff;
-      font-size:13px;
-      font-weight:900;
+      box-shadow:0 0 16px rgba(16,185,129,.45);color:#fff;font-size:13px;font-weight:900;
     }
     .brand-orb img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-
     .brand-text-wrap{min-width:0}
-    .brand-title{
-      display:block;
-      color:var(--heading);
-      font-size:18px;
-      font-weight:800;
-      line-height:1.1;
-      letter-spacing:-.4px;
-      white-space:nowrap;
-    }
-    .brand-sub{
-      display:block;
-      margin-top:2px;
-      color:#a7f3d0;
-      font-size:10.4px;
-      font-weight:700;
-      white-space:nowrap;
-    }
+    .brand-title{display:block;color:var(--heading);font-size:18px;font-weight:800;line-height:1.1;letter-spacing:-.4px;white-space:nowrap}
+    .brand-sub{display:block;margin-top:2px;color:#a7f3d0;font-size:10.4px;font-weight:700;white-space:nowrap}
     [data-theme="light"] .brand-sub{color:#047857}
 
-    /* Center Search Bar */
-    .top-search-wrap{
-      position:relative;
-      flex:1 1 380px;
-      max-width:480px;
-      min-width:190px;
-    }
-    .top-search-wrap svg{
-      position:absolute;
-      left:15px;
-      top:50%;
-      transform:translateY(-50%);
-      width:16px;
-      height:16px;
-      color:#7dd3fc;
-      pointer-events:none;
-    }
+    .top-search-wrap{position:relative;flex:1 1 380px;max-width:480px;min-width:190px}
+    .top-search-wrap svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#7dd3fc;pointer-events:none}
     [data-theme="light"] .top-search-wrap svg{color:#047857}
-
     .top-search-input{
-      width:100%;
-      height:40px;
-      padding:0 16px 0 42px;
-      border-radius:999px;
-      border:1.5px solid rgba(56,189,248,.58);
-      background:rgba(5,25,35,.86);
-      color:#f4fbf9;
-      font-size:12.6px;
-      font-weight:600;
-      outline:none;
+      width:100%;height:40px;padding:0 16px 0 42px;border-radius:999px;
+      border:1.5px solid rgba(56,189,248,.58);background:rgba(5,25,35,.86);
+      color:#f4fbf9;font-size:12.6px;font-weight:600;outline:none;
       box-shadow:inset 0 0 12px rgba(6,182,212,.14),0 0 14px rgba(14,165,233,.14);
-      transition:border-color .18s ease,box-shadow .18s ease;
     }
     .top-search-input::placeholder{color:#8eb8c2}
-    .top-search-input:focus{
-      border-color:#34d399;
-      box-shadow:0 0 0 3px rgba(16,185,129,.2),0 0 18px rgba(16,185,129,.25);
-    }
-    [data-theme="light"] .top-search-input{
-      background:#f2faf7;
-      border-color:#6ee7b7;
-      color:#0b2239;
-      box-shadow:none;
-    }
-    [data-theme="light"] .top-search-input::placeholder{color:#5e7b8c}
+    .top-search-input:focus{border-color:#34d399;box-shadow:0 0 0 3px rgba(16,185,129,.2)}
+    [data-theme="light"] .top-search-input{background:#f2faf7;border-color:#6ee7b7;color:#0b2239;box-shadow:none}
 
-    /* Right Header Actions */
-    .topbar-actions{
-      display:flex;
-      align-items:center;
-      gap:9px;
-      flex:0 0 auto;
-    }
-
+    .topbar-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
     .sponsor-top-btn{
-      display:inline-flex;
-      align-items:center;
-      gap:7px;
-      height:38px;
-      padding:0 16px;
-      border-radius:999px;
-      border:1.5px solid #22c55e;
-      background:linear-gradient(135deg,rgba(6,55,40,.92),rgba(4,34,26,.95));
-      color:#ffffff;
-      text-decoration:none;
-      font-size:11.8px;
-      font-weight:800;
-      white-space:nowrap;
-      box-shadow:0 0 14px rgba(34,197,94,.22);
-      transition:transform .16s ease,box-shadow .16s ease;
+      display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:999px;
+      border:1.5px solid #22c55e;background:linear-gradient(135deg,rgba(6,55,40,.92),rgba(4,34,26,.95));
+      color:#fff;text-decoration:none;font-size:11.8px;font-weight:800;white-space:nowrap;
     }
     .sponsor-top-btn svg{width:17px;height:17px;color:#4ade80}
-    .sponsor-top-btn:hover{
-      transform:translateY(-1px);
-      box-shadow:0 0 20px rgba(74,222,128,.36);
-    }
-    [data-theme="light"] .sponsor-top-btn{
-      background:#ffffff;
-      color:#065f46;
-      box-shadow:0 3px 10px rgba(4,120,87,.1);
-    }
+    [data-theme="light"] .sponsor-top-btn{background:#fff;color:#065f46}
 
     .partner-top-btn{
-      display:inline-flex;
-      align-items:center;
-      gap:7px;
-      height:38px;
-      padding:0 17px;
-      border-radius:999px;
-      border:1px solid #bef264;
-      background:linear-gradient(135deg,#86efac 0%,#4ade80 50%,#10b981 100%);
-      color:#032318;
-      text-decoration:none;
-      font-size:11.8px;
-      font-weight:800;
-      white-space:nowrap;
-      box-shadow:0 0 18px rgba(74,222,128,.34);
-      transition:transform .16s ease,filter .16s ease;
+      display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 17px;border-radius:999px;
+      border:1px solid #bef264;background:linear-gradient(135deg,#86efac 0%,#4ade80 50%,#10b981 100%);
+      color:#032318;text-decoration:none;font-size:11.8px;font-weight:800;white-space:nowrap;
     }
     .partner-top-btn svg{width:15px;height:15px}
-    .partner-top-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
 
     .top-circle-btn{
-      width:38px;
-      height:38px;
-      flex:0 0 38px;
-      border-radius:50%;
-      border:1.5px solid rgba(255,255,255,.55);
-      background:rgba(10,34,42,.92);
-      color:#ffffff;
-      display:grid;
-      place-items:center;
-      font-size:15px;
-      box-shadow:0 0 12px rgba(45,212,191,.18);
-      transition:transform .16s ease,border-color .16s ease;
-    }
-    .top-circle-btn:hover{
-      transform:translateY(-1px);
-      border-color:#34d399;
+      width:38px;height:38px;flex:0 0 38px;border-radius:50%;
+      border:1.5px solid rgba(255,255,255,.55);background:rgba(10,34,42,.92);
+      color:#fff;display:grid;place-items:center;font-size:15px;
     }
     .top-circle-btn svg{width:18px;height:18px;fill:currentColor}
-    [data-theme="light"] .top-circle-btn{
-      background:#f0faf6;
-      border-color:#34d399;
-      color:#065f46;
-      box-shadow:none;
-    }
+    [data-theme="light"] .top-circle-btn{background:#f0faf6;border-color:#34d399;color:#065f46}
 
     .pop-wrap{position:relative}
     .dropdown-pop{
-      display:none;
-      position:absolute;
-      top:calc(100% + 10px);
-      right:0;
-      z-index:280;
-      min-width:196px;
-      border-radius:14px;
-      border:1.5px solid var(--panel-border);
-      background:var(--panel-bg);
-      backdrop-filter:blur(12px);
-      box-shadow:0 16px 36px rgba(0,0,0,.44);
-      overflow:hidden;
+      display:none;position:absolute;top:calc(100% + 10px);right:0;z-index:280;
+      min-width:196px;border-radius:14px;border:1.5px solid var(--panel-border);
+      background:var(--panel-bg);backdrop-filter:blur(12px);
+      box-shadow:0 16px 36px rgba(0,0,0,.44);overflow:hidden;
     }
     .dropdown-pop.show{display:block}
-    .dropdown-pop a,
-    .theme-option-btn{
-      width:100%;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:8px;
-      padding:10px 14px;
-      border:0;
-      border-bottom:1px solid var(--border-soft);
-      background:transparent;
-      color:var(--heading);
-      text-decoration:none;
-      font-size:11.6px;
-      font-weight:700;
-      text-align:left;
+    .dropdown-pop a,.theme-option-btn{
+      width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+      padding:10px 14px;border:0;border-bottom:1px solid var(--border-soft);
+      background:transparent;color:var(--heading);text-decoration:none;
+      font-size:11.6px;font-weight:700;text-align:left;
     }
-    .dropdown-pop a:last-child,
-    .theme-option-btn:last-child{border-bottom:0}
-    .dropdown-pop a:hover,
-    .theme-option-btn:hover{
-      background:rgba(16,185,129,.16);
-      color:var(--emerald-bright);
-    }
-    .theme-option-btn.active{
-      background:rgba(16,185,129,.18);
-      color:var(--emerald-bright);
-      font-weight:800;
-    }
+    .dropdown-pop a:last-child,.theme-option-btn:last-child{border-bottom:0}
+    .dropdown-pop a:hover,.theme-option-btn:hover{background:rgba(16,185,129,.16);color:var(--emerald-bright)}
+    .theme-option-btn.active{background:rgba(16,185,129,.18);color:var(--emerald-bright);font-weight:800}
     .theme-opt-check{opacity:0;font-weight:900}
     .theme-option-btn.active .theme-opt-check{opacity:1}
 
-    /* ==========================================
-       2. FRAMED LEFT SIDEBAR
-    ========================================== */
+    /* 2. FRAMED LEFT SIDEBAR (MATCHING SCREENSHOT 1) */
     .sidebar{
-      position:fixed;
-      z-index:180;
-      top:calc(var(--topbar-height) + var(--gap));
-      left:var(--gap);
-      bottom:var(--gap);
-      width:var(--sidebar-width);
-      display:flex;
-      flex-direction:column;
-      padding:12px 11px 12px;
-      border-radius:18px;
-      background:var(--panel-bg);
-      border:1.5px solid var(--panel-border);
+      position:fixed;z-index:180;
+      top:calc(var(--topbar-height) + var(--gap));left:var(--gap);bottom:var(--gap);
+      width:var(--sidebar-width);display:flex;flex-direction:column;
+      padding:12px 11px;border-radius:18px;
+      background:var(--panel-bg);border:1.5px solid var(--panel-border);
       box-shadow:var(--panel-glow),inset 0 0 24px rgba(16,185,129,.06);
-      overflow-y:auto;
-      overflow-x:hidden;
-      transition:transform .24s ease;
+      overflow-y:auto;overflow-x:hidden;transition:transform .24s ease;
     }
     .sidebar::-webkit-scrollbar{width:4px}
     .sidebar::-webkit-scrollbar-thumb{background:rgba(45,212,191,.35);border-radius:10px}
-
-    .side-nav{display:grid;gap:5px;flex-shrink:0}
+    .side-nav{display:grid;gap:6px;flex-shrink:0}
 
     .side-link{
-      min-height:41px;
-      display:flex;
-      align-items:center;
-      gap:11px;
-      padding:6px 11px;
-      border-radius:12px;
-      border:1px solid transparent;
-      color:var(--heading);
-      text-decoration:none;
-      font-size:12.4px;
-      font-weight:700;
-      white-space:nowrap;
+      min-height:42px;display:flex;align-items:center;gap:11px;padding:6px 11px;
+      border-radius:12px;border:1px solid transparent;color:var(--heading);
+      text-decoration:none;font-size:12.4px;font-weight:700;white-space:nowrap;
       transition:background .16s ease,border-color .16s ease,transform .16s ease;
     }
-    .side-link:hover{
-      background:rgba(16,185,129,.12);
-      border-color:rgba(45,212,191,.32);
-      transform:translateX(2px);
-    }
+    .side-link:hover{background:rgba(16,185,129,.12);border-color:rgba(45,212,191,.32);transform:translateX(2px)}
     .side-link.active{
-      color:#ffffff;
-      background:linear-gradient(95deg,#19463b 0%,#0f766e 56%,#10b981 100%);
-      border-color:#34d399;
-      box-shadow:0 0 18px rgba(16,185,129,.32),inset 0 1px 0 rgba(255,255,255,.22);
+      color:#fff;
+      background:linear-gradient(95deg,#065f46 0%,#10b981 55%,#34d399 100%);
+      border-color:#a7f3d0;
+      box-shadow:0 0 18px rgba(52,211,153,.42);
     }
-    .side-link.active::after{
-      content:"›";
-      margin-left:auto;
-      font-size:17px;
-      font-weight:800;
-      color:#d1fae5;
-    }
+    .side-link.active::after{content:"›";margin-left:auto;font-size:18px;font-weight:800;color:#fff}
 
-    .nav-icon{
-      width:30px;
-      height:30px;
-      flex:0 0 30px;
-      display:grid;
-      place-items:center;
-      border-radius:9px;
-      background:rgba(255,255,255,.04);
-    }
-    .nav-icon svg{
-      width:19px;
-      height:19px;
-      fill:none;
-      stroke:currentColor;
-      stroke-width:2.1;
-      stroke-linecap:round;
-      stroke-linejoin:round;
-    }
-    .side-link.active .nav-icon{
-      background:rgba(255,255,255,.16);
-      color:#ffffff !important;
-    }
-    .ic-home{color:#34d399}
-    .ic-depin{color:#22d3ee}
-    .ic-community{color:#38bdf8}
-    .ic-airdrop{color:#facc15}
-    .ic-wallet{color:#c084fc}
-    .ic-checker{color:#2dd4bf}
-    .ic-calc{color:#60a5fa}
-    .ic-gas{color:#f472b6}
-    .ic-payout{color:#fbbf24}
-
-    [data-theme="light"] .ic-home{color:#059669}
-    [data-theme="light"] .ic-depin{color:#0284c7}
-    [data-theme="light"] .ic-community{color:#0369a1}
-    [data-theme="light"] .ic-airdrop{color:#ca8a04}
-    [data-theme="light"] .ic-wallet{color:#7c3aed}
-    [data-theme="light"] .ic-checker{color:#0d9488}
-    [data-theme="light"] .ic-calc{color:#2563eb}
-    [data-theme="light"] .ic-gas{color:#db2777}
-    [data-theme="light"] .ic-payout{color:#d97706}
+    .nav-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:8px}
+    .nav-icon svg{width:24px;height:24px;display:block}
+    .side-link.active .nav-icon{filter:drop-shadow(0 0 6px rgba(255,255,255,.45))}
 
     .sidebar-spacer{flex:1 0 12px;min-height:10px}
-
     .side-community-card{
-      padding:13px 11px;
-      border-radius:15px;
-      border:1.5px solid rgba(45,212,191,.42);
-      background:
-        radial-gradient(circle at 80% 10%,rgba(16,185,129,.22),transparent 52%),
-        var(--surface-soft);
-      text-align:center;
-      margin-bottom:9px;
-      flex-shrink:0;
+      padding:13px 11px;border-radius:15px;border:1.5px solid rgba(52,211,153,.52);
+      background:radial-gradient(circle at 80% 10%,rgba(16,185,129,.22),transparent 52%),var(--surface-soft);
+      text-align:center;margin-bottom:9px;flex-shrink:0;
     }
-    .comm-card-top{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      margin-bottom:10px;
-      text-align:left;
-    }
+    .comm-card-top{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:10px;text-align:left}
     .comm-badge-icon{
-      width:34px;
-      height:34px;
-      flex:0 0 34px;
-      border-radius:10px;
-      display:grid;
-      place-items:center;
-      color:#22d3ee;
-      background:rgba(34,211,238,.14);
-      border:1px solid rgba(34,211,238,.36);
+      width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;
+      color:#2dd4bf;background:rgba(45,212,191,.16);border:1px solid rgba(45,212,191,.4);
     }
-    [data-theme="light"] .comm-badge-icon{color:#047857;background:#d1fae5;border-color:#6ee7b7}
-    .comm-badge-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .comm-badge-icon svg{width:20px;height:20px;fill:currentColor}
     .comm-card-top strong{display:block;color:var(--heading);font-size:11.6px;font-weight:800;line-height:1.2}
     .comm-card-top span{display:block;color:var(--muted);font-size:9.8px;font-weight:600;margin-top:2px}
-
     .side-join-btn{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      width:100%;
-      height:35px;
-      border-radius:999px;
-      background:linear-gradient(135deg,#a3e635 0%,#22c55e 100%);
-      color:#032318;
-      text-decoration:none;
-      font-size:11.5px;
-      font-weight:800;
-      box-shadow:0 0 16px rgba(74,222,128,.3);
-      transition:transform .16s ease,filter .16s ease;
+      display:flex;align-items:center;justify-content:center;width:100%;height:35px;border-radius:999px;
+      background:linear-gradient(135deg,#a3e635 0%,#22c55e 100%);color:#032318;
+      text-decoration:none;font-size:11.5px;font-weight:800;box-shadow:0 0 16px rgba(74,222,128,.35);
     }
-    .side-join-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
-
     .side-help-card{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      padding:10px 12px;
-      border-radius:14px;
-      border:1.5px solid var(--border-soft);
-      background:var(--surface-soft);
-      text-decoration:none;
-      flex-shrink:0;
-      transition:border-color .16s ease,transform .16s ease;
-    }
-    .side-help-card:hover{
-      border-color:var(--emerald-bright);
-      transform:translateY(-1px);
+      display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;
+      border:1.5px solid rgba(52,211,153,.45);background:var(--surface-soft);text-decoration:none;flex-shrink:0;
     }
     .help-headset{
-      width:34px;
-      height:34px;
-      flex:0 0 34px;
-      border-radius:50%;
-      display:grid;
-      place-items:center;
-      background:rgba(45,212,191,.14);
-      color:#2dd4bf;
+      width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;
+      background:rgba(74,222,128,.16);color:#4ade80;
     }
-    [data-theme="light"] .help-headset{background:#d1fae5;color:#047857}
-    .help-headset svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+    .help-headset svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
     .side-help-card strong{display:block;color:var(--heading);font-size:11.8px;font-weight:800}
     .side-help-card span.help-sub{display:block;margin-top:1px;color:var(--muted);font-size:10px;font-weight:700}
 
-    /* ==========================================
-       3. RIGHT MAIN COLUMN & HERO BANNER
-    ========================================== */
+    /* 3. MAIN COLUMN & HERO (MATCHING SCREENSHOT 2) */
     .main-column{
-      min-height:100vh;
-      margin-left:calc(var(--sidebar-width) + var(--gap));
+      min-height:100vh;margin-left:calc(var(--sidebar-width) + var(--gap));
       padding:calc(var(--topbar-height) + var(--gap)) var(--gap) 24px;
     }
     .mobile-overlay{display:none}
     .dashboard-wrap{width:100%;max-width:1540px;margin:0 auto}
 
     .hero-canvas{
-      position:relative;
-      isolation:isolate;
-      overflow:hidden;
-      min-height:262px;
-      border-radius:20px;
+      position:relative;isolation:isolate;overflow:hidden;min-height:262px;border-radius:20px;
       border:1.5px solid var(--panel-border);
       background:
         radial-gradient(circle at 68% 50%,rgba(16,185,129,.42),transparent 36%),
         radial-gradient(circle at 88% 20%,rgba(56,189,248,.22),transparent 36%),
-        radial-gradient(circle at 14% 85%,rgba(16,185,129,.2),transparent 42%),
         linear-gradient(112deg,#031216 0%,#052126 48%,#063532 76%,#03191d 100%);
-      box-shadow:var(--panel-glow),inset 0 1px 0 rgba(167,243,208,.22);
-    }
-    [data-theme="dim"] .hero-canvas{
-      background:
-        radial-gradient(circle at 68% 50%,rgba(52,211,153,.28),transparent 38%),
-        linear-gradient(112deg,#1c353c 0%,#22464d 54%,#18393a 100%);
+      box-shadow:var(--panel-glow);
     }
     [data-theme="light"] .hero-canvas{
-      background:
-        radial-gradient(circle at 68% 50%,rgba(16,185,129,.28),transparent 38%),
-        linear-gradient(112deg,#e6fcf3 0%,#ffffff 48%,#a7f3d0 85%,#10b981 100%);
+      background:linear-gradient(112deg,#e6fcf3 0%,#ffffff 48%,#a7f3d0 85%,#10b981 100%);
     }
-
-    /* Subtle cyber flare streaks behind globe */
-    .hero-canvas::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      z-index:0;
-      pointer-events:none;
-      background:
-        linear-gradient(125deg,transparent 38%,rgba(52,211,153,.09) 48%,transparent 58%),
-        radial-gradient(circle at 46% 18%,rgba(16,185,129,.2),transparent 30%);
-    }
-
     .hero-body{
-      position:relative;
-      z-index:3;
-      display:grid;
-      grid-template-columns:minmax(0,1.08fr) minmax(320px,.95fr) 142px;
-      align-items:center;
-      gap:14px;
-      padding:20px 24px 18px;
+      position:relative;z-index:3;
+      display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.95fr) 142px;
+      align-items:center;gap:14px;padding:20px 24px 18px;
     }
-
     .hero-kicker{
-      display:inline-flex;
-      align-items:center;
-      gap:7px;
-      height:31px;
-      padding:0 14px;
-      border-radius:999px;
-      background:rgba(16,185,129,.18);
-      border:1px solid rgba(74,222,128,.65);
-      color:#a7f3d0;
-      font-size:11.6px;
-      font-weight:800;
-      margin-bottom:9px;
-      box-shadow:0 0 14px rgba(16,185,129,.22);
+      display:inline-flex;align-items:center;gap:7px;height:31px;padding:0 14px;border-radius:999px;
+      background:rgba(16,185,129,.18);border:1px solid rgba(74,222,128,.65);
+      color:#a7f3d0;font-size:11.6px;font-weight:800;margin-bottom:9px;
     }
-    [data-theme="light"] .hero-kicker{
-      background:#d1fae5;
-      color:#065f46;
-      border-color:#10b981;
-      box-shadow:none;
-    }
-
-    .hero-left h1{
-      margin:0 0 4px;
-      font-size:clamp(30px,3.2vw,46px);
-      line-height:1.03;
-      font-weight:800;
-      letter-spacing:-1.2px;
-      color:#fef9c3;
-      text-shadow:0 0 22px rgba(16,185,129,.22);
-    }
-    .hero-left h1 span{
-      color:#4ade80;
-    }
-    [data-theme="light"] .hero-left h1{color:#0b2239;text-shadow:none}
+    [data-theme="light"] .hero-kicker{background:#d1fae5;color:#065f46;border-color:#10b981}
+    .hero-left h1{margin:0 0 4px;font-size:clamp(30px,3.2vw,46px);line-height:1.03;font-weight:800;letter-spacing:-1.2px;color:#ffffff}
+    .hero-left h1 span{color:#4ade80}
+    [data-theme="light"] .hero-left h1{color:#0b2239}
     [data-theme="light"] .hero-left h1 span{color:#059669}
-
-    .hero-subhead{
-      margin:2px 0 8px;
-      color:#ffffff;
-      font-size:clamp(17.5px,1.9vw,24px);
-      font-weight:800;
-      letter-spacing:-.45px;
-    }
+    .hero-subhead{margin:2px 0 8px;color:#ffffff;font-size:clamp(17.5px,1.9vw,24px);font-weight:800;letter-spacing:-.45px}
+    .hero-subhead span{color:#fde047}
     [data-theme="light"] .hero-subhead{color:#065f46}
-
-    .hero-left p{
-      margin:0 0 12px;
-      color:#d7ebe5;
-      font-size:12.6px;
-      line-height:1.5;
-      font-weight:500;
-      max-width:520px;
-    }
+    [data-theme="light"] .hero-subhead span{color:#b45309}
+    .hero-left p{margin:0 0 12px;color:#d7ebe5;font-size:12.6px;line-height:1.5;max-width:520px}
     [data-theme="light"] .hero-left p{color:#264659;font-weight:600}
-
-    .hero-checks{
-      display:flex;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:10px 15px;
-      margin-bottom:14px;
-    }
-    .hero-check-item{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      color:#f4fbf9;
-      font-size:11.3px;
-      font-weight:700;
-    }
+    .hero-checks{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px;margin-bottom:14px}
+    .hero-check-item{display:inline-flex;align-items:center;gap:6px;color:#f4fbf9;font-size:11.3px;font-weight:700}
     [data-theme="light"] .hero-check-item{color:#0b2239}
     .check-circle{
-      width:16px;
-      height:16px;
-      border-radius:50%;
-      display:grid;
-      place-items:center;
-      background:linear-gradient(135deg,#4ade80,#10b981);
-      color:#032318;
-      font-size:9.5px;
-      font-weight:900;
-      box-shadow:0 0 8px rgba(74,222,128,.45);
+      width:16px;height:16px;border-radius:50%;display:grid;place-items:center;
+      background:linear-gradient(135deg,#4ade80,#10b981);color:#032318;font-size:9.5px;font-weight:900;
     }
-
     .hero-cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-
     .btn-explore-dir{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      height:40px;
-      padding:0 20px;
-      border-radius:999px;
-      border:1px solid #d9f99d;
-      background:linear-gradient(135deg,#a3e635 0%,#4ade80 55%,#16a34a 100%);
-      color:#032318;
-      text-decoration:none;
-      font-size:12.2px;
-      font-weight:800;
-      box-shadow:0 0 22px rgba(74,222,128,.4);
-      transition:transform .16s ease,filter .16s ease;
+      display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:999px;
+      border:1px solid #d9f99d;background:linear-gradient(135deg,#a3e635 0%,#4ade80 55%,#16a34a 100%);
+      color:#032318;text-decoration:none;font-size:12.2px;font-weight:800;box-shadow:0 0 22px rgba(74,222,128,.4);
     }
-    .btn-explore-dir:hover{transform:translateY(-2px);filter:brightness(1.06)}
-
     .btn-watch-intro{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      height:40px;
-      padding:0 19px;
-      border-radius:999px;
-      border:1.5px solid rgba(255,255,255,.72);
-      background:rgba(4,24,30,.72);
-      color:#ffffff;
-      text-decoration:none;
-      font-size:12.2px;
-      font-weight:800;
-      backdrop-filter:blur(6px);
-      transition:transform .16s ease,background .16s ease;
+      display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 19px;border-radius:999px;
+      border:1.5px solid rgba(56,189,248,.75);background:rgba(4,24,30,.78);color:#fff;
+      text-decoration:none;font-size:12.2px;font-weight:800;
     }
-    .btn-watch-intro:hover{transform:translateY(-2px);background:rgba(16,185,129,.22)}
-    [data-theme="light"] .btn-watch-intro{
-      background:#ffffff;
-      color:#065f46;
-      border-color:#059669;
-    }
+    [data-theme="light"] .btn-watch-intro{background:#fff;color:#065f46;border-color:#059669}
 
-    /* Center 3D Globe */
-    .hero-globe-stage{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      min-height:212px;
-    }
-    @keyframes floatSlow{
-      0%,100%{transform:translateY(0)}
-      50%{transform:translateY(-5px)}
-    }
+    .hero-globe-stage{display:flex;align-items:center;justify-content:center;min-height:212px}
+    @keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
     .hero-globe-stage svg{
-      width:100%;
-      max-width:356px;
-      height:auto;
-      display:block;
-      filter:drop-shadow(0 0 28px rgba(16,185,129,.45));
-      animation:floatSlow 5.2s ease-in-out infinite;
+      width:100%;max-width:356px;height:auto;display:block;
+      filter:drop-shadow(0 0 28px rgba(16,185,129,.45));animation:floatSlow 5.2s ease-in-out infinite;
     }
-
-    /* Right Tagline */
-    .hero-motto{
-      text-align:center;
-      padding-right:2px;
-      transform:rotate(-8deg);
-    }
-    .hero-motto span{
-      display:block;
-      font-size:22px;
-      font-weight:800;
-      font-style:italic;
-      line-height:1.12;
-      letter-spacing:-.4px;
-      color:#ffffff;
-      text-shadow:0 4px 16px rgba(0,0,0,.55);
-    }
-    .hero-motto span.earn-gold{
-      color:#fde047;
-      text-shadow:0 0 18px rgba(250,204,21,.5);
-    }
-    [data-theme="light"] .hero-motto span{color:#064e3b;text-shadow:none}
-    [data-theme="light"] .hero-motto span.earn-gold{color:#047857;text-shadow:none}
-
+    .hero-motto{text-align:center;padding-right:2px;transform:rotate(-8deg)}
+    .hero-motto span{display:block;font-size:22px;font-weight:800;font-style:italic;line-height:1.12;color:#fff}
+    .hero-motto span.earn-gold{color:#fde047}
+    [data-theme="light"] .hero-motto span{color:#064e3b}
+    [data-theme="light"] .hero-motto span.earn-gold{color:#047857}
     .motto-swoosh{display:block;width:96px;height:14px;margin:5px auto 0}
 
-    /* ==========================================
-       4. OFFICIAL SPONSORS (TROPHY + GOLD) & YT ROTATOR
-    ========================================== */
-    .tch-rotator{
-      position:relative;
-      margin-top:var(--gap);
-      border-radius:18px;
-      overflow:hidden;
-      min-height:78px;
-      box-shadow:var(--panel-glow);
-    }
+    /* 4. SPONSORS & YT ROTATOR */
+    .tch-rotator{position:relative;margin-top:var(--gap);border-radius:18px;overflow:hidden;min-height:78px;box-shadow:var(--panel-glow)}
     .tch-slides-stack{position:relative;display:grid;width:100%}
     .tch-slide{
-      grid-area:1/1;
-      position:relative;
-      isolation:isolate;
-      overflow:hidden;
-      display:grid;
+      grid-area:1/1;position:relative;isolation:isolate;overflow:hidden;display:grid;
       grid-template-columns:minmax(220px,1fr) minmax(0,2.1fr) minmax(175px,.78fr);
-      align-items:center;
-      gap:12px;
-      min-height:78px;
-      padding:10px 18px 14px;
-      border-radius:18px;
-      opacity:0;
-      visibility:hidden;
-      pointer-events:none;
-      transition:opacity .45s ease,visibility .45s ease;
+      align-items:center;gap:12px;min-height:78px;padding:10px 18px 14px;border-radius:18px;
+      opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease;
     }
-    .tch-slide.is-active{
-      opacity:1;
-      visibility:visible;
-      pointer-events:auto;
-      z-index:2;
-    }
-
+    .tch-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:2}
     .tch-slide--sponsor{
       border:1.5px solid rgba(34,211,166,.58);
-      background:
-        radial-gradient(ellipse at 8% 50%,rgba(251,191,36,.16),transparent 36%),
-        radial-gradient(ellipse at 92% 50%,rgba(250,204,21,.12),transparent 34%),
-        linear-gradient(108deg,#04131c 0%,#061d26 52%,#04141c 100%);
+      background:radial-gradient(ellipse at 8% 50%,rgba(251,191,36,.16),transparent 36%),linear-gradient(108deg,#04131c 0%,#061d26 52%,#04141c 100%);
     }
-    [data-theme="light"] .tch-slide--sponsor{
-      border-color:#10b981;
-      background:linear-gradient(108deg,#fefce8 0%,#ffffff 50%,#ecfdf5 100%);
-    }
-
+    [data-theme="light"] .tch-slide--sponsor{border-color:#10b981;background:linear-gradient(108deg,#fefce8 0%,#fff 50%,#ecfdf5 100%)}
     .tch-slide--youtube{
-      grid-template-columns:minmax(0,1fr) minmax(170px,.35fr);
-      border:1.5px solid rgba(255,51,85,.72);
-      background:
-        radial-gradient(ellipse at 12% 20%,rgba(255,0,51,.28),transparent 46%),
-        linear-gradient(112deg,#18090e 0%,#260c14 55%,#120a10 100%);
+      grid-template-columns:minmax(0,1fr) minmax(170px,.35fr);border:1.5px solid rgba(255,51,85,.72);
+      background:radial-gradient(ellipse at 12% 20%,rgba(255,0,51,.28),transparent 46%),linear-gradient(112deg,#18090e 0%,#260c14 55%,#120a10 100%);
     }
-
     .tch-brand{display:flex;align-items:center;gap:11px;min-width:0}
-    .tch-trophy{
-      width:40px;
-      height:40px;
-      flex:0 0 40px;
-      filter:drop-shadow(0 0 10px rgba(251,191,36,.45));
-    }
-    .tch-brand-copy{min-width:0}
-    .tch-brand-copy strong{
-      display:block;
-      color:#fde047;
-      font-size:clamp(13px,1.08vw,15.5px);
-      font-weight:800;
-      line-height:1.15;
-      white-space:nowrap;
-    }
+    .tch-trophy{width:40px;height:40px;flex:0 0 40px}
+    .tch-brand-copy strong{display:block;color:#fde047;font-size:clamp(13px,1.08vw,15.5px);font-weight:800;white-space:nowrap}
     [data-theme="light"] .tch-brand-copy strong{color:#854d0e}
-    .tch-brand-copy span{
-      display:block;
-      margin-top:2px;
-      color:#cbd5e1;
-      font-size:9.6px;
-      font-weight:600;
-      white-space:nowrap;
-    }
-    [data-theme="light"] .tch-brand-copy span{color:#526b7a}
-
-    .tch-track{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:8px;
-      min-width:0;
-      overflow-x:auto;
-      scrollbar-width:none;
-      padding:2px 0;
-    }
+    .tch-brand-copy span{display:block;margin-top:2px;color:#cbd5e1;font-size:9.6px;font-weight:600;white-space:nowrap}
+    .tch-track{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;overflow-x:auto;scrollbar-width:none}
     .tch-track::-webkit-scrollbar{display:none}
-
     .tch-pill{
-      display:inline-flex;
-      flex:0 0 auto;
-      align-items:center;
-      justify-content:center;
-      gap:6px;
-      height:34px;
-      padding:0 15px;
-      border-radius:999px;
-      border:1.5px solid rgba(56,189,248,.48);
-      background:rgba(10,36,48,.78);
-      color:#f4fbf9;
-      text-decoration:none;
-      font-size:11.2px;
-      font-weight:700;
-      white-space:nowrap;
-      transition:transform .16s ease,border-color .16s ease,background .16s ease;
+      display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 15px;
+      border-radius:999px;border:1.5px solid rgba(56,189,248,.48);background:rgba(10,36,48,.78);
+      color:#f4fbf9;text-decoration:none;font-size:11.2px;font-weight:700;white-space:nowrap;
     }
-    .tch-pill:hover{
-      transform:translateY(-2px);
-      border-color:#fde047;
-      background:rgba(251,191,36,.16);
-    }
-    [data-theme="light"] .tch-pill{
-      background:#f4faf7;
-      border-color:#6ee7b7;
-      color:#0b2239;
-    }
-    .tch-pill--tcn{
-      border-color:#fde047;
-      color:#fef08a;
-      background:rgba(250,204,21,.12);
-      font-weight:800;
-      box-shadow:0 0 12px rgba(250,204,21,.18);
-    }
-    [data-theme="light"] .tch-pill--tcn{
-      background:#fef9c3;
-      color:#854d0e;
-      border-color:#eab308;
-    }
-    .tch-pill--open{border-color:rgba(52,211,153,.55)}
-    .tch-dot-live{
-      width:7px;
-      height:7px;
-      border-radius:50%;
-      background:#34d399;
-      box-shadow:0 0 8px #34d399;
-    }
-
+    .tch-pill--tcn{border-color:#fde047;color:#fef08a;background:rgba(250,204,21,.12);font-weight:800}
+    .tch-dot-live{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
     .tch-yt-main{display:flex;align-items:center;gap:12px;min-width:0}
-    .tch-yt-icon{
-      width:48px;
-      height:34px;
-      flex:0 0 48px;
-      border-radius:10px;
-      background:linear-gradient(145deg,#ff1f4b,#cc0029);
-      display:grid;
-      place-items:center;
-      color:#fff;
-      box-shadow:0 4px 16px rgba(255,0,51,.48);
-    }
+    .tch-yt-icon{width:48px;height:34px;flex:0 0 48px;border-radius:10px;background:linear-gradient(145deg,#ff1f4b,#cc0029);display:grid;place-items:center;color:#fff}
     .tch-yt-icon svg{width:19px;height:19px;fill:#fff;margin-left:2px}
-    .tch-yt-copy{min-width:0}
-    .tch-yt-copy strong{
-      display:block;
-      color:#fff;
-      font-size:15px;
-      font-weight:800;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
-    }
-    .tch-yt-copy span{
-      display:block;
-      color:#f3cfd6;
-      font-size:10.4px;
-      margin-top:2px;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
-    }
-
-    .tch-cta{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      justify-self:end;
-      gap:7px;
-      width:100%;
-      height:40px;
-      padding:0 16px;
-      border-radius:999px;
-      font-size:11.8px;
-      font-weight:800;
-      text-decoration:none;
-      white-space:nowrap;
-      transition:transform .16s ease,filter .16s ease;
-    }
-    .tch-cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
-    .tch-cta--gold{
-      background:linear-gradient(135deg,#fef08a 0%,#fde047 45%,#f59e0b 100%);
-      color:#1f1600;
-      border:1px solid #fef9c3;
-      box-shadow:0 0 18px rgba(250,204,21,.34);
-    }
-    .tch-cta--gold svg{width:17px;height:17px;flex:0 0 17px}
-    .tch-cta--red{
-      background:linear-gradient(135deg,#ff2e55,#c8002a);
-      color:#fff;
-      border:1px solid #ff99ab;
-      box-shadow:0 4px 16px rgba(255,0,51,.36);
-    }
-
-    .tch-rotator-dots{
-      position:absolute;
-      bottom:4px;
-      left:50%;
-      transform:translateX(-50%);
-      z-index:5;
-      display:flex;
-      gap:6px;
-    }
-    .tch-dot{
-      width:16px;
-      height:3.5px;
-      padding:0;
-      border:0;
-      border-radius:999px;
-      background:rgba(255,255,255,.28);
-      transition:width .2s ease,background .2s ease;
-    }
+    .tch-yt-copy strong{display:block;color:#fff;font-size:15px;font-weight:800;white-space:nowrap}
+    .tch-yt-copy span{display:block;color:#f3cfd6;font-size:10.4px;margin-top:2px;white-space:nowrap}
+    .tch-cta{display:inline-flex;align-items:center;justify-content:center;justify-self:end;gap:7px;width:100%;height:40px;padding:0 16px;border-radius:999px;font-size:11.8px;font-weight:800;text-decoration:none;white-space:nowrap}
+    .tch-cta--gold{background:linear-gradient(135deg,#fef08a 0%,#fde047 45%,#f59e0b 100%);color:#1f1600;border:1px solid #fef9c3}
+    .tch-cta--gold svg{width:17px;height:17px}
+    .tch-cta--red{background:linear-gradient(135deg,#ff2e55,#c8002a);color:#fff;border:1px solid #ff99ab}
+    .tch-rotator-dots{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px}
+    .tch-dot{width:16px;height:3.5px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.28)}
     .tch-dot.is-active{width:26px;background:#fde047}
-    .tch-rotator[data-active-slide="1"] .tch-dot.is-active{background:#ff4d6d}
-    [data-theme="light"] .tch-dot{background:rgba(4,120,87,.22)}
-    [data-theme="light"] .tch-dot.is-active{background:#059669}
 
-    /* ==========================================
-       5. TRENDING DEPIN PROJECTS (UNIFORM FIXED CARD COLOR)
-    ========================================== */
+    /* 5. TRENDING DEPIN PROJECTS — WHITE + LOGO COLOR MIX */
     .trending-section{
-      margin-top:var(--gap);
-      padding:16px 18px 18px;
-      border-radius:20px;
-      border:1.5px solid var(--panel-border);
-      background:var(--panel-bg);
-      box-shadow:var(--panel-glow);
+      margin-top:var(--gap);padding:16px 18px 18px;border-radius:20px;
+      border:1.5px solid var(--panel-border);background:var(--panel-bg);box-shadow:var(--panel-glow);
     }
-
-    .trending-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:10px;
-      margin-bottom:14px;
-    }
+    .trending-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
     .trending-title-group{display:flex;align-items:center;gap:11px}
     .flame-icon{
-      width:36px;
-      height:36px;
-      flex:0 0 36px;
-      border-radius:11px;
-      display:grid;
-      place-items:center;
-      background:radial-gradient(circle,rgba(251,146,60,.28),rgba(239,68,68,.12));
-      border:1px solid rgba(251,146,60,.45);
-      font-size:19px;
+      width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:grid;place-items:center;
+      background:radial-gradient(circle,rgba(251,146,60,.28),rgba(239,68,68,.12));border:1px solid rgba(251,146,60,.45);font-size:19px;
     }
-    .trending-title-group h2{
-      margin:0;
-      color:var(--heading);
-      font-size:19px;
-      font-weight:800;
-      letter-spacing:-.4px;
-    }
-    .trending-title-group p{
-      margin:2px 0 0;
-      color:var(--muted);
-      font-size:11.2px;
-      font-weight:600;
-    }
-
-    .trending-right-controls{
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-
-    .mobile-search-wrap{
-      display:none;
-      position:relative;
-      width:100%;
-      margin-bottom:12px;
-    }
-    .mobile-search-wrap svg{
-      position:absolute;
-      left:13px;
-      top:50%;
-      transform:translateY(-50%);
-      width:15px;
-      height:15px;
-      color:var(--muted);
-      pointer-events:none;
-    }
-    .mobile-search-input{
-      width:100%;
-      height:38px;
-      padding:0 14px 0 38px;
-      border-radius:999px;
-      border:1.5px solid var(--card-border);
-      background:var(--surface-soft);
-      color:var(--heading);
-      font-size:12px;
-      font-weight:600;
-      outline:none;
-    }
-
+    .trending-title-group h2{margin:0;color:var(--heading);font-size:19px;font-weight:800;letter-spacing:-.4px}
+    .trending-title-group p{margin:2px 0 0;color:var(--muted);font-size:11.2px;font-weight:600}
     .view-all-pill{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      height:36px;
-      padding:0 17px;
-      border-radius:999px;
-      border:1.5px solid rgba(56,189,248,.62);
-      background:rgba(10,36,48,.82);
-      color:#f4fbf9;
-      text-decoration:none;
-      font-size:11.6px;
-      font-weight:800;
-      white-space:nowrap;
-      box-shadow:0 0 14px rgba(34,211,238,.16);
-      transition:transform .16s ease,border-color .16s ease;
+      display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 17px;border-radius:999px;
+      border:1.5px solid rgba(56,189,248,.62);background:rgba(10,36,48,.82);color:#f4fbf9;
+      text-decoration:none;font-size:11.6px;font-weight:800;white-space:nowrap;
     }
-    .view-all-pill:hover{
-      transform:translateY(-1px);
-      border-color:#34d399;
-    }
-    [data-theme="light"] .view-all-pill{
-      background:#d1fae5;
-      border-color:#10b981;
-      color:#065f46;
-      box-shadow:none;
-    }
+    [data-theme="light"] .view-all-pill{background:#d1fae5;border-color:#10b981;color:#065f46}
 
-    .search-status{
-      display:none;
-      margin:0 0 11px;
-      font-size:11.2px;
-      font-weight:700;
-      color:var(--emerald-bright);
-    }
+    .mobile-search-wrap{display:none;position:relative;width:100%;margin-bottom:12px}
+    .mobile-search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
+    .mobile-search-input{width:100%;height:38px;padding:0 14px 0 38px;border-radius:999px;border:1.5px solid var(--border-soft);background:var(--surface-soft);color:var(--heading);font-size:12px;font-weight:600;outline:none}
+
+    .search-status{display:none;margin:0 0 11px;font-size:11.2px;font-weight:700;color:var(--emerald-bright)}
     .search-status.show{display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .clear-search-btn{
-      border:1px solid var(--card-border);
-      background:var(--surface-soft);
-      color:var(--heading);
-      padding:4px 11px;
-      border-radius:999px;
-      font-size:10.5px;
-      font-weight:700;
-    }
+    .clear-search-btn{border:1px solid var(--border-soft);background:var(--surface-soft);color:var(--heading);padding:4px 11px;border-radius:999px;font-size:10.5px;font-weight:700}
 
-    .projects-grid{
-      display:grid;
-      grid-template-columns:repeat(6,minmax(0,1fr));
-      gap:12px;
-    }
+    .projects-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 
-    /* SINGLE FIXED UNIFORM COLOR FOR ALL PROJECT CARDS */
+    /* White sheen + logo accent color mix on every card */
     .project-card{
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      text-align:center;
-      padding:16px 10px 13px;
-      border-radius:16px;
-      border:1.5px solid var(--card-border);
-      background:var(--card-bg);
-      box-shadow:0 8px 20px rgba(0,0,0,.22);
-      text-decoration:none;
-      transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+      --accent:#10b981;
+      position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+      padding:16px 10px 13px;border-radius:16px;
+      border:1.5px solid color-mix(in srgb,var(--accent) 42%,rgba(255,255,255,.32));
+      background:
+        radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--accent) 22%,rgba(255,255,255,.16)),transparent 68%),
+        linear-gradient(180deg,var(--card-white-top) 0%,var(--card-base-bottom) 100%);
+      box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22);
+      text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
     }
-    [data-theme="light"] .project-card{box-shadow:0 6px 14px rgba(4,120,87,.08)}
-
     .project-card:hover{
       transform:translateY(-4px);
-      border-color:var(--card-border-hover);
-      box-shadow:0 12px 26px rgba(16,185,129,.24),inset 0 1px 0 rgba(167,243,208,.28);
+      border-color:color-mix(in srgb,var(--accent) 78%,#ffffff);
+      box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 34%,transparent),inset 0 1px 0 rgba(255,255,255,.45);
     }
     .project-card.is-hidden{display:none !important}
 
-    /* Clean compact rank pills (Gold for Top 3, Teal for others) */
     .rank-tag{
-      position:absolute;
-      top:9px;
-      left:9px;
-      padding:2.5px 8px;
-      border-radius:999px;
-      background:rgba(45,212,191,.13);
-      border:1px solid rgba(45,212,191,.42);
-      color:#99f6e4;
-      font-size:9.5px;
-      font-weight:800;
-      line-height:1.15;
+      position:absolute;top:9px;left:9px;padding:2.5px 8px;border-radius:999px;
+      background:rgba(255,255,255,.14);
+      border:1px solid color-mix(in srgb,var(--accent) 60%,#ffffff);
+      color:#ffffff;font-size:9.5px;font-weight:800;line-height:1.15;
     }
-    .project-card:nth-child(-n+3) .rank-tag{
-      background:rgba(251,191,36,.16);
-      border-color:rgba(253,224,71,.7);
-      color:#fde047;
-    }
-    [data-theme="light"] .rank-tag{
-      background:#dcfce7;
-      border-color:#6ee7b7;
-      color:#065f46;
-    }
-    [data-theme="light"] .project-card:nth-child(-n+3) .rank-tag{
-      background:#fef08a;
-      border-color:#eab308;
-      color:#854d0e;
-    }
+    [data-theme="light"] .rank-tag{background:#ffffff;color:#0b2239}
 
-    /* Clean high-contrast circular holder so EVERY project logo stands out */
     .proj-avatar{
-      position:relative;
-      width:52px;
-      height:52px;
-      margin:8px 0 9px;
-      border-radius:50%;
-      overflow:hidden;
-      display:grid;
-      place-items:center;
-      border:2px solid var(--logo-ring);
-      background:var(--logo-holder);
-      box-shadow:0 4px 14px rgba(0,0,0,.28);
+      position:relative;width:52px;height:52px;margin:8px 0 9px;border-radius:50%;overflow:hidden;
+      display:grid;place-items:center;
+      border:2px solid color-mix(in srgb,var(--accent) 72%,#ffffff);
+      background:var(--logo-holder);box-shadow:0 4px 14px rgba(0,0,0,.28);
     }
-    /* Optional class if any single logo PNG is pure white with transparent bg */
-    .proj-avatar.logo-dark-bg{background:#0f172a}
+    .proj-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+    .proj-fallback{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#0f172a);color:#fff;font-size:18px;font-weight:800}
 
-    .proj-avatar img{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      border-radius:50%;
-    }
-    .proj-fallback{
-      width:100%;
-      height:100%;
-      display:grid;
-      place-items:center;
-      background:linear-gradient(135deg,#059669,#0f172a);
-      color:#ffffff;
-      font-size:18px;
-      font-weight:800;
-    }
-
-    .project-card strong{
-      display:block;
-      color:var(--heading);
-      font-size:13px;
-      font-weight:800;
-      line-height:1.22;
-    }
-    .project-card span.proj-sub{
-      display:block;
-      margin:3px 0 11px;
-      color:var(--muted);
-      font-size:9.8px;
-      font-weight:600;
-      line-height:1.3;
-      min-height:26px;
-    }
+    .project-card strong{display:block;color:var(--heading);font-size:13px;font-weight:800;line-height:1.22}
+    .project-card span.proj-sub{display:block;margin:3px 0 11px;color:var(--muted);font-size:9.8px;font-weight:600;line-height:1.3;min-height:26px}
 
     .explore-pill-btn{
-      margin-top:auto;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:4px;
-      padding:6.5px 18px;
-      border-radius:999px;
-      background:linear-gradient(135deg,#4ade80 0%,#10b981 100%);
-      color:#03261b;
-      font-size:10.4px;
-      font-weight:800;
-      box-shadow:0 4px 12px rgba(16,185,129,.28);
-      transition:transform .16s ease,filter .16s ease;
-    }
-    .project-card:hover .explore-pill-btn{
-      filter:brightness(1.08);
-      transform:scale(1.03);
+      margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+      padding:6.5px 18px;border-radius:999px;
+      background:linear-gradient(135deg,#ffffff 0%,color-mix(in srgb,var(--accent) 75%,#ecfdf5) 100%);
+      color:#041e17;font-size:10.4px;font-weight:800;
+      box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 30%,transparent);
     }
 
-    .empty-state{
-      display:none;
-      text-align:center;
-      padding:28px 16px;
-      border-radius:16px;
-      border:1.5px dashed var(--card-border);
-      background:var(--surface-soft);
-      margin-top:8px;
-    }
+    .empty-state{display:none;text-align:center;padding:28px 16px;border-radius:16px;border:1.5px dashed var(--border-soft);background:var(--surface-soft);margin-top:8px}
     .empty-state.show{display:block}
     .empty-state strong{display:block;color:var(--heading);font-size:14px;margin-bottom:4px}
     .empty-state p{margin:0 0 12px;font-size:11.6px;color:var(--muted)}
 
-    /* ==========================================
-       6. TRUST STRIP & FOOTER
-    ========================================== */
-    .trust-strip-bar{
-      overflow:hidden;
-      margin-top:var(--gap);
-      border-radius:18px;
-      border:1.5px solid var(--panel-border);
-      background:var(--panel-bg);
-      box-shadow:var(--panel-glow);
-      display:flex;
-      align-items:stretch;
-      justify-content:space-between;
-    }
-    .trust-items-grid{
-      flex:1 1 auto;
-      display:grid;
-      grid-template-columns:repeat(5,minmax(0,1fr));
-      align-items:center;
-      padding:11px 8px;
-    }
-    .trust-cell{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      padding:4px 8px;
-      border-right:1px solid var(--border-soft);
-      min-width:0;
-    }
+    /* 6. TRUST STRIP & FOOTER */
+    .trust-strip-bar{overflow:hidden;margin-top:var(--gap);border-radius:18px;border:1.5px solid var(--panel-border);background:var(--panel-bg);box-shadow:var(--panel-glow);display:flex;align-items:stretch;justify-content:space-between}
+    .trust-items-grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:11px 8px}
+    .trust-cell{display:flex;align-items:center;justify-content:center;gap:9px;padding:4px 8px;border-right:1px solid var(--border-soft);min-width:0}
     .trust-cell:last-child{border-right:0}
-    .trust-badge{
-      width:34px;
-      height:34px;
-      flex:0 0 34px;
-      border-radius:10px;
-      display:grid;
-      place-items:center;
-      font-size:16px;
-    }
+    .trust-badge{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;font-size:16px}
     .tb-green{background:rgba(16,185,129,.18);color:#34d399}
     .tb-gold{background:rgba(250,204,21,.18);color:#fde047}
     .tb-blue{background:rgba(56,189,248,.18);color:#38bdf8}
-    [data-theme="light"] .tb-green{background:#dcfce7;color:#047857}
-    [data-theme="light"] .tb-gold{background:#fef3c7;color:#d97706}
-    [data-theme="light"] .tb-blue{background:#dbeafe;color:#0284c7}
     .trust-cell strong{display:block;color:var(--heading);font-size:11.4px;font-weight:800;white-space:nowrap}
     .trust-cell span{display:block;color:var(--muted);font-size:9.4px;font-weight:600;margin-top:1px;white-space:nowrap}
-
-    .trust-right-brand{
-      flex:0 0 auto;
-      display:flex;
-      align-items:center;
-      gap:12px;
-      padding:10px 20px 10px 28px;
-      background:linear-gradient(135deg,#059669,#064e3b);
-      color:#ffffff;
-      text-decoration:none;
-      clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);
-    }
+    .trust-right-brand{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 28px;background:linear-gradient(135deg,#059669,#064e3b);color:#fff;text-decoration:none;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%)}
     .trust-right-brand strong{display:block;font-size:13.2px;font-weight:800;white-space:nowrap}
     .trust-right-brand span{display:block;font-size:9.4px;color:#a7f3d0;margin-top:1px;white-space:nowrap}
-    .trust-arrow-circle{
-      width:28px;
-      height:28px;
-      border-radius:50%;
-      display:grid;
-      place-items:center;
-      background:#a7f3d0;
-      color:#03261b;
-      font-size:14px;
-      font-weight:900;
-    }
+    .trust-arrow-circle{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#a7f3d0;color:#03261b;font-size:14px;font-weight:900}
 
-    .site-footer-card{
-      margin-top:var(--gap);
-      padding:16px 18px 15px;
-      border-radius:20px;
-      border:1.5px solid var(--panel-border);
-      background:var(--panel-bg);
-      box-shadow:var(--panel-glow);
-    }
-    .footer-cta-banner{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:12px;
-      padding:13px 18px;
-      border-radius:14px;
-      border:1px solid rgba(52,211,153,.35);
-      background:linear-gradient(115deg,#064e3b 0%,#059669 60%,#047857 100%);
-      color:#ffffff;
-    }
+    .site-footer-card{margin-top:var(--gap);padding:16px 18px 15px;border-radius:20px;border:1.5px solid var(--panel-border);background:var(--panel-bg);box-shadow:var(--panel-glow)}
+    .footer-cta-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:13px 18px;border-radius:14px;border:1px solid rgba(52,211,153,.35);background:linear-gradient(115deg,#064e3b 0%,#059669 60%,#047857 100%);color:#fff}
     .footer-cta-left{display:flex;align-items:center;gap:12px}
-    .footer-cta-icon{
-      width:38px;
-      height:38px;
-      border-radius:11px;
-      display:grid;
-      place-items:center;
-      background:rgba(255,255,255,.16);
-      font-size:18px;
-      font-weight:800;
-    }
+    .footer-cta-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.16);font-size:18px;font-weight:800}
     .footer-cta-left strong{display:block;font-size:14px;font-weight:800}
     .footer-cta-left span{display:block;font-size:10.5px;color:#d1fae5;margin-top:2px}
     .footer-cta-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .footer-social-pill{
-      width:34px;
-      height:34px;
-      border-radius:9px;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      background:rgba(255,255,255,.15);
-      border:1px solid rgba(255,255,255,.28);
-      color:#fff;
-      text-decoration:none;
-      font-size:12px;
-      font-weight:800;
-    }
-    .footer-join-pill{
-      display:inline-flex;
-      align-items:center;
-      height:34px;
-      padding:0 15px;
-      border-radius:999px;
-      background:#a3e635;
-      color:#032318;
-      text-decoration:none;
-      font-size:11.4px;
-      font-weight:800;
-    }
-
-    .disclaimer-note{
-      margin:12px 0 0;
-      padding:10px 14px;
-      border-radius:12px;
-      border:1px solid var(--border-soft);
-      background:var(--surface-soft);
-      color:var(--muted);
-      font-size:9.8px;
-      line-height:1.55;
-    }
-    .footer-bottom-bar{
-      margin-top:12px;
-      padding-top:12px;
-      border-top:1px solid var(--border-soft);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:10px;
-    }
+    .footer-social-pill{width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+    .footer-join-pill{display:inline-flex;align-items:center;height:34px;padding:0 15px;border-radius:999px;background:#a3e635;color:#032318;text-decoration:none;font-size:11.4px;font-weight:800}
+    .disclaimer-note{margin:12px 0 0;padding:10px 14px;border-radius:12px;border:1px solid var(--border-soft);background:var(--surface-soft);color:var(--muted);font-size:9.8px;line-height:1.55}
+    .footer-bottom-bar{margin-top:12px;padding-top:12px;border-top:1px solid var(--border-soft);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
     .footer-left{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
     .footer-left img{width:28px;height:28px;border-radius:50%;border:1.5px solid #34d399;object-fit:cover}
     .footer-left strong{display:block;color:var(--heading);font-size:12px;font-weight:800}
     .footer-left span{display:block;color:var(--muted);font-size:9.8px}
     .footer-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
     .footer-nav a{color:var(--heading);text-decoration:none;font-size:10.8px;font-weight:700}
-    .footer-nav a:hover{color:var(--emerald-bright)}
 
-    /* ==========================================
-       7. RESPONSIVE LAYOUT
-    ========================================== */
+    /* 7. RESPONSIVE */
     @media(max-width:1360px){
       .projects-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
       .trust-items-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
       .trust-cell:nth-child(3){border-right:0}
     }
-
     @media(max-width:1180px){
       .hero-body{grid-template-columns:minmax(0,1fr) minmax(250px,.88fr);padding:18px 20px}
-      .hero-motto{display:none}
-      .sponsor-top-btn{display:none}
-
-      .tch-slide--sponsor{
-        grid-template-columns:minmax(0,1fr);
-        gap:8px;
-        padding:10px 14px 16px;
-      }
+      .hero-motto,.sponsor-top-btn{display:none}
+      .tch-slide--sponsor{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 14px 16px}
       .tch-slide--sponsor .tch-brand{padding-right:138px}
-      .tch-slide--sponsor .tch-cta{
-        position:absolute;
-        top:10px;
-        right:14px;
-        width:auto;
-        height:34px;
-        padding:0 13px;
-        font-size:10.8px;
-      }
-      .tch-slide--sponsor .tch-track{justify-content:flex-start}
+      .tch-slide--sponsor .tch-cta{position:absolute;top:10px;right:14px;width:auto;height:34px;padding:0 13px;font-size:10.8px}
       .trust-strip-bar{flex-direction:column}
       .trust-right-brand{clip-path:none;justify-content:center;padding:10px 16px}
     }
-
-    @media(max-width:980px){
-      .projects-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-      .partner-top-btn{display:none}
-    }
-
+    @media(max-width:980px){.projects-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.partner-top-btn{display:none}}
     @media(max-width:860px){
-      .menu-toggle-btn{display:grid}
-      .top-search-wrap{display:none}
-      .mobile-search-wrap{display:block}
-      .global-topbar{padding:0 11px;gap:8px}
-      .brand-orb{width:34px;height:34px;flex-basis:34px}
-      .brand-title{font-size:15px}
-      .brand-sub{font-size:9px}
-
-      .sidebar{
-        top:var(--topbar-height);
-        left:0;
-        bottom:0;
-        border-radius:0 18px 18px 0;
-        transform:translateX(-106%);
-        z-index:210;
-      }
+      .menu-toggle-btn{display:grid}.top-search-wrap{display:none}.mobile-search-wrap{display:block}
+      .global-topbar{padding:0 11px;gap:8px}.brand-orb{width:34px;height:34px;flex-basis:34px}.brand-title{font-size:15px}.brand-sub{font-size:9px}
+      .sidebar{top:var(--topbar-height);left:0;bottom:0;border-radius:0 18px 18px 0;transform:translateX(-106%);z-index:210}
       body.menu-open .sidebar{transform:translateX(0)}
-      .mobile-overlay{
-        position:fixed;
-        inset:var(--topbar-height) 0 0;
-        z-index:200;
-        background:rgba(0,0,0,.62);
-      }
+      .mobile-overlay{position:fixed;inset:var(--topbar-height) 0 0;z-index:200;background:rgba(0,0,0,.62)}
       body.menu-open .mobile-overlay{display:block}
-
       .main-column{margin-left:0;padding:calc(var(--topbar-height) + 10px) 10px 22px}
-      .hero-canvas{min-height:0;border-radius:17px}
-      .hero-body{grid-template-columns:1fr;gap:8px;padding:15px 14px 14px}
-      .hero-left h1{font-size:28px}
-      .hero-subhead{font-size:16px}
-      .hero-left p{font-size:11.6px}
-      .hero-globe-stage{min-height:0}
-      .hero-globe-stage svg{max-width:210px}
-
+      .hero-canvas{min-height:0;border-radius:17px}.hero-body{grid-template-columns:1fr;gap:8px;padding:15px 14px 14px}
+      .hero-globe-stage{min-height:0}.hero-globe-stage svg{max-width:210px}
       .trending-section{padding:13px 11px 14px;border-radius:17px}
-      .trending-title-group h2{font-size:16.5px}
       .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-      .project-card{padding:14px 8px 12px;border-radius:14px}
-      .trust-items-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .trust-cell{border-right:0;justify-content:flex-start}
-      .trust-cell strong,.trust-cell span{white-space:normal}
+      .trust-items-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-cell{border-right:0;justify-content:flex-start}
     }
-
     @media(max-width:480px){
-      .brand-sub{display:none}
-      .top-circle-btn{width:34px;height:34px;flex-basis:34px}
-      .tch-slide--youtube{grid-template-columns:1fr auto;padding:12px 12px 16px}
-      .tch-yt-copy span{display:none}
+      .brand-sub{display:none}.top-circle-btn{width:34px;height:34px;flex-basis:34px}
+      .tch-slide--youtube{grid-template-columns:1fr auto;padding:12px 12px 16px}.tch-yt-copy span{display:none}
       .tch-slide--youtube .tch-cta{width:auto;height:32px;padding:0 12px;font-size:10.6px}
-      .tch-slide--sponsor .tch-brand-copy span{display:none}
       .trust-items-grid{grid-template-columns:1fr}
-      .view-all-pill{height:32px;padding:0 12px;font-size:10.6px}
     }
   </style>
 </head>
 
 <body data-theme="dark">
 
-  <!-- ==========================================
-       1. GLOBAL TOP BAR
-  ========================================== -->
+  <!-- 1. GLOBAL TOP BAR -->
   <header class="global-topbar">
     <div class="topbar-left">
       <button class="menu-toggle-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -1617,84 +582,76 @@
       <div class="pop-wrap" id="themeWrap">
         <button class="top-circle-btn" id="themeToggle" type="button" title="Choose Theme" aria-label="Choose theme" aria-expanded="false">🌙</button>
         <div class="dropdown-pop" id="themePop" role="menu" aria-label="Theme options">
-          <button type="button" class="theme-option-btn" data-theme-choice="dark">
-            <span>🌙 Dark Neon (Default)</span><span class="theme-opt-check">✓</span>
-          </button>
-          <button type="button" class="theme-option-btn" data-theme-choice="dim">
-            <span>🌘 Dim Mode</span><span class="theme-opt-check">✓</span>
-          </button>
-          <button type="button" class="theme-option-btn" data-theme-choice="light">
-            <span>☀️ Light Mode</span><span class="theme-opt-check">✓</span>
-          </button>
+          <button type="button" class="theme-option-btn" data-theme-choice="dark"><span>🌙 Dark Neon (Default)</span><span class="theme-opt-check">✓</span></button>
+          <button type="button" class="theme-option-btn" data-theme-choice="dim"><span>🌘 Dim Mode</span><span class="theme-opt-check">✓</span></button>
+          <button type="button" class="theme-option-btn" data-theme-choice="light"><span>☀️ Light Mode</span><span class="theme-opt-check">✓</span></button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- ==========================================
-       2. FRAMED SIDEBAR
-  ========================================== -->
+  <!-- 2. SIDEBAR (EXACT ORDER & COLORED ICONS FROM SCREENSHOT 1) -->
   <aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <nav class="side-nav">
       <a href="index.html" class="side-link active" aria-current="page">
-        <span class="nav-icon ic-home">
-          <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-7h6v7"/></svg>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path fill="#ffffff" d="M12 3.2 3 10.6h2.4V20h5.4v-5.8h2.4V20h5.4v-9.4H21L12 3.2z"/></svg>
         </span>
         Home
       </a>
 
       <a href="depin-pages/depin.html" class="side-link">
-        <span class="nav-icon ic-depin">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="5" cy="19" r="2"/><path d="m14.2 9.8 3.4-3.4M9.8 9.8 6.4 6.4M14.2 14.2l3.4 3.4M9.8 14.2l-3.4 3.4"/></svg>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="2.6" fill="#22d3ee"/><path d="m14 10 5-5M10 10 5 5M14 14l5 5M10 14l-5 5"/><circle cx="19" cy="5" r="2" fill="#06b6d4"/><circle cx="5" cy="5" r="2" fill="#06b6d4"/><circle cx="19" cy="19" r="2" fill="#06b6d4"/><circle cx="5" cy="19" r="2" fill="#06b6d4"/></svg>
         </span>
         DePIN Projects
       </a>
 
       <a href="mobile-pages/mobile-mining.html" class="side-link">
-        <span class="nav-icon ic-community">
-          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><circle cx="9.2" cy="8.2" r="3.4" fill="#38bdf8"/><path fill="#0284c7" d="M2.5 19.5c0-3.4 3-5.6 6.7-5.6s6.7 2.2 6.7 5.6z"/><circle cx="16.8" cy="9.4" r="2.6" fill="#7dd3fc"/><path fill="#0ea5e9" d="M14.2 19.5c.3-2.5 2-4.2 4.4-4.6 1.8.4 3 1.7 3 4.6z"/></svg>
         </span>
         Mobile &amp; Community
       </a>
 
       <a href="airdrop-pages/airdrops.html" class="side-link">
-        <span class="nav-icon ic-airdrop">
-          <svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8h16a8 8 0 0 0-8-8Z"/><path d="m4 11 8 6 8-6"/><path d="M12 11v6"/><rect x="9" y="17" width="6" height="4" rx="1"/></svg>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path fill="#facc15" d="M12 2.5C7.6 2.5 4.2 5.4 4.2 9.2c0 2.3 2.5 3.6 7.8 3.6s7.8-1.3 7.8-3.6c0-3.8-3.4-6.7-7.8-6.7Z"/><path stroke="#fde047" stroke-width="1.3" fill="none" d="M6.2 12.6 10.5 18M17.8 12.6 13.5 18M12 12.8V18"/><rect x="9.3" y="17.5" width="5.4" height="4" rx="1" fill="#f59e0b"/></svg>
         </span>
         Airdrops &amp; Campaigns
       </a>
 
       <a href="wallet-pages/wallets.html" class="side-link">
-        <span class="nav-icon ic-wallet">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 14h.01"/><path d="M3 5V4a2 2 0 0 1 2-2h13"/></svg>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13.5" rx="2.8" fill="#a855f7"/><path fill="#c084fc" d="M5 6.2 16.5 3.4c1-.2 1.8.4 2 1.4L18.8 6H5z"/><rect x="14.5" y="10.6" width="6.5" height="4.4" rx="1.4" fill="#e9d5ff"/><circle cx="17.2" cy="12.8" r="1.2" fill="#7e22ce"/></svg>
         </span>
         Wallets &amp; Exchanges
       </a>
 
       <a href="token-pages/token-checker.html" class="side-link">
-        <span class="nav-icon ic-checker">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2" fill="rgba(34,211,238,.18)"/><path d="m15.3 15.3 5.2 5.2" stroke-width="3.2"/></svg>
         </span>
         Smart Token Finder
       </a>
 
       <a href="earning-pages/earning-calculator.html" class="side-link">
-        <span class="nav-icon ic-calc">
-          <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></svg>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="2.6" fill="#0ea5e9"/><rect x="7" y="5" width="10" height="4" rx="1" fill="#bae6fd"/><g fill="#ffffff"><circle cx="8.5" cy="12.2" r="1.2"/><circle cx="12" cy="12.2" r="1.2"/><circle cx="15.5" cy="12.2" r="1.2"/><circle cx="8.5" cy="15.6" r="1.2"/><circle cx="12" cy="15.6" r="1.2"/><circle cx="15.5" cy="15.6" r="1.2"/><circle cx="8.5" cy="18.8" r="1.2"/><circle cx="12" cy="18.8" r="1.2"/><circle cx="15.5" cy="18.8" r="1.2"/></g></svg>
         </span>
         Earning Calculator
       </a>
 
       <a href="tools-pages/gas-checker.html" class="side-link">
-        <span class="nav-icon ic-gas">
-          <svg viewBox="0 0 24 24"><path d="M4 20V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14"/><path d="M2 20h15"/><path d="M7 8h5"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0v-7l-3-3"/></svg>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="11.5" height="16.5" rx="2" fill="#ec4899"/><rect x="6.2" y="6.5" width="7.1" height="4.4" rx=".8" fill="#fbcfe8"/><path d="M15.5 8.5h2.2a2 2 0 0 1 2 2v6.6a1.4 1.4 0 0 0 2.8 0v-6.4l-2.2-2.6" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round"/></svg>
         </span>
         Gas Fee Checker
       </a>
 
       <a href="tools-pages/inr-payout.html" class="side-link">
-        <span class="nav-icon ic-payout">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M9 8c2.4 0 3.8 1.2 3.8 2.8S11.4 13.5 9 13.5l4.4 4.2"/></svg>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="#facc15" stroke="#fef08a" stroke-width="1.3"/><path d="M8.5 8h7M8.5 11.2h7M8.5 8c2.6 0 4.2 1.3 4.2 3.2S11.1 13.8 8.5 13.8l5 4.7" fill="none" stroke="#713f12" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
         INR Payout Calculator
       </a>
@@ -1705,7 +662,7 @@
     <section class="side-community-card" aria-label="Join Community">
       <div class="comm-card-top">
         <span class="comm-badge-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 19c0-3 2.7-4.9 5.8-4.9s5.8 1.9 5.8 4.9z"/><circle cx="16.5" cy="9.6" r="2.4"/><path d="M14.4 19c.3-2.1 1.7-3.6 3.7-4 1.5.4 2.6 1.5 2.6 4z"/></svg>
         </span>
         <div>
           <strong>Join Our Community</strong>
@@ -1728,9 +685,7 @@
 
   <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
 
-  <!-- ==========================================
-       3. RIGHT MAIN CONTENT AREA
-  ========================================== -->
+  <!-- 3. MAIN CONTENT -->
   <main class="main-column">
     <div class="dashboard-wrap">
 
@@ -1739,189 +694,117 @@
         <div class="hero-body">
           <div class="hero-left">
             <span class="hero-kicker">🚀 All-in-One Web3 &amp; DePIN Directory</span>
-
             <h1 id="heroHeading">Total <span>Crypto Hub</span></h1>
-            <div class="hero-subhead">Your Gateway to DePIN &amp; Web3</div>
-
+            <div class="hero-subhead">Your Gateway to <span>DePIN &amp; Web3</span></div>
             <p>Discover DePIN networks, explore idle bandwidth and compute projects, track Web3 airdrops, and use practical crypto tools — all in one organized research portal.</p>
-
             <div class="hero-checks">
               <span class="hero-check-item"><span class="check-circle">✓</span>Organized DePIN Directory</span>
               <span class="hero-check-item"><span class="check-circle">✓</span>Smart Web3 Utilities</span>
               <span class="hero-check-item"><span class="check-circle">✓</span>Transparent &amp; DYOR-First</span>
             </div>
-
             <div class="hero-cta-row">
               <a href="depin-pages/depin.html" class="btn-explore-dir">🧭 Explore Directory →</a>
               <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer" class="btn-watch-intro">▶ Watch Intro Video</a>
             </div>
           </div>
 
-          <!-- 3D GLOWING EMERALD GLOBE + BTC / SOL / ETH / BNB -->
           <div class="hero-globe-stage" aria-hidden="true">
             <svg viewBox="0 0 400 264" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <radialGradient id="globeCore" cx="34%" cy="30%" r="72%">
-                  <stop offset="0" stop-color="#ecfdf5"/>
-                  <stop offset="0.38" stop-color="#22c55e"/>
-                  <stop offset="0.78" stop-color="#059669"/>
-                  <stop offset="1" stop-color="#022c22"/>
+                  <stop offset="0" stop-color="#ecfdf5"/><stop offset="0.38" stop-color="#22c55e"/><stop offset="0.78" stop-color="#059669"/><stop offset="1" stop-color="#022c22"/>
                 </radialGradient>
                 <radialGradient id="pedGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0" stop-color="#4ade80" stop-opacity="0.8"/>
-                  <stop offset="1" stop-color="#047857" stop-opacity="0"/>
+                  <stop offset="0" stop-color="#38bdf8" stop-opacity="0.75"/><stop offset="1" stop-color="#047857" stop-opacity="0"/>
                 </radialGradient>
-                <linearGradient id="btcGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#fef08a"/>
-                  <stop offset="0.45" stop-color="#f59e0b"/>
-                  <stop offset="1" stop-color="#b45309"/>
-                </linearGradient>
-                <linearGradient id="ethGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#c084fc"/>
-                  <stop offset="0.52" stop-color="#7c3aed"/>
-                  <stop offset="1" stop-color="#4338ca"/>
-                </linearGradient>
-                <linearGradient id="solBar" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#2dd4bf"/>
-                  <stop offset="0.5" stop-color="#38bdf8"/>
-                  <stop offset="1" stop-color="#c084fc"/>
-                </linearGradient>
-                <linearGradient id="bnbGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#1e293b"/>
-                  <stop offset="1" stop-color="#020617"/>
-                </linearGradient>
+                <linearGradient id="btcGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+                <linearGradient id="ethGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+                <linearGradient id="solBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+                <linearGradient id="bnbGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#020617"/></linearGradient>
                 <clipPath id="earthClip"><circle cx="200" cy="124" r="78"/></clipPath>
               </defs>
-
-              <!-- Glowing Orbit Pedestal -->
               <ellipse cx="200" cy="232" rx="154" ry="22" fill="url(#pedGlow)"/>
-              <ellipse cx="200" cy="230" rx="122" ry="14" fill="#064e3b" stroke="#4ade80" stroke-width="2.2"/>
+              <ellipse cx="200" cy="230" rx="122" ry="14" fill="#064e3b" stroke="#22d3ee" stroke-width="2.2"/>
               <ellipse cx="200" cy="221" rx="90" ry="11" fill="#059669" stroke="#a7f3d0" stroke-width="2"/>
-
-              <!-- Neon Orbit Swooshes -->
               <ellipse cx="200" cy="126" rx="172" ry="56" transform="rotate(-14 200 126)" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-dasharray="8 6" opacity="0.88"/>
-              <ellipse cx="200" cy="126" rx="158" ry="50" transform="rotate(14 200 126)" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.72"/>
-
-              <!-- Emerald Globe -->
               <circle cx="200" cy="124" r="79" fill="url(#globeCore)" stroke="#a7f3d0" stroke-width="2.8"/>
               <g clip-path="url(#earthClip)">
                 <path d="M140 78 164 66 184 78 178 96 159 104 139 92Z" fill="#ecfdf5" opacity="0.92"/>
                 <path d="M204 68 236 63 257 82 248 108 221 112 200 96Z" fill="#ecfdf5" opacity="0.95"/>
                 <path d="M167 117 196 112 213 135 201 169 175 162 162 138Z" fill="#ecfdf5" opacity="0.88"/>
                 <path d="M230 124 263 119 275 146 254 170 230 158Z" fill="#ecfdf5" opacity="0.92"/>
-                <g stroke="#d1fae5" stroke-width="1.2" opacity="0.58" fill="none">
-                  <ellipse cx="200" cy="124" rx="34" ry="78"/>
-                  <ellipse cx="200" cy="124" rx="60" ry="78"/>
+                <g stroke="#bae6fd" stroke-width="1.2" opacity="0.58" fill="none">
+                  <ellipse cx="200" cy="124" rx="34" ry="78"/><ellipse cx="200" cy="124" rx="60" ry="78"/>
                   <path d="M122 124h156M131 94h138M131 154h138"/>
                 </g>
               </g>
-
-              <!-- BITCOIN -->
               <g transform="translate(88,48)">
-                <circle cx="0" cy="0" r="32" fill="url(#btcGrad)" stroke="#fef9c3" stroke-width="2.8"/>
-                <circle cx="0" cy="0" r="24" fill="none" stroke="#fff7ed" stroke-width="1.3" opacity="0.8"/>
+                <circle cx="0" cy="0" r="32" fill="url(#btcGrad)" stroke="#ffffff" stroke-width="2.5"/>
                 <text x="0" y="11" text-anchor="middle" fill="#ffffff" font-size="31" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">₿</text>
               </g>
-
-              <!-- SOLANA -->
               <g transform="translate(72,150)">
-                <circle cx="0" cy="0" r="30" fill="#06121b" stroke="#2dd4bf" stroke-width="2.8"/>
-                <polygon points="-13,-10 10,-10 15,-4 -8,-4" fill="url(#solBar)"/>
-                <polygon points="-8,-2.5 15,-2.5 10,3.5 -13,3.5" fill="url(#solBar)"/>
-                <polygon points="-13,5 10,5 15,11 -8,11" fill="url(#solBar)"/>
+                <circle cx="0" cy="0" r="30" fill="#06121b" stroke="#22d3ee" stroke-width="2.6"/>
+                <polygon points="-13,-10 10,-10 15,-4 -8,-4" fill="url(#solBar)"/><polygon points="-8,-2.5 15,-2.5 10,3.5 -13,3.5" fill="url(#solBar)"/><polygon points="-13,5 10,5 15,11 -8,11" fill="url(#solBar)"/>
               </g>
-
-              <!-- ETHEREUM (Purple Neon Badge) -->
               <g transform="translate(310,50)">
-                <circle cx="0" cy="0" r="31" fill="url(#ethGrad)" stroke="#f3e8ff" stroke-width="2.8"/>
-                <polygon points="0,-17 -12,1 0,7 12,1" fill="#ffffff"/>
-                <polygon points="0,11 -12,4.5 0,19 12,4.5" fill="#e9d5ff"/>
+                <circle cx="0" cy="0" r="31" fill="url(#ethGrad)" stroke="#ffffff" stroke-width="2.5"/>
+                <polygon points="0,-17 -12,1 0,7 12,1" fill="#ffffff"/><polygon points="0,11 -12,4.5 0,19 12,4.5" fill="#e9d5ff"/>
               </g>
-
-              <!-- BNB -->
               <g transform="translate(322,156)">
-                <circle cx="0" cy="0" r="31" fill="url(#bnbGrad)" stroke="#fde047" stroke-width="2.8"/>
-                <polygon points="0,-15 5.6,-9 0,-3.2 -5.6,-9" fill="#facc15"/>
-                <polygon points="-11.5,-3.2 -5.6,-9 0,-3.2 -5.6,2.3" fill="#facc15"/>
-                <polygon points="11.5,-3.2 5.6,-9 0,-3.2 5.6,2.3" fill="#facc15"/>
-                <polygon points="0,15 5.6,9 0,3.2 -5.6,9" fill="#facc15"/>
-                <polygon points="0,-3.2 4.6,1.2 0,5.6 -4.6,1.2" fill="#facc15"/>
+                <circle cx="0" cy="0" r="31" fill="url(#bnbGrad)" stroke="#fde047" stroke-width="2.6"/>
+                <polygon points="0,-15 5.6,-9 0,-3.2 -5.6,-9" fill="#facc15"/><polygon points="-11.5,-3.2 -5.6,-9 0,-3.2 -5.6,2.3" fill="#facc15"/><polygon points="11.5,-3.2 5.6,-9 0,-3.2 5.6,2.3" fill="#facc15"/><polygon points="0,15 5.6,9 0,3.2 -5.6,9" fill="#facc15"/><polygon points="0,-3.2 4.6,1.2 0,5.6 -4.6,1.2" fill="#facc15"/>
               </g>
             </svg>
           </div>
 
-          <!-- Right Tagline -->
           <div class="hero-motto" aria-hidden="true">
-            <span>Explore</span>
-            <span>Connect</span>
-            <span class="earn-gold">Earn</span>
-            <svg class="motto-swoosh" viewBox="0 0 110 16" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 12 Q55 2 102 9" fill="none" stroke="#fde047" stroke-width="3.6" stroke-linecap="round"/>
-            </svg>
+            <span>Explore</span><span>Connect</span><span class="earn-gold">Earn</span>
+            <svg class="motto-swoosh" viewBox="0 0 110 16"><path d="M8 12 Q55 2 102 9" fill="none" stroke="#fde047" stroke-width="3.6" stroke-linecap="round"/></svg>
           </div>
         </div>
       </section>
 
-      <!-- OFFICIAL SPONSORS (TROPHY + GOLD) & YOUTUBE ROTATOR -->
+      <!-- SPONSORS & YOUTUBE ROTATOR -->
       <section class="tch-rotator" id="tchRotator" data-active-slide="0" aria-label="Official Sponsors and Total Crypto Network YouTube">
         <div class="tch-slides-stack">
-
           <div class="tch-slide tch-slide--sponsor is-active" data-slide-index="0" aria-hidden="false">
             <div class="tch-brand">
               <svg class="tch-trophy" viewBox="0 0 48 48" role="img" aria-label="Sponsors trophy">
-                <defs>
-                  <linearGradient id="trGold" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#fef08a"/>
-                    <stop offset="0.5" stop-color="#facc15"/>
-                    <stop offset="1" stop-color="#d97706"/>
-                  </linearGradient>
-                </defs>
+                <defs><linearGradient id="trGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="0.5" stop-color="#facc15"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs>
                 <path d="M13 10h22v10a11 11 0 0 1-22 0V10Z" fill="url(#trGold)" stroke="#fef9c3" stroke-width="1.5"/>
                 <path d="M13 13H8c0 6 2 9 5 10M35 13h5c0 6-2 9-5 10" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-                <rect x="21" y="30" width="6" height="6" rx="1" fill="#f59e0b"/>
-                <rect x="15" y="36" width="18" height="4.5" rx="2" fill="url(#trGold)"/>
+                <rect x="21" y="30" width="6" height="6" rx="1" fill="#f59e0b"/><rect x="15" y="36" width="18" height="4.5" rx="2" fill="url(#trGold)"/>
               </svg>
               <div class="tch-brand-copy">
                 <strong>Our Official Sponsors</strong>
                 <span>Total Crypto Hub - by Total Crypto Network</span>
               </div>
             </div>
-
             <nav class="tch-track" id="sponsorsCenterRow" aria-label="Sponsor and partner links"></nav>
-
-            <a class="tch-cta tch-cta--gold" href="legal-pages/contact.html" aria-label="Become a Sponsor">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
-              </svg>
+            <a class="tch-cta tch-cta--gold" href="legal-pages/contact.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/></svg>
               Become a Sponsor →
             </a>
           </div>
-
           <div class="tch-slide tch-slide--youtube" data-slide-index="1" aria-hidden="true">
             <div class="tch-yt-main">
-              <div class="tch-yt-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
+              <div class="tch-yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
               <div class="tch-yt-copy">
                 <strong>Total Crypto Network — Official YouTube</strong>
                 <span>DePIN Tutorials, Node Setups &amp; Web3 Guides — Subscribe Now</span>
               </div>
             </div>
-
             <a class="tch-cta tch-cta--red" href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer">Watch Now ▶</a>
           </div>
-
         </div>
-
-        <div class="tch-rotator-dots" aria-label="Banner slides">
+        <div class="tch-rotator-dots">
           <button type="button" class="tch-dot is-active" data-goto-slide="0" aria-label="Show Official Sponsors slide"></button>
           <button type="button" class="tch-dot" data-goto-slide="1" aria-label="Show Total Crypto Network YouTube slide"></button>
         </div>
       </section>
 
-      <!-- TRENDING DEPIN PROJECTS (UNIFORM FIXED CARD COLOR) -->
+      <!-- TRENDING DEPIN PROJECTS (EXACT ORDER #1-#19, WHITE + LOGO COLOR MIX) -->
       <section class="trending-section" id="trendingSection" aria-labelledby="trendingHeading">
-
         <div class="trending-header">
           <div class="trending-title-group">
             <span class="flame-icon" aria-hidden="true">🔥</span>
@@ -1930,17 +813,11 @@
               <p>Discover the most promising DePIN projects in the Web3 ecosystem.</p>
             </div>
           </div>
-
-          <div class="trending-right-controls">
-            <a href="depin-pages/depin.html" class="view-all-pill">View All Projects →</a>
-          </div>
+          <a href="depin-pages/depin.html" class="view-all-pill">View All Projects →</a>
         </div>
 
-        <!-- Mobile-only synced search input -->
         <div class="mobile-search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="search" class="mobile-search-input" id="mobileSearchInput" placeholder="Search Token, Project, or Guide..." aria-label="Search projects">
         </div>
 
@@ -1950,235 +827,101 @@
         </div>
 
         <div class="projects-grid" id="projectsGrid">
-
-          <!-- #1 TITAN NETWORK -->
-          <a href="projects/titan.html" class="project-card">
+          <a href="projects/titan.html" class="project-card" style="--accent:#10b981">
             <span class="rank-tag">#1</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">T</span>
-              <img src="logos/titan.png" alt="Titan Network" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Titan Network</strong>
-            <span class="proj-sub">Edge Routing &amp; Storage</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">T</span><img src="logos/titan.png" alt="Titan Network" loading="lazy" onerror="this.remove()"></div>
+            <strong>Titan Network</strong><span class="proj-sub">Edge Routing &amp; Storage</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #2 BIXBERRY -->
-          <a href="projects/bixberry.html" class="project-card">
+          <a href="projects/bixberry.html" class="project-card" style="--accent:#34d399">
             <span class="rank-tag">#2</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">B</span>
-              <img src="logos/Bixberry.png" alt="Bixberry" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Bixberry</strong>
-            <span class="proj-sub">Mobile Background Mining</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">B</span><img src="logos/Bixberry.png" alt="Bixberry" loading="lazy" onerror="this.remove()"></div>
+            <strong>Bixberry</strong><span class="proj-sub">Mobile Background Mining</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #3 U2U NETWORK -->
-          <a href="projects/u2u.html" class="project-card">
+          <a href="projects/u2u.html" class="project-card" style="--accent:#06b6d4">
             <span class="rank-tag">#3</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">U</span>
-              <img src="logos/u2u.png" alt="U2U Network" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>U2U Network</strong>
-            <span class="proj-sub">DePIN Super Infrastructure</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">U</span><img src="logos/u2u.png" alt="U2U Network" loading="lazy" onerror="this.remove()"></div>
+            <strong>U2U Network</strong><span class="proj-sub">DePIN Super Infrastructure</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #4 GRASS NETWORK -->
-          <a href="projects/grass.html" class="project-card">
+          <a href="projects/grass.html" class="project-card" style="--accent:#84cc16">
             <span class="rank-tag">#4</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">G</span>
-              <img src="logos/grass.png" alt="Grass Network" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Grass Network</strong>
-            <span class="proj-sub">Decentralized AI Data Layer</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">G</span><img src="logos/grass.png" alt="Grass Network" loading="lazy" onerror="this.remove()"></div>
+            <strong>Grass Network</strong><span class="proj-sub">Decentralized AI Data Layer</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #5 TENEO PROTOCOL -->
-          <a href="projects/teneo.html" class="project-card">
+          <a href="projects/teneo.html" class="project-card" style="--accent:#38bdf8">
             <span class="rank-tag">#5</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">T</span>
-              <img src="logos/Teneo Protocol.png" alt="Teneo Protocol" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logos/teneo.png';}else{this.remove();}">
-            </div>
-            <strong>Teneo Protocol</strong>
-            <span class="proj-sub">Community Social Data Layer</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">T</span><img src="logos/Teneo Protocol.png" alt="Teneo Protocol" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logos/teneo.png';}else{this.remove();}"></div>
+            <strong>Teneo Protocol</strong><span class="proj-sub">Community Social Data Layer</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #6 HONEYGAIN -->
-          <a href="projects/honeygain.html" class="project-card">
+          <a href="projects/honeygain.html" class="project-card" style="--accent:#eab308">
             <span class="rank-tag">#6</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">H</span>
-              <img src="logos/Honeygain.png" alt="Honeygain" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Honeygain</strong>
-            <span class="proj-sub">Residential Internet Monetization</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">H</span><img src="logos/Honeygain.png" alt="Honeygain" loading="lazy" onerror="this.remove()"></div>
+            <strong>Honeygain</strong><span class="proj-sub">Residential Internet Monetization</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #7 PAWNS.APP -->
-          <a href="projects/pawns.html" class="project-card">
+          <a href="projects/pawns.html" class="project-card" style="--accent:#a855f7">
             <span class="rank-tag">#7</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">P</span>
-              <img src="logos/Pawns.app.png" alt="Pawns.app" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Pawns.app</strong>
-            <span class="proj-sub">Bandwidth Sharing &amp; Privacy</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">P</span><img src="logos/Pawns.app.png" alt="Pawns.app" loading="lazy" onerror="this.remove()"></div>
+            <strong>Pawns.app</strong><span class="proj-sub">Bandwidth Sharing &amp; Privacy</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #8 NODEPAY -->
-          <a href="projects/nodepay.html" class="project-card">
+          <a href="projects/nodepay.html" class="project-card" style="--accent:#f59e0b">
             <span class="rank-tag">#8</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">N</span>
-              <img src="logos/nodepay.png" alt="Nodepay" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logos/Nodepay.png';}else{this.remove();}">
-            </div>
-            <strong>Nodepay</strong>
-            <span class="proj-sub">Decentralized AI Extension</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">N</span><img src="logos/nodepay.png" alt="Nodepay" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logos/Nodepay.png';}else{this.remove();}"></div>
+            <strong>Nodepay</strong><span class="proj-sub">Decentralized AI Extension</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #9 PACKETSTREAM -->
-          <a href="projects/packetstream.html" class="project-card">
+          <a href="projects/packetstream.html" class="project-card" style="--accent:#fbbf24">
             <span class="rank-tag">#9</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">P</span>
-              <img src="logos/packetstream.png" alt="PacketStream" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logos/PacketStream.png';}else{this.remove();}">
-            </div>
-            <strong>PacketStream</strong>
-            <span class="proj-sub">Residential Peer Proxy Node</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">P</span><img src="logos/packetstream.png" alt="PacketStream" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logos/PacketStream.png';}else{this.remove();}"></div>
+            <strong>PacketStream</strong><span class="proj-sub">Residential Peer Proxy Node</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #10 REPOCKET -->
-          <a href="projects/repocket.html" class="project-card">
+          <a href="projects/repocket.html" class="project-card" style="--accent:#3b82f6">
             <span class="rank-tag">#10</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">R</span>
-              <img src="logos/Repocket.png" alt="Repocket" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Repocket</strong>
-            <span class="proj-sub">Spare Internet Monetization</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">R</span><img src="logos/Repocket.png" alt="Repocket" loading="lazy" onerror="this.remove()"></div>
+            <strong>Repocket</strong><span class="proj-sub">Spare Internet Monetization</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #11 UPROCK -->
-          <a href="projects/uprock.html" class="project-card">
+          <a href="projects/uprock.html" class="project-card" style="--accent:#ef4444">
             <span class="rank-tag">#11</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">U</span>
-              <img src="logos/uprock.png" alt="UpRock" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>UpRock</strong>
-            <span class="proj-sub">Mobile AI Bandwidth Mining</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">U</span><img src="logos/uprock.png" alt="UpRock" loading="lazy" onerror="this.remove()"></div>
+            <strong>UpRock</strong><span class="proj-sub">Mobile AI Bandwidth Mining</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #12 MYSTERIUM NETWORK -->
-          <a href="projects/mysterium.html" class="project-card">
+          <a href="projects/mysterium.html" class="project-card" style="--accent:#8b5cf6">
             <span class="rank-tag">#12</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">M</span>
-              <img src="logos/Mysterium Network.png" alt="Mysterium Network" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Mysterium Network</strong>
-            <span class="proj-sub">dVPN Residential Bandwidth</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">M</span><img src="logos/Mysterium Network.png" alt="Mysterium Network" loading="lazy" onerror="this.remove()"></div>
+            <strong>Mysterium Network</strong><span class="proj-sub">dVPN Residential Bandwidth</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #13 HYRA NETWORK -->
-          <a href="projects/hyra.html" class="project-card">
+          <a href="projects/hyra.html" class="project-card" style="--accent:#14b8a6">
             <span class="rank-tag">#13</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">H</span>
-              <img src="logos/Hyra Network.png" alt="Hyra Network" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Hyra Network</strong>
-            <span class="proj-sub">PC &amp; Mobile Compute Node</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">H</span><img src="logos/Hyra Network.png" alt="Hyra Network" loading="lazy" onerror="this.remove()"></div>
+            <strong>Hyra Network</strong><span class="proj-sub">PC &amp; Mobile Compute Node</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #14 THETA EDGE NODE -->
-          <a href="projects/theta.html" class="project-card">
+          <a href="projects/theta.html" class="project-card" style="--accent:#22d3ee">
             <span class="rank-tag">#14</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">T</span>
-              <img src="logos/Theta Edge Node.png" alt="Theta Edge Node" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Theta Edge Node</strong>
-            <span class="proj-sub">Distributed Video &amp; AI Compute</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">T</span><img src="logos/Theta Edge Node.png" alt="Theta Edge Node" loading="lazy" onerror="this.remove()"></div>
+            <strong>Theta Edge Node</strong><span class="proj-sub">Distributed Video &amp; AI Compute</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #15 SLICE -->
-          <a href="projects/slice.html" class="project-card">
+          <a href="projects/slice.html" class="project-card" style="--accent:#ec4899">
             <span class="rank-tag">#15</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">S</span>
-              <img src="logos/Slice.png" alt="Slice" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Slice</strong>
-            <span class="proj-sub">Browser Attention Monetization</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">S</span><img src="logos/Slice.png" alt="Slice" loading="lazy" onerror="this.remove()"></div>
+            <strong>Slice</strong><span class="proj-sub">Browser Attention Monetization</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #16 NODLE NETWORK -->
-          <a href="projects/nodle.html" class="project-card">
+          <a href="projects/nodle.html" class="project-card" style="--accent:#6366f1">
             <span class="rank-tag">#16</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">N</span>
-              <img src="logos/nodle.png" alt="Nodle Network" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Nodle Network</strong>
-            <span class="proj-sub">BLE Smartphone IoT Mesh</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">N</span><img src="logos/nodle.png" alt="Nodle Network" loading="lazy" onerror="this.remove()"></div>
+            <strong>Nodle Network</strong><span class="proj-sub">BLE Smartphone IoT Mesh</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #17 SWASH -->
-          <a href="projects/swash.html" class="project-card">
+          <a href="projects/swash.html" class="project-card" style="--accent:#f97316">
             <span class="rank-tag">#17</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">S</span>
-              <img src="logos/swash.png" alt="Swash" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Swash</strong>
-            <span class="proj-sub">Data Monetization Extension</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">S</span><img src="logos/swash.png" alt="Swash" loading="lazy" onerror="this.remove()"></div>
+            <strong>Swash</strong><span class="proj-sub">Data Monetization Extension</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #18 OVER THE REALITY -->
-          <a href="projects/over-the-reality.html" class="project-card">
+          <a href="projects/over-the-reality.html" class="project-card" style="--accent:#0ea5e9">
             <span class="rank-tag">#18</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">O</span>
-              <img src="logos/over-the-reality.png" alt="Over The Reality" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Over The Reality</strong>
-            <span class="proj-sub">AR Spatial Mapping &amp; Geo Node</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">O</span><img src="logos/over-the-reality.png" alt="Over The Reality" loading="lazy" onerror="this.remove()"></div>
+            <strong>Over The Reality</strong><span class="proj-sub">AR Spatial Mapping &amp; Geo Node</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
-          <!-- #19 ADREVA -->
-          <a href="projects/adreva.html" class="project-card">
+          <a href="projects/adreva.html" class="project-card" style="--accent:#10b981">
             <span class="rank-tag">#19</span>
-            <div class="proj-avatar">
-              <span class="proj-fallback" aria-hidden="true">A</span>
-              <img src="logos/adreva.png" alt="Adreva" loading="lazy" onerror="this.remove()">
-            </div>
-            <strong>Adreva</strong>
-            <span class="proj-sub">DePIN Advertising &amp; Privacy</span>
-            <span class="explore-pill-btn">Explore →</span>
+            <div class="proj-avatar"><span class="proj-fallback" aria-hidden="true">A</span><img src="logos/adreva.png" alt="Adreva" loading="lazy" onerror="this.remove()"></div>
+            <strong>Adreva</strong><span class="proj-sub">DePIN Advertising &amp; Privacy</span><span class="explore-pill-btn">Explore →</span>
           </a>
-
         </div>
 
         <div class="empty-state" id="emptyState">
@@ -2191,33 +934,14 @@
       <!-- TRUST STRIP -->
       <section class="trust-strip-bar" aria-label="Platform Highlights">
         <div class="trust-items-grid">
-          <div class="trust-cell">
-            <span class="trust-badge tb-green" aria-hidden="true">🛡️</span>
-            <div><strong>Security-Focused</strong><span>Verify Before You Join</span></div>
-          </div>
-          <div class="trust-cell">
-            <span class="trust-badge tb-gold" aria-hidden="true">⚡</span>
-            <div><strong>Regular Updates</strong><span>Stay Ahead</span></div>
-          </div>
-          <div class="trust-cell">
-            <span class="trust-badge tb-green" aria-hidden="true">👥</span>
-            <div><strong>Growing Community</strong><span>Be a Part of It</span></div>
-          </div>
-          <div class="trust-cell">
-            <span class="trust-badge tb-gold" aria-hidden="true">🏆</span>
-            <div><strong>Earn &amp; Explore</strong><span>Discover Opportunities</span></div>
-          </div>
-          <div class="trust-cell">
-            <span class="trust-badge tb-blue" aria-hidden="true">🌐</span>
-            <div><strong>Decentralized Future</strong><span>Together We Build</span></div>
-          </div>
+          <div class="trust-cell"><span class="trust-badge tb-green" aria-hidden="true">🛡️</span><div><strong>Security-Focused</strong><span>Verify Before You Join</span></div></div>
+          <div class="trust-cell"><span class="trust-badge tb-gold" aria-hidden="true">⚡</span><div><strong>Regular Updates</strong><span>Stay Ahead</span></div></div>
+          <div class="trust-cell"><span class="trust-badge tb-green" aria-hidden="true">👥</span><div><strong>Growing Community</strong><span>Be a Part of It</span></div></div>
+          <div class="trust-cell"><span class="trust-badge tb-gold" aria-hidden="true">🏆</span><div><strong>Earn &amp; Explore</strong><span>Discover Opportunities</span></div></div>
+          <div class="trust-cell"><span class="trust-badge tb-blue" aria-hidden="true">🌐</span><div><strong>Decentralized Future</strong><span>Together We Build</span></div></div>
         </div>
-
         <a href="depin-pages/depin.html" class="trust-right-brand">
-          <div>
-            <strong>Total Crypto Hub</strong>
-            <span>Powering the Web3 Revolution</span>
-          </div>
+          <div><strong>Total Crypto Hub</strong><span>Powering the Web3 Revolution</span></div>
           <span class="trust-arrow-circle" aria-hidden="true">→</span>
         </a>
       </section>
@@ -2227,10 +951,7 @@
         <div class="footer-cta-banner">
           <div class="footer-cta-left">
             <span class="footer-cta-icon" aria-hidden="true">↗</span>
-            <div>
-              <strong>Be Part of the DePIN Revolution</strong>
-              <span>Build. Learn. Grow with Total Crypto Hub</span>
-            </div>
+            <div><strong>Be Part of the DePIN Revolution</strong><span>Build. Learn. Grow with Total Crypto Hub</span></div>
           </div>
           <div class="footer-cta-right">
             <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer" class="footer-social-pill" title="YouTube">▶</a>
@@ -2238,39 +959,26 @@
             <a href="https://whatsapp.com/channel/0029VbCg0vGCRs1kHMrVIN43" target="_blank" rel="noopener noreferrer" class="footer-join-pill">Join the Community →</a>
           </div>
         </div>
-
         <p class="disclaimer-note">
           <strong>Disclaimer:</strong> Total Crypto Hub is an educational directory and research portal. Project information, scores, and payout status may change. Rewards are not guaranteed. We do not provide financial advice or guarantee the performance, security, or profits of third-party protocols. Always perform your own independent research (DYOR) before participating.
         </p>
-
         <div class="footer-bottom-bar">
           <a href="index.html" class="footer-left">
             <img src="logos/tcn-logo.png" alt="Total Crypto Network" onerror="this.style.display='none';">
-            <div>
-              <strong>Total Crypto Hub</strong>
-              <span>&copy; 2027 Total Crypto Network. All rights reserved.</span>
-            </div>
+            <div><strong>Total Crypto Hub</strong><span>&copy; 2027 Total Crypto Network. All rights reserved.</span></div>
           </a>
-
           <nav class="footer-nav" aria-label="Footer navigation">
-            <a href="index.html">Home</a>
-            <a href="legal-pages/about.html">About Us</a>
-            <a href="legal-pages/contact.html">Contact Us</a>
-            <a href="legal-pages/privacy.html">Privacy Policy</a>
-            <a href="legal-pages/terms.html">Terms &amp; Conditions</a>
-            <a href="legal-pages/disclaimer.html">Disclaimer</a>
+            <a href="index.html">Home</a><a href="legal-pages/about.html">About Us</a><a href="legal-pages/contact.html">Contact Us</a>
+            <a href="legal-pages/privacy.html">Privacy Policy</a><a href="legal-pages/terms.html">Terms &amp; Conditions</a><a href="legal-pages/disclaimer.html">Disclaimer</a>
           </nav>
         </div>
       </footer>
-
     </div>
   </main>
 
   <script>
     (() => {
       "use strict";
-
-      /* SHARED SPONSOR CONFIGURATION — edit sponsor slots here */
       const SHARED_SPONSOR_CONFIG = [
         { name: "TCN", url: "https://www.youtube.com/@TotalCryptoNetwork", external: true, type: "tcn" },
         { name: "Partner #1", url: "legal-pages/contact.html", external: false, type: "normal" },
@@ -2278,20 +986,15 @@
         { name: "Partner #3", url: "legal-pages/contact.html", external: false, type: "normal" },
         { name: "Sponsor Slot Open", url: "legal-pages/contact.html", external: false, type: "open" }
       ];
-
       const THEME_ICONS = { dark: "🌙", dim: "🌘", light: "☀️" };
-      const THEME_KEY = "tch_theme_v2";
+      const THEME_KEY = "tch_theme_v3";
 
       function renderSponsors() {
         const row = document.getElementById("sponsorsCenterRow");
         if (!row) return;
         row.innerHTML = SHARED_SPONSOR_CONFIG.map((sp) => {
           const ext = sp.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-          const cls = sp.type === "tcn"
-            ? "tch-pill tch-pill--tcn"
-            : sp.type === "open"
-              ? "tch-pill tch-pill--open"
-              : "tch-pill";
+          const cls = sp.type === "tcn" ? "tch-pill tch-pill--tcn" : "tch-pill";
           const dot = sp.type === "open" ? '<span class="tch-dot-live" aria-hidden="true"></span>' : "";
           return `<a href="${sp.url}" class="${cls}"${ext}>${dot}${sp.name}</a>`;
         }).join("");
@@ -2300,46 +1003,21 @@
       function initBannerRotator() {
         const rotator = document.getElementById("tchRotator");
         if (!rotator) return;
-
         const slides = Array.from(rotator.querySelectorAll(".tch-slide"));
         const dots = Array.from(rotator.querySelectorAll(".tch-dot"));
         if (slides.length < 2) return;
-
-        let current = 0;
-        let timer = null;
+        let current = 0, timer = null;
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        function showSlide(index) {
-          current = (index + slides.length) % slides.length;
+        function showSlide(i) {
+          current = (i + slides.length) % slides.length;
           rotator.setAttribute("data-active-slide", String(current));
-          slides.forEach((slide, i) => {
-            const active = i === current;
-            slide.classList.toggle("is-active", active);
-            slide.setAttribute("aria-hidden", String(!active));
-          });
-          dots.forEach((dot, i) => dot.classList.toggle("is-active", i === current));
+          slides.forEach((s, idx) => { s.classList.toggle("is-active", idx === current); s.setAttribute("aria-hidden", String(idx !== current)); });
+          dots.forEach((d, idx) => d.classList.toggle("is-active", idx === current));
         }
-
-        function startAuto() {
-          if (reduced || timer) return;
-          timer = window.setInterval(() => showSlide(current + 1), 5500);
-        }
-        function stopAuto() {
-          if (timer) { window.clearInterval(timer); timer = null; }
-        }
-
-        dots.forEach((dot) => {
-          dot.addEventListener("click", () => {
-            showSlide(Number(dot.getAttribute("data-goto-slide")) || 0);
-            stopAuto();
-            startAuto();
-          });
-        });
-
-        rotator.addEventListener("mouseenter", stopAuto);
-        rotator.addEventListener("mouseleave", startAuto);
-        rotator.addEventListener("focusin", stopAuto);
-        rotator.addEventListener("focusout", startAuto);
+        function startAuto() { if (!reduced && !timer) timer = window.setInterval(() => showSlide(current + 1), 5500); }
+        function stopAuto() { if (timer) { window.clearInterval(timer); timer = null; } }
+        dots.forEach((d) => d.addEventListener("click", () => { showSlide(Number(d.getAttribute("data-goto-slide")) || 0); stopAuto(); startAuto(); }));
+        rotator.addEventListener("mouseenter", stopAuto); rotator.addEventListener("mouseleave", startAuto);
         startAuto();
       }
 
@@ -2353,145 +1031,69 @@
         const clearBtn = document.getElementById("clearSearchBtn");
         const resetEmptyBtn = document.getElementById("resetEmptyBtn");
         const total = cards.length;
-
         function filter(rawQuery) {
           const q = (rawQuery || "").trim().toLowerCase();
           let visible = 0;
-
-          cards.forEach((card) => {
-            const match = !q || (card.textContent || "").toLowerCase().includes(q);
-            card.classList.toggle("is-hidden", !match);
-            if (match) visible += 1;
-          });
-
-          if (statusBox && statusText) {
-            statusBox.classList.toggle("show", Boolean(q));
-            statusText.textContent = `Showing ${visible} of ${total} projects for "${rawQuery.trim()}"`;
-          }
+          cards.forEach((card) => { const match = !q || (card.textContent || "").toLowerCase().includes(q); card.classList.toggle("is-hidden", !match); if (match) visible += 1; });
+          if (statusBox && statusText) { statusBox.classList.toggle("show", Boolean(q)); statusText.textContent = `Showing ${visible} of ${total} projects for "${rawQuery.trim()}"`; }
           if (emptyState) emptyState.classList.toggle("show", visible === 0);
         }
-
-        function clearAll() {
-          if (topInput) topInput.value = "";
-          if (mobInput) mobInput.value = "";
-          filter("");
-        }
-
+        function clearAll() { if (topInput) topInput.value = ""; if (mobInput) mobInput.value = ""; filter(""); }
         if (topInput) {
-          topInput.addEventListener("input", () => {
-            if (mobInput && mobInput.value !== topInput.value) mobInput.value = topInput.value;
-            filter(topInput.value);
-          });
-          topInput.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-              const sec = document.getElementById("trendingSection");
-              if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-          });
+          topInput.addEventListener("input", () => { if (mobInput && mobInput.value !== topInput.value) mobInput.value = topInput.value; filter(topInput.value); });
+          topInput.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("trendingSection")?.scrollIntoView({ behavior: "smooth" }); });
         }
-
-        if (mobInput) {
-          mobInput.addEventListener("input", () => {
-            if (topInput && topInput.value !== mobInput.value) topInput.value = mobInput.value;
-            filter(mobInput.value);
-          });
-        }
-
-        if (clearBtn) clearBtn.addEventListener("click", clearAll);
-        if (resetEmptyBtn) resetEmptyBtn.addEventListener("click", clearAll);
+        if (mobInput) mobInput.addEventListener("input", () => { if (topInput && topInput.value !== mobInput.value) topInput.value = mobInput.value; filter(mobInput.value); });
+        clearBtn?.addEventListener("click", clearAll); resetEmptyBtn?.addEventListener("click", clearAll);
       }
 
       function applyTheme(theme) {
         const safe = (theme === "light" || theme === "dim") ? theme : "dark";
         document.documentElement.setAttribute("data-theme", safe);
         document.body.setAttribute("data-theme", safe);
-
         const btn = document.getElementById("themeToggle");
         if (btn) btn.textContent = THEME_ICONS[safe];
-
-        document.querySelectorAll(".theme-option-btn").forEach((opt) => {
-          opt.classList.toggle("active", opt.getAttribute("data-theme-choice") === safe);
-        });
-
+        document.querySelectorAll(".theme-option-btn").forEach((opt) => opt.classList.toggle("active", opt.getAttribute("data-theme-choice") === safe));
         try { localStorage.setItem(THEME_KEY, safe); } catch (_) {}
       }
 
       function closeAllPopups() {
         document.querySelectorAll(".dropdown-pop.show").forEach((el) => el.classList.remove("show"));
-        ["communityBtn", "themeToggle"].forEach((id) => {
-          const btn = document.getElementById(id);
-          if (btn) btn.setAttribute("aria-expanded", "false");
-        });
+        ["communityBtn", "themeToggle"].forEach((id) => document.getElementById(id)?.setAttribute("aria-expanded", "false"));
       }
-
       function closeSidebar() {
         document.body.classList.remove("menu-open");
-        const menuBtn = document.getElementById("mobileMenuBtn");
-        if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+        document.getElementById("mobileMenuBtn")?.setAttribute("aria-expanded", "false");
       }
-
       function bindPopover(btnId, popId) {
-        const btn = document.getElementById(btnId);
-        const pop = document.getElementById(popId);
+        const btn = document.getElementById(btnId), pop = document.getElementById(popId);
         if (!btn || !pop) return;
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           const willOpen = !pop.classList.contains("show");
           closeAllPopups();
-          if (willOpen) {
-            pop.classList.add("show");
-            btn.setAttribute("aria-expanded", "true");
-          }
+          if (willOpen) { pop.classList.add("show"); btn.setAttribute("aria-expanded", "true"); }
         });
       }
 
       window.addEventListener("DOMContentLoaded", () => {
-        renderSponsors();
-        initBannerRotator();
-        initLiveSearch();
-
+        renderSponsors(); initBannerRotator(); initLiveSearch();
         let savedTheme = "dark";
         try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch (_) {}
         applyTheme(savedTheme);
-
-        bindPopover("communityBtn", "communityPop");
-        bindPopover("themeToggle", "themePop");
-
-        document.querySelectorAll(".theme-option-btn").forEach((opt) => {
-          opt.addEventListener("click", () => {
-            applyTheme(opt.getAttribute("data-theme-choice") || "dark");
-            closeAllPopups();
-          });
-        });
-
-        document.addEventListener("click", (e) => {
-          if (!e.target.closest(".pop-wrap")) closeAllPopups();
-        });
-
-        const menuBtn = document.getElementById("mobileMenuBtn");
-        const overlay = document.getElementById("mobileOverlay");
-        if (menuBtn) {
-          menuBtn.addEventListener("click", function () {
-            const open = document.body.classList.toggle("menu-open");
-            this.setAttribute("aria-expanded", String(open));
-          });
-        }
-        if (overlay) overlay.addEventListener("click", closeSidebar);
+        bindPopover("communityBtn", "communityPop"); bindPopover("themeToggle", "themePop");
+        document.querySelectorAll(".theme-option-btn").forEach((opt) => opt.addEventListener("click", () => { applyTheme(opt.getAttribute("data-theme-choice") || "dark"); closeAllPopups(); }));
+        document.addEventListener("click", (e) => { if (!e.target.closest(".pop-wrap")) closeAllPopups(); });
+        const menuBtn = document.getElementById("mobileMenuBtn"), overlay = document.getElementById("mobileOverlay");
+        menuBtn?.addEventListener("click", function () { const open = document.body.classList.toggle("menu-open"); this.setAttribute("aria-expanded", String(open)); });
+        overlay?.addEventListener("click", closeSidebar);
         document.querySelectorAll(".side-link").forEach((a) => a.addEventListener("click", closeSidebar));
-
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") {
-            closeAllPopups();
-            closeSidebar();
-          }
-        });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAllPopups(); closeSidebar(); } });
       });
     })();
   </script>
 
-  <!-- TOTAL CRYPTO HUB AI ASSISTANT -->
   <script src="ai-assistant/assistant.js" defer></script>
   <script src="ai-assistant/robot-animation.js" defer></script>
-
 </body>
 </html>
