@@ -762,7 +762,7 @@
     .mobile-overlay{display:none}
 
     /* ==========================================
-       3. DASHBOARD WRAP & DARK EMERALD HERO
+       3. DASHBOARD WRAP & UPGRADED HERO BANNER
     ========================================== */
     .dashboard-wrap{
       width:100%;
@@ -775,13 +775,13 @@
       position:relative;
       isolation:isolate;
       overflow:hidden;
-      min-height:262px;
+      min-height:278px;
       border-radius:24px;
-      border:1.5px solid rgba(52,211,153,.55);
+      border:1.5px solid rgba(52,211,153,.58);
       background:
-        radial-gradient(circle at 68% 52%,rgba(16,185,129,.42),transparent 36%),
+        radial-gradient(circle at 64% 52%,rgba(16,185,129,.42),transparent 36%),
         radial-gradient(circle at 12% 18%,rgba(163,230,53,.14),transparent 42%),
-        linear-gradient(108deg,#041c14 0%,#063324 48%,#08563a 78%,#04281b 100%);
+        linear-gradient(108deg,#041c14 0%,#063324 46%,#074f35 78%,#042619 100%);
       box-shadow:0 16px 38px rgba(0,0,0,.42),var(--shadow-glow);
     }
 
@@ -791,17 +791,17 @@
       inset:0;
       z-index:0;
       background-image:
-        linear-gradient(rgba(52,211,153,.06) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(52,211,153,.06) 1px,transparent 1px);
+        linear-gradient(rgba(52,211,153,.07) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(52,211,153,.07) 1px,transparent 1px);
       background-size:36px 36px;
-      mask-image:radial-gradient(circle at 65% 50%,#000 28%,transparent 82%);
+      mask-image:radial-gradient(circle at 62% 50%,#000 30%,transparent 84%);
       pointer-events:none;
     }
 
     [data-theme="light"] .hero-canvas{
       background:
-        radial-gradient(circle at 71% 52%,rgba(16,185,129,.35),transparent 38%),
-        linear-gradient(106deg,#e6fdf3 0%,#f5fffb 46%,#9ef0cc 76%,#059669 100%);
+        radial-gradient(circle at 66% 52%,rgba(16,185,129,.34),transparent 38%),
+        linear-gradient(106deg,#e6fdf3 0%,#f5fffb 48%,#9ef0cc 78%,#059669 100%);
     }
 
     .hero-right-wave{
@@ -809,12 +809,12 @@
       top:0;
       right:0;
       bottom:0;
-      width:230px;
+      width:220px;
       z-index:1;
       pointer-events:none;
       background:
-        radial-gradient(circle at 18% 28%,rgba(163,230,53,.26),transparent 52%),
-        linear-gradient(160deg,rgba(16,185,129,.36) 0%,rgba(4,40,27,.88) 65%);
+        radial-gradient(circle at 18% 28%,rgba(163,230,53,.24),transparent 52%),
+        linear-gradient(160deg,rgba(16,185,129,.34) 0%,rgba(4,40,27,.9) 65%);
       clip-path:ellipse(92% 88% at 96% 50%);
     }
 
@@ -822,10 +822,10 @@
       position:relative;
       z-index:4;
       display:grid;
-      grid-template-columns:minmax(0,1.08fr) minmax(300px,.95fr) 138px;
+      grid-template-columns:minmax(0,1.06fr) minmax(300px,.98fr) 144px;
       align-items:center;
       gap:14px;
-      padding:20px 26px 18px;
+      padding:20px 24px 18px;
     }
 
     .hero-kicker{
@@ -869,8 +869,8 @@
       display:block;
       margin-top:5px;
       font-style:italic;
-      color:#d1fae5;
-      font-size:clamp(16px,1.75vw,22px);
+      color:#fde047;
+      font-size:clamp(16px,1.72vw,22px);
       letter-spacing:-.35px;
     }
 
@@ -893,7 +893,7 @@
       display:flex;
       align-items:center;
       flex-wrap:wrap;
-      gap:12px 16px;
+      gap:10px 16px;
       margin-bottom:14px;
     }
 
@@ -902,7 +902,7 @@
       align-items:center;
       gap:6px;
       color:#f0fff8;
-      font-size:11.5px;
+      font-size:11.3px;
       font-weight:700;
     }
 
@@ -953,7 +953,7 @@
       padding:10px 20px;
       border-radius:999px;
       border:1.5px solid #34d399;
-      background:rgba(4,34,23,.72);
+      background:rgba(4,34,23,.78);
       color:#eafff5;
       text-decoration:none;
       font-size:12.2px;
@@ -962,29 +962,75 @@
     }
 
     .btn-watch-intro:hover{background:rgba(16,185,129,.25);transform:translateY(-2px)}
-
     [data-theme="light"] .btn-watch-intro{background:#ffffff;color:#065f46}
 
+    /* Upgraded 3D Globe Stage (Original image_61052f.jpg + Pedestal + Coins) */
     .hero-globe-stage{
       position:relative;
       display:flex;
+      flex-direction:column;
       align-items:center;
       justify-content:center;
-      min-height:212px;
+      min-height:228px;
+      padding-bottom:10px;
     }
 
-    @keyframes floatSlow{
+    @keyframes floatGlobe{
       0%,100%{transform:translateY(0)}
-      50%{transform:translateY(-5px)}
+      50%{transform:translateY(-6px)}
     }
 
-    .hero-globe-stage svg{
+    .globe-core-wrap{
+      position:relative;
+      z-index:3;
+      width:168px;
+      height:168px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:radial-gradient(circle at 35% 30%,rgba(52,211,153,.32),rgba(4,36,24,.92) 72%);
+      box-shadow:0 0 34px rgba(16,185,129,.55),0 0 65px rgba(52,211,153,.22);
+      animation:floatGlobe 5.2s ease-in-out infinite;
+    }
+
+    .globe-core-wrap img{
       width:100%;
-      max-width:348px;
-      height:auto;
-      display:block;
-      filter:drop-shadow(0 0 26px rgba(52,211,153,.42));
-      animation:floatSlow 5.5s ease-in-out infinite;
+      height:100%;
+      object-fit:contain;
+      border-radius:50%;
+      filter:drop-shadow(0 0 12px rgba(52,211,153,.65));
+    }
+
+    .coin-orbit-badge{
+      position:absolute;
+      z-index:5;
+      width:46px;
+      height:46px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      border:2.2px solid rgba(255,255,255,.72);
+      box-shadow:0 8px 20px rgba(0,0,0,.45);
+      user-select:none;
+    }
+    .coin-btc{top:4px;left:34px;background:radial-gradient(circle at 30% 25%,#fde047,#f59e0b 65%,#b45309);color:#fff;font-size:22px}
+    .coin-eth{top:4px;right:34px;background:radial-gradient(circle at 30% 25%,#94a3b8,#4f46e5 75%,#1e1b4b);color:#fff;font-size:18px}
+    .coin-sol{bottom:46px;left:22px;background:#0f172a;border-color:#5eead4;color:#2dd4bf;font-size:11px;letter-spacing:.4px}
+    .coin-bnb{bottom:46px;right:22px;background:#0f172a;border-color:#facc15;color:#facc15;font-size:10.5px;letter-spacing:.4px}
+
+    .hero-pedestal{
+      position:relative;
+      z-index:2;
+      width:248px;
+      height:34px;
+      margin-top:-16px;
+      border-radius:16px;
+      background:
+        radial-gradient(ellipse at 50% 25%,rgba(163,230,53,.72),rgba(16,185,129,.45) 55%,#04281b 100%);
+      border:1.5px solid rgba(110,231,183,.75);
+      box-shadow:0 12px 28px rgba(16,185,129,.45),inset 0 2px 8px rgba(217,249,157,.55);
+      transform:perspective(260px) rotateX(26deg);
     }
 
     .hero-motto{
@@ -1377,7 +1423,6 @@
     }
     .view-all-pill:hover{filter:brightness(1.08)}
 
-    /* Light-mode overrides so Light Mint Theme stays crisp */
     [data-theme="light"] .topbar-search input,
     [data-theme="light"] .list-search input{
       background:#e4fcf1;
@@ -1759,7 +1804,7 @@
       .dashboard-wrap{padding:10px 10px 22px}
 
       .hero-canvas{min-height:0;border-radius:18px}
-      .hero-body{grid-template-columns:1fr;gap:8px;padding:14px 14px 12px}
+      .hero-body{grid-template-columns:1fr;gap:10px;padding:14px 14px 14px}
       .hero-kicker{height:auto;padding:4px 10px;font-size:10px;white-space:normal}
       .hero-left h1{font-size:24px}
       .hero-left h1 span.hero-subline{font-size:13.5px}
@@ -1768,7 +1813,9 @@
       .hero-check-item{font-size:10px}
       .btn-explore-dir,.btn-watch-intro{padding:7.5px 14px;font-size:11px}
       .hero-globe-stage{min-height:0}
-      .hero-globe-stage svg{max-width:190px}
+      .globe-core-wrap{width:132px;height:132px}
+      .hero-pedestal{width:190px;height:26px}
+      .coin-orbit-badge{width:36px;height:36px;font-size:13px}
 
       .projects-toolbar{padding:12px}
       .projects-grid-wrap{padding:11px 10px 14px}
@@ -1976,7 +2023,7 @@
             <div class="notif-head">Latest Updates</div>
             <a href="depin-pages/depin.html" class="notif-item">
               <strong>New 2027 Dark Emerald Theme</strong>
-              <span>Explore 19 trending DePIN projects with live category &amp; search filters.</span>
+              <span>Explore trending DePIN projects with live category &amp; search filters.</span>
             </a>
             <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer" class="notif-item">
               <strong>Total Crypto Network Videos</strong>
@@ -1989,120 +2036,45 @@
 
     <div class="dashboard-wrap">
 
-      <!-- HERO BANNER -->
+      <!-- UPGRADED HERO BANNER (Original Globe + Cyber Pedestal + BTC/ETH/SOL/BNB) -->
       <section class="hero-canvas" aria-labelledby="heroHeading">
         <div class="hero-right-wave" aria-hidden="true"></div>
 
         <div class="hero-body">
           <div class="hero-left">
-            <span class="hero-kicker">🚀 All-in-One Web3 &amp; DePIN Directory</span>
+            <span class="hero-kicker">🚀 DePIN Ecosystem • Total Crypto Network</span>
 
             <h1 id="heroHeading">
-              Total Crypto <span class="accent-lime">Hub</span>
-              <span class="hero-subline">Your Gateway to DePIN &amp; Web3</span>
+              DePIN <span class="accent-lime">Projects</span>
+              <span class="hero-subline">Decentralized Infrastructure &amp; Reward Nodes</span>
             </h1>
 
-            <p>Discover DePIN networks, explore idle bandwidth and compute projects, track Web3 airdrops, and use practical crypto tools — all in one organized research portal.</p>
+            <p>Explore verified DePIN infrastructure projects, decentralized bandwidth and compute nodes, and reward networks on Total Crypto Hub.</p>
 
             <div class="hero-checks">
-              <span class="hero-check-item"><span class="check-circle">✓</span>Organized DePIN Directory</span>
-              <span class="hero-check-item"><span class="check-circle">✓</span>Smart Web3 Utilities</span>
+              <span class="hero-check-item"><span class="check-circle">✓</span>59+ Listed DePIN Nodes</span>
+              <span class="hero-check-item"><span class="check-circle">✓</span>Category &amp; Payout Filters</span>
               <span class="hero-check-item"><span class="check-circle">✓</span>Transparent &amp; DYOR-First</span>
             </div>
 
             <div class="hero-cta-row">
-              <a href="depin-pages/depin.html" class="btn-explore-dir">🧭 Explore Directory →</a>
-              <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer" class="btn-watch-intro">▶ Watch Intro Video</a>
+              <a href="depin-pages/depin.html" class="btn-explore-dir">🚀 Explore DePIN Nodes →</a>
+              <a href="https://www.youtube.com/@TotalCryptoNetwork" target="_blank" rel="noopener noreferrer" class="btn-watch-intro">▶ Watch Video</a>
             </div>
           </div>
 
-          <!-- 3D GLOBE + BTC / SOL / ETH / BNB -->
+          <!-- ORIGINAL GLOBE (image_61052f.jpg) + PEDESTAL + 4 COIN BADGES -->
           <div class="hero-globe-stage" aria-hidden="true">
-            <svg viewBox="0 0 400 262" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="globeCore" cx="35%" cy="30%" r="72%">
-                  <stop offset="0" stop-color="#d1fae5"/>
-                  <stop offset="0.4" stop-color="#10b981"/>
-                  <stop offset="1" stop-color="#064e3b"/>
-                </radialGradient>
-                <radialGradient id="pedGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0" stop-color="#a3e635" stop-opacity="0.72"/>
-                  <stop offset="0.5" stop-color="#10b981" stop-opacity="0.45"/>
-                  <stop offset="1" stop-color="#047857" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="btcGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#fde047"/>
-                  <stop offset="0.5" stop-color="#f59e0b"/>
-                  <stop offset="1" stop-color="#b45309"/>
-                </linearGradient>
-                <linearGradient id="ethGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#e2e8f0"/>
-                  <stop offset="0.5" stop-color="#64748b"/>
-                  <stop offset="1" stop-color="#334155"/>
-                </linearGradient>
-                <linearGradient id="solBar" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#2dd4bf"/>
-                  <stop offset="0.5" stop-color="#818cf8"/>
-                  <stop offset="1" stop-color="#e879f9"/>
-                </linearGradient>
-                <linearGradient id="bnbGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#334155"/>
-                  <stop offset="1" stop-color="#0f172a"/>
-                </linearGradient>
-                <clipPath id="earthClip">
-                  <circle cx="200" cy="122" r="76"/>
-                </clipPath>
-              </defs>
+            <span class="coin-orbit-badge coin-btc">₿</span>
+            <span class="coin-orbit-badge coin-eth">♦</span>
+            <span class="coin-orbit-badge coin-sol">SOL</span>
+            <span class="coin-orbit-badge coin-bnb">BNB</span>
 
-              <ellipse cx="200" cy="228" rx="150" ry="23" fill="url(#pedGlow)"/>
-              <ellipse cx="200" cy="228" rx="124" ry="15" fill="#065f46" stroke="#34d399" stroke-width="2.2"/>
-              <ellipse cx="200" cy="220" rx="98" ry="12" fill="#047857" stroke="#6ee7b7" stroke-width="2.2"/>
-              <ellipse cx="200" cy="211" rx="72" ry="9" fill="#10b981" stroke="#d9f99d" stroke-width="2.2"/>
+            <div class="globe-core-wrap">
+              <img src="logos/globe-61052f.jpg" alt="Total Crypto Network Globe" onerror="this.outerHTML='<svg viewBox=&quot;0 0 160 160&quot; width=&quot;156&quot; height=&quot;156&quot;><circle cx=&quot;80&quot; cy=&quot;80&quot; r=&quot;68&quot; fill=&quot;#065f46&quot; stroke=&quot;#34d399&quot; stroke-width=&quot;4&quot;/><ellipse cx=&quot;80&quot; cy=&quot;80&quot; rx=&quot;76&quot; ry=&quot;22&quot; transform=&quot;rotate(-24 80 80)&quot; fill=&quot;none&quot; stroke=&quot;#a3e635&quot; stroke-width=&quot;4&quot;/></svg>';">
+            </div>
 
-              <ellipse cx="200" cy="126" rx="168" ry="54" transform="rotate(-14 200 126)" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.82"/>
-              <ellipse cx="200" cy="126" rx="154" ry="48" transform="rotate(16 200 126)" fill="none" stroke="#a3e635" stroke-width="1.5" opacity="0.72"/>
-
-              <circle cx="200" cy="122" r="77" fill="url(#globeCore)" stroke="#a7f3d0" stroke-width="2.6"/>
-              <g clip-path="url(#earthClip)">
-                <path d="M142 76 165 65 184 76 178 95 160 103 140 91Z" fill="#ecfdf5" opacity="0.92"/>
-                <path d="M204 68 235 63 256 82 248 107 221 112 200 96Z" fill="#ecfdf5" opacity="0.92"/>
-                <path d="M167 116 196 111 212 133 200 167 176 160 163 136Z" fill="#ecfdf5" opacity="0.88"/>
-                <path d="M229 124 261 119 273 144 252 167 229 156Z" fill="#ecfdf5" opacity="0.9"/>
-                <g stroke="#ffffff" stroke-width="1.1" opacity="0.58" fill="none">
-                  <ellipse cx="200" cy="122" rx="32" ry="76"/>
-                  <ellipse cx="200" cy="122" rx="58" ry="76"/>
-                  <path d="M124 122h152M132 94h136M132 150h136"/>
-                </g>
-              </g>
-
-              <g transform="translate(88,48)">
-                <circle cx="0" cy="0" r="32" fill="url(#btcGrad)" stroke="#fef08a" stroke-width="2.8"/>
-                <circle cx="0" cy="0" r="25" fill="none" stroke="#fef9c3" stroke-width="1.4" opacity="0.8"/>
-                <text x="0" y="10.5" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">₿</text>
-              </g>
-
-              <g transform="translate(72,148)">
-                <circle cx="0" cy="0" r="31" fill="#0f172a" stroke="#5eead4" stroke-width="2.8"/>
-                <polygon points="-13.5,-10.5 10.5,-10.5 15.5,-4.5 -8.5,-4.5" fill="url(#solBar)"/>
-                <polygon points="-8.5,-2.5 15.5,-2.5 10.5,3.5 -13.5,3.5" fill="url(#solBar)"/>
-                <polygon points="-13.5,5.5 10.5,5.5 15.5,11.5 -8.5,11.5" fill="url(#solBar)"/>
-              </g>
-
-              <g transform="translate(310,54)">
-                <circle cx="0" cy="0" r="31" fill="url(#ethGrad)" stroke="#f1f5f9" stroke-width="2.8"/>
-                <polygon points="0,-18 -12,1 0,7 12,1" fill="#ffffff"/>
-                <polygon points="0,10.5 -12,4.5 0,19.5 12,4.5" fill="#cbd5e1"/>
-              </g>
-
-              <g transform="translate(318,156)">
-                <circle cx="0" cy="0" r="32" fill="url(#bnbGrad)" stroke="#facc15" stroke-width="2.8"/>
-                <polygon points="0,-15.5 5.8,-9.5 0,-3.5 -5.8,-9.5" fill="#facc15"/>
-                <polygon points="-11.5,-3.5 -5.8,-9.5 0,-3.5 -5.8,2.2" fill="#facc15"/>
-                <polygon points="11.5,-3.5 5.8,-9.5 0,-3.5 5.8,2.2" fill="#facc15"/>
-                <polygon points="0,15.5 5.8,9.5 0,3.5 -5.8,9.5" fill="#facc15"/>
-                <polygon points="0,-3.5 4.8,1.2 0,5.8 -4.8,1.2" fill="#facc15"/>
-              </g>
-            </svg>
+            <div class="hero-pedestal"></div>
           </div>
 
           <div class="hero-motto" aria-hidden="true">
